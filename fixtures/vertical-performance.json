@@ -1,0 +1,262 @@
+{
+  "last_refreshed": "2026-07-09T08:34:04.896748-05:00",
+  "report_date": "2026-07-02",
+  "fiscal_quarter": "Q2 2026",
+  "quarter_week_current": 13,
+  "quarter_weeks_total": 13,
+  "expected_pace_pct": 100,
+  "trajectory_weeks": 16,
+  "changes": [],
+  "lines": [
+    {
+      "id": "ps_ane_na",
+      "name": "PS A&E NA",
+      "status": "good",
+      "pill_class": "pg",
+      "pill_text": "Forecast Above Plan",
+      "closed_qtd_k": 0,
+      "closed_pct": 0.0,
+      "closed_split_display": "$0",
+      "closed_display": "$0K",
+      "forecast_k": 10677,
+      "forecast_split_display": "$10,677",
+      "plan_k": 7966,
+      "plan_display": "$7,966K",
+      "pace_label": "well behind pace",
+      "pace_status": "red",
+      "pace_fill": "r",
+      "pace_span_class": "hot rred",
+      "var_display": "$2,711K above plan",
+      "var_status": "pos",
+      "forecast_ss_style": "",
+      "ltg_k": 0,
+      "ltg_meta_display": "$0K",
+      "var_plan_display": "+$2,711K",
+      "var_plan_status": "pos",
+      "var_plan_cell": "+$2,711K",
+      "yoy_pct": -1,
+      "yoy_display": "-1%",
+      "yoy_status": "neg",
+      "sparkline_points": "10,14 27,14 45,14 62,14 79,14 97,14 114,14 131,14 149,14 166,14 183,14 201,14 218,14 235,14 253,14 270,14",
+      "sparkline_color": "#10B981",
+      "sparkline_plan_y": 14
+    },
+    {
+      "id": "ps_ane_row",
+      "name": "PS A&E ROW",
+      "status": "bad",
+      "pill_class": "pb",
+      "pill_text": "Significantly Below Plan",
+      "closed_qtd_k": 0,
+      "closed_pct": 0.0,
+      "closed_split_display": "$0",
+      "closed_display": "$0K",
+      "forecast_k": 1889,
+      "forecast_split_display": "$1,889",
+      "plan_k": 2754,
+      "plan_display": "$2,754K",
+      "pace_label": "well behind pace",
+      "pace_status": "red",
+      "pace_fill": "r",
+      "pace_span_class": "hot rred",
+      "var_display": "$865K below plan",
+      "var_status": "neg",
+      "forecast_ss_style": " style=\"color:var(--red);\"",
+      "ltg_k": 0,
+      "ltg_meta_display": "$0K",
+      "var_plan_display": "-$865K",
+      "var_plan_status": "neg",
+      "var_plan_cell": "-$865K",
+      "yoy_pct": -33,
+      "yoy_display": "-33%",
+      "yoy_status": "neg",
+      "sparkline_points": "10,21 27,21 45,21 62,21 79,21 97,21 114,21 131,21 149,21 166,21 183,21 201,21 218,30 235,29 253,36 270,33",
+      "sparkline_color": "#EF4444",
+      "sparkline_plan_y": 14
+    },
+    {
+      "id": "ps_consulting",
+      "name": "PS Consulting",
+      "status": "bad",
+      "pill_class": "pb",
+      "pill_text": "Significantly Below Plan",
+      "closed_qtd_k": 0,
+      "closed_pct": 0.0,
+      "closed_split_display": "$0",
+      "closed_display": "$0K",
+      "forecast_k": 1049,
+      "forecast_split_display": "$1,049",
+      "plan_k": 2383,
+      "plan_display": "$2,383K",
+      "pace_label": "well behind pace",
+      "pace_status": "red",
+      "pace_fill": "r",
+      "pace_span_class": "hot rred",
+      "var_display": "$1,334K below plan",
+      "var_status": "neg",
+      "forecast_ss_style": " style=\"color:var(--red);\"",
+      "ltg_k": 0,
+      "ltg_meta_display": "$0K",
+      "var_plan_display": "-$1,334K",
+      "var_plan_status": "neg",
+      "var_plan_cell": "-$1,334K",
+      "yoy_pct": -3,
+      "yoy_display": "-3%",
+      "yoy_status": "neg",
+      "sparkline_points": "10,40 27,50 45,50 62,50 79,50 97,50 114,50 131,50 149,50 166,50 183,50 201,50 218,50 235,50 253,48 270,48",
+      "sparkline_color": "#EF4444",
+      "sparkline_plan_y": 14
+    }
+  ],
+  "trend_chart": {
+    "x_axis_labels": [
+      {
+        "label": "Apr 2",
+        "x": 40,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "May 5",
+        "x": 125,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "May 19",
+        "x": 211,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jun 2",
+        "x": 296,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jun 9",
+        "x": 381,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jun 16",
+        "x": 467,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jun 23",
+        "x": 552,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jun 30",
+        "x": 637,
+        "fill": "#6B7585",
+        "font_weight": "400"
+      },
+      {
+        "label": "Jul 2",
+        "x": 680,
+        "fill": "#1A2233",
+        "font_weight": "700"
+      }
+    ],
+    "annotation": "PS Consulting tracking $1.3M below plan · wk 13",
+    "annotation_x": 500,
+    "annotation_y": 218,
+    "series": [
+      {
+        "line_id": "ps_ane_na",
+        "label": "PS A&E NA",
+        "color": "#10B981",
+        "points": "40,130 83,130 125,130 168,130 211,130 253,130 296,130 339,130 381,130 424,130 467,130 509,130 552,129 595,128 637,128 680,62",
+        "end_x": 680,
+        "end_y": 62
+      },
+      {
+        "line_id": "ps_ane_row",
+        "label": "PS A&E ROW",
+        "color": "#EF4444",
+        "points": "40,154 83,154 125,154 168,154 211,154 253,154 296,154 339,154 381,154 424,154 467,154 509,154 552,184 595,178 637,204 680,193",
+        "end_x": 680,
+        "end_y": 193
+      },
+      {
+        "line_id": "ps_consulting",
+        "label": "PS Consulting",
+        "color": "#EF4444",
+        "points": "40,216 83,258 125,258 168,258 211,258 253,258 296,258 339,258 381,260 424,260 467,260 509,260 552,260 595,260 637,242 680,242",
+        "end_x": 680,
+        "end_y": 242
+      }
+    ]
+  },
+  "ltg_bars": [
+    {
+      "label": "PS A&E NA",
+      "closed_pct": 0.0,
+      "ltg_pct": 0.0,
+      "gap_start_pct": 0.0,
+      "gap_width_pct": 100.0,
+      "closed_display": "$0K",
+      "ltg_display": "$0K"
+    },
+    {
+      "label": "PS A&E ROW",
+      "closed_pct": 0.0,
+      "ltg_pct": 0.0,
+      "gap_start_pct": 0.0,
+      "gap_width_pct": 100.0,
+      "closed_display": "$0K",
+      "ltg_display": "$0K"
+    },
+    {
+      "label": "PS Consulting",
+      "closed_pct": 0.0,
+      "ltg_pct": 0.0,
+      "gap_start_pct": 0.0,
+      "gap_width_pct": 100.0,
+      "closed_display": "$0K",
+      "ltg_display": "$0K"
+    }
+  ],
+  "top_deals": [],
+  "top_deals_warning": {
+    "text": "— No PS Consulting deals on top opps list —",
+    "note": "PS Consulting forecast is $1334K below plan with limited pipeline visibility"
+  },
+  "context_strip": [
+    {
+      "label": "Total Recurring Rev Q2 2026",
+      "value": "$235.0M",
+      "delta": "+6% YoY · $1,402K below Plan",
+      "delta_warning": true,
+      "delta_style": " style=\"color:#FCA5A5;\""
+    },
+    {
+      "label": "SaaS",
+      "value": "$132.3M",
+      "delta": "+9% YoY · Tracking to Plan",
+      "delta_warning": false,
+      "delta_style": ""
+    },
+    {
+      "label": "Term License (LT)",
+      "value": "$1.8M",
+      "delta": "-52% YoY · $1,403K below Plan",
+      "delta_warning": true,
+      "delta_style": " style=\"color:#FCA5A5;\""
+    },
+    {
+      "label": "Total Revenue",
+      "value": "$271.1M",
+      "delta": "+5% YoY · $1,325K above Plan",
+      "delta_warning": false,
+      "delta_style": ""
+    }
+  ]
+}

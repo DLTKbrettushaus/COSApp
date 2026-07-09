@@ -1,0 +1,314 @@
+{
+  "last_refreshed": "2026-07-09T08:45:00-05:00",
+  "window": "July 1 - July 9, 2026",
+  "orbit_status": "red",
+  "orbit_status_reason": "Three asks overdue; AISDLC missed its Jul 8 window, stored-proc readout feeds today's review.",
+  "open_asks": [
+    {
+      "label": "VP restructure and talent-density plan",
+      "detail": "Single-VP-leader direction is largely set; pod-leader names, the Hardik path, and the Melissa question are the open pieces. Delivery lands at tomorrow's Friday 1:1.",
+      "asked": "Jun 29",
+      "first_seen": "2026-06-29T00:00:00-05:00",
+      "age_days": 10,
+      "status": "aging",
+      "needs": "The refined plan at Friday's 1:1 (Jul 10), framed as capability per seat; overlap-hire budget is confirmed and Bob is watching Dinakar's approach, so the bar rises.",
+      "evidence": "if I could pick anybody in the world, would I pick this person?",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (timeline reset, budget yes)",
+          "url": null,
+          "date": "Jul 2"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Weekly 1:1 (Bret/Dinakar) - Jul 10",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABmeaBMIAABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 10"
+        }
+      ]
+    },
+    {
+      "label": "Single converged Deltek AISDLC process and rollout plan",
+      "detail": "It did not go to Dinakar at Wednesday's P&T staff (that agenda ran Elevate, the app-store call, and customer outcomes). The live blocker is now explicit: how to standardize on the AADLC skills while still meeting VP-specific needs (framing skill tied to non-code sources like SharePoint online-help and Aha), worked in the Jul 8 AIDLC follow-up without him. Ask is 16 days old.",
+      "asked": "Jun 23",
+      "first_seen": "2026-06-23T00:00:00-05:00",
+      "age_days": 16,
+      "status": "overdue",
+      "needs": "Bring the rollout sequence and a clean answer on standardize-versus-product-specific to the next Dinakar touchpoint, starting with Friday's 1:1.",
+      "evidence": "how do we standardize but also meet the specific needs of the product",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "AIDLC Discussion - follow-up questions - Jul 8 (standardize vs VP-specific tension)",
+          "url": null,
+          "date": "Jul 8"
+        },
+        {
+          "type": "briefing",
+          "label": "Daily Briefing - Jul 3 (repo and point-person decisions locked)",
+          "url": "https://app.notion.com/p/3927626f4d48816ca2e7ceca4e49740a",
+          "date": "Jul 3"
+        }
+      ]
+    },
+    {
+      "label": "Accurate VP stored-procedure readout",
+      "detail": "Still Not started since his Jun 7 email ask, and it feeds today's Capability Review with the custom stored-procedure position unsettled with Brent.",
+      "asked": "Jun 7",
+      "first_seen": "2026-06-07T00:00:00-05:00",
+      "age_days": 32,
+      "status": "overdue",
+      "needs": "Land the readout and the custom-proc position at today's (Jul 9) VP Capability Review; the Jul 10 to-do date sits after the review.",
+      "sources": [
+        {
+          "type": "todo",
+          "label": "To-Do: Deliver accurate VP stored-procedure readout to Dinakar (Not started, due Jul 10)",
+          "url": "https://app.notion.com/35d7626f4d4881fba28cf97064fcb2bc",
+          "date": "Jun 7"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Capability Review - AEPS Vertical (VP Scalability) - Jul 9",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7XA7G8wAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcAB4r%2FX%2FEAABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 9"
+        }
+      ]
+    },
+    {
+      "label": "Airflow partner-access POV and the Replicon-VP alignment meeting",
+      "detail": "The alignment meeting missed its Jul 3 due date; the Dudek compensation call was set for Jul 8, and partner access sits on the Jul 15 Airflow agenda Bret owns with Dinakar.",
+      "asked": "Jun 9",
+      "first_seen": "2026-06-09T00:00:00-05:00",
+      "age_days": 30,
+      "status": "overdue",
+      "needs": "Get the Replicon-VP meeting on calendars and bring a partner-access POV that survives his build-in-house lean at the Jul 15 Airflow update.",
+      "sources": [
+        {
+          "type": "todo",
+          "label": "To-Do: Set up Replicon-VP alignment meeting (Not started, missed Jul 3 due)",
+          "url": "https://app.notion.com/35d7626f4d48818cbcc6deacc28fef08",
+          "date": "Jul 3"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Integration Team / Airflow Update with Dinakar - Jul 15",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkALgAAAAAAHYQDEapmEc2byACqAC%2FEWg0ACablJ99KO02ojnVhsGy2FwAJ2D07yQAA&exvsurl=1&path=/calendar/item",
+          "date": "Jul 15"
+        }
+      ]
+    },
+    {
+      "label": "Startpoint GTM point of view for the Jul 13 SLT with Bob",
+      "detail": "He wants Bret's GTM read on Startpoint (sell beyond the Ajera base, overlap with general PS and true SMB, dedicated cross-vertical sellers and their comp) while Vijay and Francesco cover the demo; Michelle is being added. Separately, at Jul 8 P&T staff he folded the StartPoint AI-platform showcase into his own extended Elevate keynote rather than a standalone session.",
+      "asked": "Jul 2",
+      "first_seen": "2026-07-02T00:00:00-05:00",
+      "age_days": 7,
+      "status": "aging",
+      "needs": "A working POV before the Jul 13 Monthly P&T Update, brainstormed with him and Michelle as the material comes together.",
+      "evidence": "I do want to make sure we have a point of view",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (origin of the ask)",
+          "url": null,
+          "date": "Jul 2"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Monthly P&T Updates (Bob attending) - Jul 13",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7gca6xwAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcACab%2FEpYAABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 13"
+        }
+      ]
+    }
+  ],
+  "active_questions": [
+    {
+      "label": "VP scalability readout: today is the date, cadence now ongoing",
+      "detail": "He took the Jul 9 Capability Review as the first of an ongoing update covering decisions made and decisions still open, so the scrutiny lands today and repeats.",
+      "intensity": "steady",
+      "prep": "Close the third-DB-versus-file-groups call at the deck review and decide whether guardrail detail lives in the deck or an appendix.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (Jul 9 confirmed as first of a cadence)",
+          "url": null,
+          "date": "Jul 2"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Capability Review - AEPS Vertical (VP Scalability) - Jul 9",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7XA7G8wAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcAB4r%2FX%2FEAABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 9"
+        }
+      ]
+    },
+    {
+      "label": "Roper reads AI-SDLC progress as behind",
+      "detail": "Criticism of Deltek's AI-SDLC progress versus other Roper companies keeps arriving through Bob and Dinakar; the metrics-and-narrative submission carried the AI-adoption number at 63.8 percent against the 90 percent shown before, which Dinakar flagged as very concerning, so defending the number and showing a credible AEPS rollout sequence are what remain.",
+      "intensity": "rising",
+      "prep": "Be ready to defend the 63.8 percent adoption figure (who the other third are), bring per-product acceleration estimates with brownfield caveats, and hold up the AEPS rollout sequence as the credible-plan evidence.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "Engineering Productivity Index - Jul 7 (Dinakar drove the Roper metrics himself)",
+          "url": null,
+          "date": "Jul 7"
+        },
+        {
+          "type": "teams",
+          "label": "Teams: Mike Scopa - reluctant to send a 22% story-point decline to Roper",
+          "url": null,
+          "date": "Jul 7"
+        }
+      ],
+      "evidence": "the fact that it's 63.8 is very concerning to me"
+    },
+    {
+      "label": "One accountable leader below the GMs, staffed to a pick-anybody bar",
+      "detail": "He sharpened the seat-by-seat lens in the 1:1 (phase by AI-SDLC importance, no settling for who is already there) and Bob may extend the exercise to other BUs; the probe converges on tomorrow's Friday plan delivery.",
+      "intensity": "steady",
+      "prep": "Know where each candidate seat-holder lands on the pick-anybody test and which seats phase first with the AI-SDLC rollout.",
+      "evidence": "if I could pick anybody in the world, would I pick this person?",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (pick-anybody bar, phased approach)",
+          "url": null,
+          "date": "Jul 2"
+        },
+        {
+          "type": "transcript",
+          "label": "1:1 (Henrik/Bret) - Jul 1 (one-throat-to-choke lens)",
+          "url": null,
+          "date": "Jul 1"
+        }
+      ]
+    }
+  ],
+  "on_radar": [
+    {
+      "label": "One unified Deltek app vs per-product apps on the new single URL",
+      "detail": "With Cloud abstracting the vanity URLs into one, Dinakar put a decision on the table at Jul 8 P&T staff: a single Deltek assistant that serves whatever products a user is entitled to, or separate downloadable apps per product, and the same question for MCP-server naming. He wants it decided now.",
+      "why_now": "The interface-consolidation call binds how VP surfaces its Teams and MCP assistant, and it lands on the GMs, not just Cloud.",
+      "evidence": "those are the options, and we need to decide one way or the other now",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "Bi-weekly P&T Staff Meeting - Jul 8 (single URL, one Deltek app vs product apps)",
+          "url": null,
+          "date": "Jul 8"
+        }
+      ]
+    },
+    {
+      "label": "Aug SLT: VP scalability plus the VP-Maconomy question Bob keeps raising",
+      "detail": "He penciled 30 to 40 minutes of VP scalability for the monthly update and wants the Vantagepoint-versus-Maconomy story worked out with Bret before Bob raises it.",
+      "why_now": "Content brainstorms with him start now, and today's Jul 9 review becomes the dry run for the Bob-facing version.",
+      "evidence": "I'm sure that'll come up as soon as we say the word vantage point",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (monthly-update heads-up)",
+          "url": null,
+          "date": "Jul 2"
+        }
+      ]
+    },
+    {
+      "label": "Ascend direct-to-Fabric friction pulls a commercial-viability call up to him",
+      "detail": "Rambo and Sweco want VP/Maconomy data direct to Fabric rather than through Dela, and Bret has opened cloud-architecture conversations he now needs to take to Dinakar within the month.",
+      "why_now": "Neil kept the days-commercial-viability sales ask open, so a Dinakar-level answer is expected before the August interlock.",
+      "evidence": "I need to follow up with Dinakar",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "AEPS Interlock - Jul 6 (Fabric friction, follow-up with Dinakar)",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABtJ9nc8AABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 6"
+        }
+      ]
+    }
+  ],
+  "standing_priorities": [
+    {
+      "label": "Measurable AI-driven customer outcomes",
+      "pulse": "The wider P&T customer-outcomes rollout is being prepped over the next two months; at Jul 8 staff Bret pushed that measurement and reporting be asynchronous and GM-owned, not on a strict timeline. Operationalizing Outcomes with P&T senior leadership is Jul 14.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "Bi-weekly P&T Staff Meeting - Jul 8 (customer-outcomes rollout prep)",
+          "url": null,
+          "date": "Jul 8"
+        },
+        {
+          "type": "email",
+          "label": "Calendar: Operationalizing Outcomes (Dinakar, P&T senior leadership) - Jul 14",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkALgAAAAAAHYQDEapmEc2byACqAC%2FEWg0ACablJ99KO02ojnVhsGy2FwAJpv8SlQAA&exvsurl=1&path=/calendar/item",
+          "date": "Jul 14"
+        }
+      ]
+    },
+    {
+      "label": "Empowered verticals, predictable execution, reduced cycle time",
+      "pulse": "The 27.1 planning model is ratified (feature reviews before the plan is final, TFS Delivery Plans, WIP limits) and the Jul 6 follow-up pushed it toward team rollout, while 26.4 closes with poor completion visibility.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "2027.1 Planning Follow-Up - Jul 6",
+          "url": null,
+          "date": "Jul 6"
+        }
+      ]
+    },
+    {
+      "label": "Reliability and scalability non-negotiable",
+      "pulse": "He wants the WPP failover fully resolved before he meets them; the RCA went to Neil on Jul 2 and VP scalability goes in front of him at today's Capability Review.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "1:1 - Dinakar and Bret - Jul 2 (WPP walkthrough)",
+          "url": null,
+          "date": "Jul 2"
+        }
+      ]
+    },
+    {
+      "label": "Simplified revenue-band pricing with AI monetization",
+      "pulse": "The AI packaging call is made (three tiers, cloud-only platform AI as the migration carrot). At Jul 8 Zero Time he opened the harder thread: with Deltek itself moving to consumption-based billing, how AI token cost converts to customer billing is unsolved. The Dela branding call stays due Jul 10.",
+      "sources": [
+        {
+          "type": "transcript",
+          "label": "P&T Strategic Initiative Review - Zero Time - Jul 8 (consumption-billing question)",
+          "url": null,
+          "date": "Jul 8"
+        },
+        {
+          "type": "todo",
+          "label": "To-Do: Define Dela app branding strategy (due Jul 10)",
+          "url": "https://app.notion.com/3897626f4d4881a58a41d49b367e60dd",
+          "date": "Jul 10"
+        }
+      ]
+    },
+    {
+      "label": "Tighter commercial loop, no Sales-priority drift",
+      "pulse": "The Jul 6 AEPS Interlock ran the drift check with him invited; Neil asked for objective release-quality proof points for QBRs, and Dan and Bret took that as a new deliverable.",
+      "sources": [
+        {
+          "type": "email",
+          "label": "Calendar: AEPS Interlock (Dinakar attending) - Jul 6",
+          "url": "https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABtJ9nc8AABA%3D&exvsurl=1&path=/calendar/item",
+          "date": "Jul 6"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "AISDLC rollout did not reach Dinakar at Wednesday's P&T staff (agenda ran Elevate, app store, customer outcomes); the live blocker is now the standardize-versus-VP-specific tension worked in the Jul 8 AIDLC follow-up, and the ask crossed to 16 days overdue.",
+    "New on his radar from Jul 8 P&T staff: he wants a decision now on one unified Deltek assistant app versus per-product apps on the new single URL, which binds how VP surfaces its Teams and MCP assistant.",
+    "Stored-proc readout (32 days, still Not started) feeds today's Jul 9 VP Capability Review, the first of his ongoing scalability cadence.",
+    "Inbound stayed quiet: no new Dinakar email since Jul 3 and no direct Teams ask; the five open asks carry forward and re-age."
+  ]
+}

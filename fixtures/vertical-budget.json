@@ -1,0 +1,357 @@
+{
+  "last_refreshed": "2026-06-19T11:27:50-05:00",
+  "source": "SharePoint · FPA_SalesAnalytics · 5+7 P&T A&E and PS Dashboard.xlsx",
+  "source_url": "https://delteko365.sharepoint.com/sites/FPA_SalesAnalytics/Shared Documents/2026/2026 Forecast/5+7/Tech & Product 5+7/ENG & PST/5+7 P&T A&E and PS Dashboard.xlsx",
+  "source_modified": "2026-06-19T15:32:17.000Z",
+  "forecast_period": "5+7 Forecast 2026",
+  "report_month": "June 2026",
+  "department": "P&T - A&E and PS",
+  "lead": "Bret Tushaus",
+  "changes": [
+    "Labor forecast down $340K vs PFC",
+    "Prof. Svcs forecast down $30K vs PFC",
+    "Net headcount up 4 vs PFC (filled +2, open +2)"
+  ],
+  "callouts": [
+    {
+      "tone": "positive",
+      "text": "$232K under Budget for 2026, as $705K of Labor savings (FX impact, attrition, start-date timing) outweighs $472K of Non-Labor overage."
+    },
+    {
+      "tone": "watch",
+      "text": "Non-Labor $472K over Budget: Prof. Svcs +$213K (7N temp labor +$128K) and Travel +$144K, a PST Exec Admin reallocation that leaves P&T flat overall."
+    },
+    {
+      "tone": "watch",
+      "text": "32 open reqs carry $541K forecast labor, 24 in Hardik Shah's org; Q3 backfills include a $110K Product Director replacing Chris Challenor on July 16."
+    }
+  ],
+  "headline_metrics": [
+    {
+      "label": "Total Expense (CFC)",
+      "value": "$28,558K",
+      "delta_text": "−$232K vs Budget · −$353K vs PFC",
+      "delta_status": "good",
+      "delta_class": "up"
+    },
+    {
+      "label": "Labor",
+      "value": "$21,960K",
+      "delta_text": "−$705K vs Budget",
+      "delta_status": "good",
+      "delta_class": "up"
+    },
+    {
+      "label": "Non-Labor",
+      "value": "$6,598K",
+      "delta_text": "+$472K vs Budget",
+      "delta_status": "warn",
+      "delta_class": "flat"
+    },
+    {
+      "label": "Filled Headcount",
+      "value": "251",
+      "delta_text": "32 open · +4 net vs PFC",
+      "delta_status": "warn",
+      "delta_class": "flat"
+    }
+  ],
+  "cost_breakdown": {
+    "categories": [
+      {
+        "label": "Labor",
+        "actuals_k": 8994,
+        "forecast_k": 12966,
+        "cfc_k": 21960,
+        "pfc_k": 22300,
+        "budget_k": 22665,
+        "var_vs_budget_k": -705,
+        "var_vs_pfc_k": -340,
+        "remaining_pct": 60,
+        "delta_status": "good",
+        "actuals_display": "$8,994K",
+        "forecast_display": "$12,966K",
+        "cfc_display": "$21,960K",
+        "pfc_display": "$22,300K",
+        "budget_display": "$22,665K",
+        "var_vs_budget_display": "$705K under",
+        "var_vs_budget_class": "vb-var-pos",
+        "var_vs_pfc_display": "$340K under",
+        "var_vs_pfc_class": "vb-var-pos",
+        "remaining_pct_display": "60%",
+        "row_class": "vb-row-good"
+      },
+      {
+        "label": "Travel & Welfare",
+        "actuals_k": 229,
+        "forecast_k": 159,
+        "cfc_k": 388,
+        "pfc_k": 385,
+        "budget_k": 244,
+        "var_vs_budget_k": 144,
+        "var_vs_pfc_k": 3,
+        "remaining_pct": 6,
+        "delta_status": "bad",
+        "actuals_display": "$229K",
+        "forecast_display": "$159K",
+        "cfc_display": "$388K",
+        "pfc_display": "$385K",
+        "budget_display": "$244K",
+        "var_vs_budget_display": "$144K over",
+        "var_vs_budget_class": "vb-var-neg",
+        "var_vs_pfc_display": "flat",
+        "var_vs_pfc_class": "vb-var-neu",
+        "remaining_pct_display": "6%",
+        "row_class": "vb-row-bad"
+      },
+      {
+        "label": "Prof. Svcs",
+        "actuals_k": 2230,
+        "forecast_k": 3300,
+        "cfc_k": 5530,
+        "pfc_k": 5560,
+        "budget_k": 5317,
+        "var_vs_budget_k": 213,
+        "var_vs_pfc_k": -30,
+        "remaining_pct": 58,
+        "delta_status": "warn",
+        "actuals_display": "$2,230K",
+        "forecast_display": "$3,300K",
+        "cfc_display": "$5,530K",
+        "pfc_display": "$5,560K",
+        "budget_display": "$5,317K",
+        "var_vs_budget_display": "$213K over",
+        "var_vs_budget_class": "vb-var-neg",
+        "var_vs_pfc_display": "$30K under",
+        "var_vs_pfc_class": "vb-var-pos",
+        "remaining_pct_display": "58%",
+        "row_class": "vb-row-warn"
+      },
+      {
+        "label": "Other Non-Lab",
+        "actuals_k": 303,
+        "forecast_k": 377,
+        "cfc_k": 680,
+        "pfc_k": 666,
+        "budget_k": 565,
+        "var_vs_budget_k": 115,
+        "var_vs_pfc_k": 14,
+        "remaining_pct": 46,
+        "delta_status": "bad",
+        "actuals_display": "$303K",
+        "forecast_display": "$377K",
+        "cfc_display": "$680K",
+        "pfc_display": "$666K",
+        "budget_display": "$565K",
+        "var_vs_budget_display": "$115K over",
+        "var_vs_budget_class": "vb-var-neg",
+        "var_vs_pfc_display": "$14K over",
+        "var_vs_pfc_class": "vb-var-neg",
+        "remaining_pct_display": "46%",
+        "row_class": "vb-row-bad"
+      }
+    ],
+    "total": {
+      "actuals_k": 11757,
+      "forecast_k": 16802,
+      "cfc_k": 28558,
+      "pfc_k": 28911,
+      "budget_k": 28790,
+      "var_vs_budget_k": -232,
+      "var_vs_pfc_k": -353,
+      "remaining_pct": 59,
+      "delta_status": "good",
+      "actuals_display": "$11,757K",
+      "forecast_display": "$16,802K",
+      "cfc_display": "$28,558K",
+      "pfc_display": "$28,911K",
+      "budget_display": "$28,790K",
+      "var_vs_budget_display": "$232K under",
+      "var_vs_budget_class": "vb-var-pos",
+      "var_vs_pfc_display": "$353K under",
+      "var_vs_pfc_class": "vb-var-pos",
+      "remaining_pct_display": "59%",
+      "row_class": "vb-row-good"
+    }
+  },
+  "headcount": {
+    "filled_pfc": 249,
+    "filled_cfc": 251,
+    "open_pfc": 30,
+    "open_cfc": 32,
+    "total_pfc": 279,
+    "total_cfc": 283,
+    "net_change_vs_pfc": 4,
+    "attrition_count": 0,
+    "additions_count": 2,
+    "narrative": "Net increase of 4 headcount: filled up 2 to 251 as backfills land, open reqs up 2 to 32.",
+    "filled_delta_display": "+2 vs PFC",
+    "open_delta_display": "+2 vs PFC"
+  },
+  "open_reqs": {
+    "total_count": 32,
+    "total_forecast_labor_cost_k": 541,
+    "total_forecast_labor_cost_display": "$541K",
+    "by_sub_leader": [
+      {
+        "name": "Hardik Shah",
+        "count": 24,
+        "forecast_labor_cost_k": 273,
+        "count_display": "24 reqs",
+        "forecast_labor_cost_display": "$273K"
+      },
+      {
+        "name": "Henrik Rosenstand",
+        "count": 5,
+        "forecast_labor_cost_k": 137,
+        "count_display": "5 reqs",
+        "forecast_labor_cost_display": "$137K"
+      },
+      {
+        "name": "Dan DiStefano",
+        "count": 3,
+        "forecast_labor_cost_k": 131,
+        "count_display": "3 reqs",
+        "forecast_labor_cost_display": "$131K"
+      }
+    ],
+    "upcoming_starts": [
+      {
+        "req_id": "10645BR",
+        "title": "Test Automation Engineer",
+        "sub_leader": "Hardik Shah",
+        "start_date": "Jul 6, 2026",
+        "type": "Replacement",
+        "employee_to_replace": "Stephanie Ann Montojo",
+        "forecast_labor_cost_k": 22,
+        "meta_display": "Hardik Shah · Replacement · was Stephanie Ann Montojo · $22K"
+      },
+      {
+        "req_id": "11035BR",
+        "title": "Product Director, Platform & Resource Planning",
+        "sub_leader": "Dan DiStefano",
+        "start_date": "Jul 16, 2026",
+        "type": "Replacement",
+        "employee_to_replace": "Chris Challenor",
+        "forecast_labor_cost_k": 110,
+        "meta_display": "Dan DiStefano · Replacement · was Chris Challenor · $110K"
+      },
+      {
+        "req_id": "10909BR",
+        "title": "Senior Software Engineer Manager",
+        "sub_leader": "Hardik Shah",
+        "start_date": "Aug 1, 2026",
+        "type": "Replacement",
+        "employee_to_replace": "Bradley Baxter",
+        "forecast_labor_cost_k": 26,
+        "meta_display": "Hardik Shah · Replacement · was Bradley Baxter · $26K"
+      },
+      {
+        "req_id": "10878BR",
+        "title": "Performance Testing Architect",
+        "sub_leader": "Hardik Shah",
+        "start_date": "Aug 1, 2026",
+        "type": "Replacement",
+        "employee_to_replace": "Mike Urquiola",
+        "forecast_labor_cost_k": 12,
+        "meta_display": "Hardik Shah · Replacement · was Mike Urquiola · $12K"
+      },
+      {
+        "req_id": "10924BR",
+        "title": "Principal Database Architect",
+        "sub_leader": "Hardik Shah",
+        "start_date": "Aug 1, 2026",
+        "type": "Replacement",
+        "employee_to_replace": "Liam O'Brien",
+        "forecast_labor_cost_k": 12,
+        "meta_display": "Hardik Shah · Replacement · was Liam O'Brien · $12K"
+      }
+    ]
+  },
+  "vendor_variances": {
+    "top_over_budget": [
+      {
+        "vendor": "7N A/S",
+        "annual_cfc_k": 830,
+        "var_vs_budget_k": 128,
+        "var_vs_pfc_k": 3,
+        "annual_cfc_display": "$830K",
+        "var_vs_budget_display": "+$128K vs Budget"
+      },
+      {
+        "vendor": "Straker Translations Inc",
+        "annual_cfc_k": 76,
+        "var_vs_budget_k": 76,
+        "var_vs_pfc_k": 0,
+        "annual_cfc_display": "$76K",
+        "var_vs_budget_display": "+$76K vs Budget"
+      },
+      {
+        "vendor": "Highsoft",
+        "annual_cfc_k": 62,
+        "var_vs_budget_k": 62,
+        "var_vs_pfc_k": 0,
+        "annual_cfc_display": "$62K",
+        "var_vs_budget_display": "+$62K vs Budget"
+      },
+      {
+        "vendor": "Vantagepoint AWS",
+        "annual_cfc_k": 276,
+        "var_vs_budget_k": 14,
+        "var_vs_pfc_k": 10,
+        "annual_cfc_display": "$276K",
+        "var_vs_budget_display": "+$14K vs Budget"
+      },
+      {
+        "vendor": "Amazon Web Services",
+        "annual_cfc_k": 92,
+        "var_vs_budget_k": 11,
+        "var_vs_pfc_k": 4,
+        "annual_cfc_display": "$92K",
+        "var_vs_budget_display": "+$11K vs Budget"
+      }
+    ],
+    "top_under_budget": [
+      {
+        "vendor": "Tina Wang",
+        "annual_cfc_k": 10,
+        "var_vs_budget_k": -187,
+        "var_vs_pfc_k": -14,
+        "annual_cfc_display": "$10K",
+        "var_vs_budget_display": "−$187K vs Budget"
+      },
+      {
+        "vendor": "Vantagepoint Azure",
+        "annual_cfc_k": 92,
+        "var_vs_budget_k": -48,
+        "var_vs_pfc_k": -11,
+        "annual_cfc_display": "$92K",
+        "var_vs_budget_display": "−$48K vs Budget"
+      },
+      {
+        "vendor": "OCI",
+        "annual_cfc_k": 155,
+        "var_vs_budget_k": -40,
+        "var_vs_pfc_k": -18,
+        "annual_cfc_display": "$155K",
+        "var_vs_budget_display": "−$40K vs Budget"
+      },
+      {
+        "vendor": "Yanrong Zhang",
+        "annual_cfc_k": 163,
+        "var_vs_budget_k": -23,
+        "var_vs_pfc_k": -6,
+        "annual_cfc_display": "$163K",
+        "var_vs_budget_display": "−$23K vs Budget"
+      }
+    ]
+  },
+  "risks_opportunities": {
+    "populated": false,
+    "risks_total_k": null,
+    "opportunities_total_k": null,
+    "net_k": null,
+    "items": []
+  },
+  "narrative": "P&T A&E and PS is tracking $232K under Budget for 2026 ($28.6M CFC vs $28.8M Budget) and $353K below the prior forecast. Labor is $705K under budget on FX impact, attrition savings, and start-date timing, partly offset by Non-Labor running $472K over (Prof. Svcs and a Travel reallocation from PST Exec Admin, with 7N temp labor $128K over). 32 open reqs carry $541K of forecast labor, mostly in Hardik Shah's org, loading into Q3 with the $110K Product Director backfill (Chris Challenor) starting July 16."
+}

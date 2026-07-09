@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "section": "release_timeline",
+    "title": "Release Timeline",
+    "product": "Deltek Vantagepoint",
+    "source": {
+      "system": "Smartsheet",
+      "sheet_name": "Vantagepoint Release Schedules",
+      "sheet_id": 4153789586034564,
+      "url": "https://app.smartsheet.com/sheets/28M9Jv9C9x356H826fX3Pvp8gPpQmXFwjM27Xpj1?view=gantt"
+    },
+    "window": "Rolling: current + next several (2026.1 through 2027.4)",
+    "as_of": "2026-07-08",
+    "last_refreshed": "2026-07-09T02:40:03+00:00",
+    "cadence": "Quarterly",
+    "lifecycle": [
+      "Planning",
+      "Development",
+      "RC / Handoff",
+      "Cloud Certification",
+      "On-prem GA + Availability",
+      "Cloud Cohort Rollout",
+      "Complete"
+    ],
+    "notes": [
+      "Scope shown is Deltek Vantagepoint (its own Smartsheet). Maconomy populates the block below once its schedule is connected.",
+      "Cloud cohort waves (#1/#2/#3) are now scheduled through 2027.4. 2027.3 and 2027.4 gained full customer-availability windows and cohort dates as of the 2026-07-08 refresh.",
+      "On-prem GA equals the start of each release's customer-availability window. All dates pull live from the source Smartsheet.",
+      "For 2027.3 and 2027.4, CA windows and cohort dates are authoritative from Smartsheet; RC-handoff carried from the prior horizon plan and dev/cloud-cert windows are estimated pending version-tagged rows."
+    ]
+  },
+  "headline": "2026.2 in cloud rollout (2 of 3 cohorts; next Cohort #3 on Jul 25, 2026); 2026.3 GA'd for cloud (cohorts from Aug 22); 2026.4 in development (RC Sep 14); 2027.1 in planning.",
+  "changes": {
+    "since": null,
+    "note": "",
+    "items": []
+  },
+  "releases": [
+    {
+      "version": "2026.1",
+      "label": "Vantagepoint 2026.1",
+      "draft": false,
+      "lifecycle_stage": "Complete",
+      "lifecycle_index": 6,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2025-05-30",
+        "finish": "2026-04-11"
+      },
+      "milestones": {
+        "rc_handoff": "2025-12-19",
+        "cloud_certification": {
+          "start": null,
+          "finish": null
+        },
+        "on_prem_ga": "2026-01-12",
+        "on_prem_note": "On-prem release + RVP start (kickoff 01/14)",
+        "customer_availability": {
+          "start": "2026-01-12",
+          "finish": "2026-04-11"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2026-02-14",
+          "state": "complete"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2026-03-14",
+          "state": "complete"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2026-04-11",
+          "state": "complete"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 3,
+        "total": 3
+      },
+      "next_up": "Rollout complete",
+      "extra": {}
+    },
+    {
+      "version": "2026.2",
+      "label": "Vantagepoint 2026.2",
+      "draft": false,
+      "lifecycle_stage": "Cloud Cohort Rollout",
+      "lifecycle_index": 5,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2025-11-01",
+        "finish": "2026-07-25"
+      },
+      "milestones": {
+        "rc_handoff": "2026-03-13",
+        "cloud_certification": {
+          "start": null,
+          "finish": null
+        },
+        "on_prem_ga": "2026-03-30",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2026-03-30",
+          "finish": "2026-07-25"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2026-05-23",
+          "state": "complete"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2026-06-20",
+          "state": "complete"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2026-07-25",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 2,
+        "total": 3
+      },
+      "next_up": "Cohort #3 on Jul 25, 2026",
+      "extra": {}
+    },
+    {
+      "version": "2026.3",
+      "label": "Vantagepoint 2026.3",
+      "draft": false,
+      "lifecycle_stage": "On-prem GA + Availability",
+      "lifecycle_index": 4,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2025-11-14",
+        "finish": "2026-10-17"
+      },
+      "milestones": {
+        "rc_handoff": "2026-06-15",
+        "cloud_certification": {
+          "start": "2026-06-15",
+          "finish": "2026-07-10"
+        },
+        "on_prem_ga": "2026-07-06",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2026-07-06",
+          "finish": "2026-10-17"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2026-08-22",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2026-09-19",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2026-10-17",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "Cloud certification done ~Jul 10",
+      "extra": {}
+    },
+    {
+      "version": "2026.4",
+      "label": "Vantagepoint 2026.4",
+      "draft": false,
+      "lifecycle_stage": "Development",
+      "lifecycle_index": 1,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2026-03-16",
+        "finish": "2026-12-25"
+      },
+      "milestones": {
+        "rc_handoff": "2026-09-14",
+        "cloud_certification": {
+          "start": "2026-09-14",
+          "finish": "2026-10-02"
+        },
+        "on_prem_ga": "2026-10-05",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2026-10-05",
+          "finish": "2026-12-25"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2026-10-24",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2026-11-14",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2026-12-12",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "RC / handoff Sep 14, 2026",
+      "extra": {
+        "sprint_1_begin": "2026-04-20"
+      }
+    },
+    {
+      "version": "2027.1",
+      "label": "Vantagepoint 2027.1 (Draft)",
+      "draft": true,
+      "lifecycle_stage": "Planning",
+      "lifecycle_index": 0,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2026-02-13",
+        "finish": "2027-04-10"
+      },
+      "milestones": {
+        "rc_handoff": "2026-12-11",
+        "cloud_certification": {
+          "start": "2026-12-22",
+          "finish": "2027-01-25"
+        },
+        "on_prem_ga": "2027-01-18",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2027-01-18",
+          "finish": "2027-04-10"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2027-02-13",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2027-03-13",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2027-04-10",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "Sprint 1 begins Jul 20, 2026",
+      "extra": {
+        "scope_readout": "2026-07-21",
+        "sprint_1_begin": "2026-07-20"
+      }
+    },
+    {
+      "version": "2027.2",
+      "label": "Vantagepoint 2027.2 (Draft)",
+      "draft": true,
+      "lifecycle_stage": "Planning",
+      "lifecycle_index": 0,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2026-10-19",
+        "finish": "2027-07-17"
+      },
+      "milestones": {
+        "rc_handoff": "2027-03-05",
+        "cloud_certification": {
+          "start": "2027-03-16",
+          "finish": "2027-04-12"
+        },
+        "on_prem_ga": "2027-04-05",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2027-04-05",
+          "finish": "2027-07-17"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2027-05-08",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2027-06-19",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2027-07-17",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "RC / handoff Mar 5, 2027",
+      "extra": {}
+    },
+    {
+      "version": "2027.3",
+      "label": "Vantagepoint 2027.3 (Draft)",
+      "draft": true,
+      "lifecycle_stage": "Planning",
+      "lifecycle_index": 0,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2027-01-16",
+        "finish": "2028-01-14"
+      },
+      "milestones": {
+        "rc_handoff": "2027-06-21",
+        "cloud_certification": {
+          "start": "2027-06-21",
+          "finish": "2027-07-02"
+        },
+        "on_prem_ga": "2027-07-05",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2027-07-05",
+          "finish": "2028-01-14"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2027-08-21",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2027-09-18",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2027-10-16",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "RC / handoff Jun 21, 2027",
+      "extra": {}
+    },
+    {
+      "version": "2027.4",
+      "label": "Vantagepoint 2027.4 (Draft)",
+      "draft": true,
+      "lifecycle_stage": "Planning",
+      "lifecycle_index": 0,
+      "lifecycle_total": 6,
+      "window": {
+        "start": "2027-04-16",
+        "finish": "2028-03-10"
+      },
+      "milestones": {
+        "rc_handoff": "2027-09-20",
+        "cloud_certification": {
+          "start": "2027-09-20",
+          "finish": "2027-10-01"
+        },
+        "on_prem_ga": "2027-10-04",
+        "on_prem_note": "On-prem release + RVP start",
+        "customer_availability": {
+          "start": "2027-10-04",
+          "finish": "2028-03-10"
+        }
+      },
+      "cohorts": [
+        {
+          "name": "Cohort #1",
+          "date": "2027-10-30",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #2",
+          "date": "2027-11-20",
+          "state": "upcoming"
+        },
+        {
+          "name": "Cohort #3",
+          "date": "2027-12-11",
+          "state": "upcoming"
+        }
+      ],
+      "cohort_progress": {
+        "complete": 0,
+        "total": 3
+      },
+      "next_up": "RC / handoff Sep 20, 2027",
+      "extra": {}
+    }
+  ],
+  "horizon": []
+}

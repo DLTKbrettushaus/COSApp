@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #00256C;
+  --color-navy-dark: #001A4D;
+  --color-brand-teal: #14B8B1;
+  --color-brand-sky: #5BC2E7;
+  --color-app-bg: #F4F6FB;
+  --color-app-text: #1A2233;
+  --color-muted: #6B7585;
+  --color-muted-2: #9AA3B0;
+  --color-card: #FFFFFF;
+  --color-border: #E3E8F1;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+body {
+  background-color: #F4F6FB;
+  color: #1A2233;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}

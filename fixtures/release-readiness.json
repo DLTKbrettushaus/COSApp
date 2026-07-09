@@ -1,0 +1,193 @@
+{
+  "last_refreshed": "2026-07-08T08:43:48.480714-05:00",
+  "source": "Smartsheet · Release Details (sheet 4067417354725252)",
+  "changes": [],
+  "callouts": [
+    {
+      "tone": "watch",
+      "text": "Vantagepoint Migration to Azure yellow a 2nd week; new US Basic/Flex onboarding starts Jul 9, gated on HDP, Splunk and pipeline validation."
+    },
+    {
+      "tone": "watch",
+      "text": "Vantagepoint-UKG Integration yellow for a 13th week; self-service GA slipped from 2026.3 to 2026.4 pending a third-party test partner contract."
+    },
+    {
+      "tone": "watch",
+      "text": "Slippages to track: Maconomy DPL legal now Oct 1 (from Sep 1) and PIM PA's plan to map 17 SaaS clients (was Jun 1)."
+    },
+    {
+      "tone": "positive",
+      "text": "12 of 14 releases green, with a July GA/rollout wave: Maconomy Essentials 2026.3 (Jul 10) and Maconomy 2026.2 Cohort 3 prod (Jul 11)."
+    }
+  ],
+  "families": [
+    {
+      "name": "Vantagepoint",
+      "rollup_status": "amber",
+      "release_count": 6,
+      "releases": [
+        {
+          "name": "Vantagepoint Migration to Azure",
+          "status": "amber",
+          "status_change": "right",
+          "impact": "high",
+          "product_manager": "Brent Johnson",
+          "rollout_window": "Jul 09, 2026 – Mar 31, 2028",
+          "headline": "Yellow for a 2nd week on open technical issues (HDP, Splunk, pipeline validation); new US Basic/Flex onboarding begins Jul 9 with internal/partner environments already live.",
+          "full_summary": "Overall status remains yellow for the second week as the Cloud team works through open technical issues (HDP, Splunk and Automation Pipeline validation); all activities are expected to be completed new US Basic and Flex customer onboarding starting July 9. Internal and partner environments are now live on Azure and serving as an important validation step ahead of new customer onboarding.\n\nBusiness readiness activities remain on track. An internal and partner training session was held on Jun 17, prior to the first customer communication was sent on Jun 25 alerting customers of the upcoming change. Welcome letters and other documentation are being updated."
+        },
+        {
+          "name": "Vantagepoint-UKG Integration",
+          "status": "amber",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Daniel DiStefano",
+          "rollout_window": "Jul 28, 2025 – Feb 14, 2026",
+          "headline": "Yellow for a 13th week as self-service GA pushes from 2026.3 to 2026.4; a third-party test-partner contract is still being finalized and 2 buyers await provisioning.",
+          "full_summary": "The overall project status continues yellow for the thirteenth week as GA (when customers have the ability to self-service/activate the integration within the product) has pushed from the 2026.3 to 2026.4 release. We are still finalizing a contract with a third-party partner to assist with the environment to enable thorough testing on integration.\n\nTwo customers have purchased the integration to-date, though neither has implemented it as the team works through provisioning."
+        },
+        {
+          "name": "Vantagepoint 2026.2",
+          "status": "green",
+          "status_change": "right",
+          "impact": "high",
+          "product_manager": "Melissa Coffey",
+          "rollout_window": "Mar 30, 2026 – Jul 25, 2026",
+          "headline": "Green; Cloud Cohorts 1 and 2 rolled out May 23 and Jun 20, Cohort 3 upgrades Jul 25. AI-driven enhancements and Harmony headline the release.",
+          "full_summary": "The overall project status remains green as cloud production rollout to Cohort 1 and 2 was successfully completed on May 23 and Jun 20, respectively. Cohort 3 upgrades are planned on Jul 25. This release focuses on AI-driven enhancements, introduces Harmony, and delivers othe2r key notable features (document automation for employee resumes, expanded invoice approval workflows, etc.).\n\nBusiness readiness execution activities remain on track."
+        },
+        {
+          "name": "Vision to Vantagepoint Acceleration Phase 2",
+          "status": "green",
+          "status_change": "right",
+          "impact": "high",
+          "product_manager": "Melissa Coffey",
+          "rollout_window": "Jan 30, 2025 – Mar 31, 2027",
+          "headline": "Green; 615 SaaS upgrade dates assigned for 2026 with 145 complete under the 8-Week Upgrade Program, followed by a Cloud inventory reconciliation.",
+          "full_summary": "The project remains on track with a green status. The Auto Enrollment and Guided Selection initiative is underway and is supported by the 8-Week Upgrade Program. This program enables SaaS clients to choose a date, guided by Cloud, Deltek, and Partner recommendations, or those without an upgrade date to be automatically assigned a date by Deltek Cloud. 615 upgrade dates are assigned for 2026, with 145/615 complete. Following a review of the Cloud Inventory, a reconciliation process will be conducted to address any discrepancies between Cloud and the repository. This review will start with collaboration between CSM and Cloud teams and will later extend to GPA."
+        },
+        {
+          "name": "Vantagepoint 2026.3",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Melissa Coffey",
+          "rollout_window": "Jul 06, 2026 – Oct 17, 2026",
+          "headline": "Green; released to on-prem Jul 6, with an Aug 7 go/no-go on Draft Invoice Approvals. Enterprise Cloud shifts to a quarterly/semi-annual cadence this release.",
+          "full_summary": "The overall project remains green. The release was made available to on premise customers on Jul 6. Cohort 2 and Enterprise Cloud customer preview environments have been upgraded. While Draft Invoice Approvals will be available for testing in 2026.3 RVP, a decision will be made on Aug 7 on whether it will be approved for release to customer production systems.\n\nAll Enterprise Cloud customers (with the exception of 4 customers) will move to a quarterly/semi-annual upgrade cadence starting with this release. Production rollout (to Enterprise and non-Enterprise customers) is scheduled between Jul–Nov 2026."
+        },
+        {
+          "name": "Vantagepoint 2026.4",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Melissa Coffey",
+          "rollout_window": "Oct 05, 2026 – Dec 12, 2026",
+          "headline": "Green; development underway since Apr 20, Business Readiness Kickoff rescheduled to Jul 8, with production rollout scheduled Oct–Dec 2026.",
+          "full_summary": "The overall project status is green. Development began on Apr 20, and scope was reviewed with P&T leadership on Apr 21. The Business Readiness Kickoff began on Jun 10 but was not completed due to time constraints. It is now scheduled to be completed on Jul 8. Detailed readiness planning discussions with functional representatives are planned for Jul–Aug. Production rollout to customers is scheduled between Oct–Dec 2026."
+        }
+      ]
+    },
+    {
+      "name": "Maconomy",
+      "rollup_status": "green",
+      "release_count": 4,
+      "releases": [
+        {
+          "name": "Maconomy Enterprise OCI",
+          "status": "green",
+          "status_change": "right",
+          "impact": "high",
+          "product_manager": "Chris Challenor",
+          "rollout_window": "Jul 01, 2025 – Dec 31, 2028",
+          "headline": "Green; POD 13 (8 clients) running May 21–Aug 14 with Redpath and Pearl Meyer targeted Jul 11, on track for the full 112-client migration by Dec 2027.",
+          "full_summary": "The overall project status continues to be green as the team is working on the second POD (13) which contains 8 clients and is expected to run from May 21 to Aug 14.  3 customers have already been completed with Redpath and Pearl Meyer targeted for Jul 11.​  The first POD (18), contained 3 clients and was completed May 4.  All in all, there are 18 PODS containing a total of 112 clients that need to be migrated.  Partner Silversoft has asked to pause any migrations for their clients due to an outage with BDO a prior weekend but the team has determined it wasn't attributed to OCI and is meeting this week to address this.  In addition, based on findings from migrations to date, the team is reducing the ramp up which was planned to start in September.  It is not anticipated, however, that this will impact the original target of completing all migrations by Dec 2027."
+        },
+        {
+          "name": "Maconomy and Essentials 2026.2",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Daniel DiStefano",
+          "rollout_window": "May 04, 2026 – Jul 31, 2026",
+          "headline": "Green; DFME GA delivered Apr 10, Cohort 2 upgraded in prod Jun 6, and Cohort 3 prod upgrade scheduled Jul 11 after a Jun 25 sandbox pass.",
+          "full_summary": "The overall project status continues to be green.  ​Development delivered the GA Release and documentation for DFME as planned on Apr 10.  The DFME Cohort 2 quarterly upgrade was completed in Prod the weekend of Jun 6 as planned.  Cohort 3 was upgraded in Sandbox on Jun 25 as planned and Prod is scheduled for Jul 11."
+        },
+        {
+          "name": "Maconomy Enterprise 2026.1",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Daniel DiStefano",
+          "rollout_window": "Jan 09, 2026 – Apr 31, 2026",
+          "headline": "Green; GA delivered on-prem Jan 9. DPL legal slipped again to Oct 1 (from Sep 1) on resource issues, though no customers are currently waiting on it.",
+          "full_summary": "The overall project status continues to be green.  The product was released to GA as planned on Jan 9 with general availability for On-Prem.  DPL legal has once again slipped, now targeted for Oct 1 (from Sep 1) due to resource issues but there are currently no customers awaiting Legal at this time.  DPL PS was fully delivered on Apr 15 and Valkey support for both AWS and OCI was fully delivered on Apr 24, as planned."
+        },
+        {
+          "name": "Maconomy, Essentials & Flex 2026.3",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Daniel DiStefano",
+          "rollout_window": "Jul 10, 2026 – Oct 31, 2026",
+          "headline": "Green; feature complete and in regression testing, on target for GA Jul 10. Essentials and Flex migration activities run August through October.",
+          "full_summary": "The overall project status continues to be green.  Development is now feature complete and regression testing is in progress, on target for GA on Jul 10.  The release will be internal for Enterprise, the next quarterly release for Essentials and the release to support Flex migrations to the quarterly release process.  The Essentials and Flex activities will occur August through October.  Business Readiness activities are in progress, including documentation, communication planning and scheduling a training session for handling extensions to support the Flex migration to containers."
+        }
+      ]
+    },
+    {
+      "name": "PIM",
+      "rollup_status": "green",
+      "release_count": 3,
+      "releases": [
+        {
+          "name": "PIM PA Module Sunset Plan",
+          "status": "green",
+          "status_change": "right",
+          "impact": "moderate",
+          "product_manager": "Ed Zanaty",
+          "rollout_window": "Jan 30, 2026 – Jan 31, 2028",
+          "headline": "Green; PA module moves to sustaining support Jan 2027 with AM contract language at renewals, but understanding the 17 SaaS clients' migration plans has slipped past Jun 1.",
+          "full_summary": "The project remains in a green status. An external communication was sent to impacted clients on January 30, advising that the PIM PA Module will transition to sustaining support in January 2027. The project team with legal have agreed to add language to the AM supporting the move to sustaining support, this will be shared with clients at renewals. The next focus of understanding the migration plans of the 17 SaaS Clients by June 1 has slipped."
+        },
+        {
+          "name": "PIM 26.0",
+          "status": "green",
+          "status_change": "right",
+          "impact": "low",
+          "product_manager": "Ed Zanaty",
+          "rollout_window": "May 21, 2026 – Jul 04, 2026",
+          "headline": "Green; on-prem released May 8 with GA concluding Jul 4.",
+          "full_summary": "The PIM 26.0 remains green. OnPrem was released May 8 with GA concluding July 4."
+        },
+        {
+          "name": "PIM 26.1",
+          "status": "green",
+          "status_change": "right",
+          "impact": "low",
+          "product_manager": "Ed Zanaty",
+          "rollout_window": "Sep 18, 2026 – Nov 21, 2026",
+          "headline": "Green; development began May 4, scope review pending with leadership and the Business Readiness Kickoff pushing from late June into July.",
+          "full_summary": "The overall project status is green. Development began on May 4. Scope review for PIM 26.1 is pending with leadership. The Business Readiness Kickoff was targeted for late June & will push into July."
+        }
+      ]
+    },
+    {
+      "name": "WorkBook",
+      "rollup_status": "green",
+      "release_count": 1,
+      "releases": [
+        {
+          "name": "WorkBook 14.2",
+          "status": "green",
+          "status_change": "right",
+          "impact": "low",
+          "product_manager": "Michael Mclean",
+          "rollout_window": "TBD",
+          "headline": "Green; development in progress, targeting branching Oct 9 and an on-prem release Nov 26, 2026, with the SaaS rollout plan still in progress.",
+          "full_summary": "The overall project status for WorkBook 14.2 remains green. Development is in progress and target is branching Oct. 9 and release Nov. 26, 2026 where the release will be available for on-prem Customers. Roll-out plan for SaaS is work in progress."
+        }
+      ]
+    }
+  ]
+}

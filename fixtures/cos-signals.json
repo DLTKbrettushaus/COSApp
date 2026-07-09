@@ -1,0 +1,59 @@
+{
+  "section": "top_signals",
+  "last_refreshed": "2026-07-09T07:00:00-05:00",
+  "window": {
+    "start": "2026-07-03",
+    "end": "2026-07-09",
+    "days_found": 5
+  },
+  "items": [
+    {
+      "priority": "high",
+      "headline": "AE&PS Capability Review today - VP Scalability + agent command-center ownership, Dinakar in the room",
+      "body": "Today's 3:30 review is the highest-stakes room: the VP Scalability program (plan due 7/9) is on the agenda and Francis presents two agent command-center / control-tower concepts with Dinakar present. The move Bret pre-socialized is to hold the line that persona-based, in-flow command centers get built natively by the VP/Maconomy teams rather than owned as a single surface by SST, while leaving room for SST to provide shared components.",
+      "tag": "DAY 3 · ESCALATING"
+    },
+    {
+      "priority": "high",
+      "headline": "AI-SDLC standardize-vs-product-specific answer owed Dinakar",
+      "body": "Bret owns reconciling Dinakar's \"standardize\" expectation with product-specific reality, and the method is now on the table: have Jessica run a skill-by-skill diff of the foundational AIDLC skills against the VP-built skills, treat the delta as the VP-specific skill, and encode hard use-skill rules in a per-module claude.md. Still open ahead of the July 10 bar is how out-of-repo context (Aha, SharePoint/online help, Figma) wires in without polluting the foundational skill.",
+      "tag": "DAY 4 · ESCALATING"
+    },
+    {
+      "priority": "high",
+      "headline": "Artelia Maconomy cloud escalation",
+      "body": "The live escalation Neil raised hard (\"Groundhog Day, PWC\") is narrowing: Dan Jarvis's latest read is that infrastructure looks fine and the issue points to custom code in a heavyweight background task (Automated Progress Evaluation), not the pod. Bret is driving root cause with Neil, Carsten, and Dan J. and needs to close the loop with Neil once the answer is confirmed.",
+      "tag": "DAY 3 · STEADY"
+    },
+    {
+      "priority": "med",
+      "headline": "VP 26.4 AI pricing and packaging with Megan",
+      "body": "Linda is holding the entire GTM sequence (Aug soft launch, Oct 5 GA, Nov \"Dela + Vantagepoint\" moment) on this, and external messaging is embargoed until Bret and Megan land it. The 8:30 Michelle 1:1 is the lever today; still to finalize are the eventual \"% of core\" target and the activation/provisioning path the SKU triggers.",
+      "tag": "DAY 3 · ESCALATING"
+    },
+    {
+      "priority": "med",
+      "headline": "VP regional support and e-invoicing - decide supported countries first",
+      "body": "Bret committed at the Interlock to facilitate this and the working group has grown past \"small\" (Dan, Melissa, Adrian, Jen Sorensen, Megan, Lee Peterson, Jan-Willem), with the meeting-setup to-do overdue since 7/3. The first call is which countries Deltek officially supports, which drives the e-invoicing path (native via a partner like Pagero, custom for the rest); Bret still owes pruning to a small core and setting an end-of-summer decision date.",
+      "tag": "DAY 5 · STEADY"
+    },
+    {
+      "priority": "med",
+      "headline": "Vantagepoint Vision demo path to prospects",
+      "body": "Neil wants the vision demo in selected teams' hands fast for net-new logos, and the sequence is a noon regroup with Lisa, Megan, and Alex today into a Greg review on 7/13. The open move is confirming enablement stays scoped to Greg only for now (Jen Sorensen's direction) and then reporting the rollout timeline back.",
+      "tag": "DAY 3 · STEADY"
+    },
+    {
+      "priority": "med",
+      "headline": "Dudek / Replicon-VP integration exit",
+      "body": "The decision landed to stop the Replicon integration, finish only near-done items, and recommend formal abandonment to Dinakar, so the work has shifted from decision to execution. What remains is closing the financial exit offer with Dudek over the next couple weeks and double-checking the other 4-5 affected customers via Kanishka.",
+      "tag": "DAY 4 · STEADY"
+    }
+  ],
+  "changes": [
+    "AE&PS Capability Review is today's highest-stakes room - agent command-center ownership decision added alongside the VP Scalability plan, both in front of Dinakar at 3:30",
+    "AI-SDLC standardization escalated to high - the Jessica skill-diff method is now on the table and the answer to Dinakar is due against the July 10 bar",
+    "Vantagepoint Vision demo to prospects added to top 7 - noon regroup today ahead of the 7/13 Greg review",
+    "Dudek / Replicon-VP exit eased high to med - abandonment decision landed, now shaping the financial exit offer"
+  ]
+}

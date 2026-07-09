@@ -1,0 +1,220 @@
+{
+  "last_refreshed": "2026-07-09T09:00:00-05:00",
+  "window": "July 3 – July 9, 2026",
+  "reports": [
+    {
+      "name": "Dan",
+      "status": "amber",
+      "status_reason": "Ramboll pricing and DAYS-Fabric answer still owed",
+      "key_topics": [
+        {
+          "label": "VP regional-support / e-invoicing working group",
+          "context": "The cross-functional regional-support group you committed to facilitate is still un-kicked-off (to-do open, due 7/31); first decision remains which countries VP officially supports, which drives native (Pagero) vs custom e-invoicing paths."
+        },
+        {
+          "label": "Release-quality proof points for Neil",
+          "context": "Objective CIO/CFO-ready QBR content (automated tests up, defects down, service-degradation narrative) that you and Dan own; the to-do is past its 7/7 date and still needs a push."
+        },
+        {
+          "label": "AI packaging and value-based billing",
+          "context": "Dan is recutting the 2026.4 packaging story (AI in core, platform premium, flex credits as the consumption unit, telemetry in the UI); the token-costing working group with Kanishka is live."
+        }
+      ],
+      "personal_anecdote": {
+        "hook": "Family 4th of July: fireworks, beer, hot dogs",
+        "ask": "Ask Dan how the family 4th turned out; he had the classic fireworks-beer-hot-dogs weekend lined up once the 100-degree heat finally broke.",
+        "anecdote_captured_at": "2026-07-04T12:05:00-05:00"
+      },
+      "escalations_decisions": [
+        {
+          "label": "Ramboll cloud pricing response",
+          "needs": "Set the pricing line (Max vs Amy reconcile still open); the customer is anchored on cost-plus off their on-prem base and it hardens into the December SaaS decision. Untouched since the 7/3 1:1 — now over a week old."
+        },
+        {
+          "label": "DAYS-to-Fabric commercial viability",
+          "needs": "You told Neil you would answer within the month; the to-do carries a 7/31 target. Follow up with Dinakar and the cloud architecture team; Ramboll/Sweco friction keeps it open."
+        },
+        {
+          "label": "Maconomy payments vs IWIN",
+          "needs": "Chris Thomas flagged competitive payments pressure from IWIN at the Interlock; you and Dan agreed to take it offline and decide where it lands (to-do open, due 7/31)."
+        }
+      ],
+      "upcoming_topics": [
+        {
+          "label": "Copenhagen September offsite booking",
+          "why_now": "Premium economy dropped about $1,000 to $3,500; Dan keeps tracking and pulls the trigger soon, and Makati visa lead times still run four to six weeks."
+        },
+        {
+          "label": "Maconomy PM capacity at roughly 2.5 of 5",
+          "why_now": "Your read on backfill vs rebalancing feeds this week's structure plan; Ascend keeps consuming product time."
+        },
+        {
+          "label": "Reflect & Reset mid-year input due 7/24",
+          "why_now": "Your written input on Dan is due 7/24, and your own reflection with Dinakar is due 7/17."
+        }
+      ]
+    },
+    {
+      "name": "Melissa",
+      "status": "red",
+      "status_reason": "Replicon meeting 6+ days past due, still unset",
+      "key_topics": [
+        {
+          "label": "VP team-structure redesign",
+          "context": "You both worked the reduction from 13 teams toward 8-9 with a single point of ownership per team (GM-model push-down); she agrees fewer teams has value but neither of you has landed a clean option or the reporting-line answer yet."
+        },
+        {
+          "label": "VP domain-expertise / talent-density gap",
+          "context": "Melissa's sharpest concern: team owners like Gary and Jessica are thin on domain depth and lost senior resources (James, Michael Miranda moved to data import) are slowing problem-solving; she floated turning Gajewski's recorded training into AI-usable knowledge."
+        },
+        {
+          "label": "27.1 rollout and feature-review bandwidth risk",
+          "context": "Locked decisions hold (three-week sprints, bugs as PBIs, feature-review process); Hardik surfaced a team-owner concern that PDM bandwidth may not cover the feature-review step and is raising it with her."
+        }
+      ],
+      "personal_anecdote": {
+        "hook": "Bought her black lab a cooling bed",
+        "ask": "Ask how the lab is coping with the heat; she bought him a cooling bed since the house has no AC and it hit 93.",
+        "anecdote_captured_at": "2026-07-02T09:03:37-05:00"
+      },
+      "escalations_decisions": [
+        {
+          "label": "Replicon-VP alignment meeting (past due)",
+          "needs": "Convene Dinakar, Chris, Neil, and Jen on productized vs services/custom; the to-do slipped from 6/26, blew through 7/3, and is still Not started per the daily briefings. You own it; set it today."
+        },
+        {
+          "label": "Command center ownership call",
+          "needs": "Decide admin-only vs multi-user ownership; the SST watch-list UI is additive but the ownership call is yours."
+        },
+        {
+          "label": "Feature-review readiness milestone",
+          "needs": "Hardik wants a way to track feature-review readiness so 27.1 stays on schedule; decide with Melissa whether a prerequisite milestone/tracking is needed and what lever to pull if PM bandwidth is short."
+        }
+      ],
+      "upcoming_topics": [
+        {
+          "label": "VP team-structure proposal to bring back",
+          "why_now": "She could not yet land good options; her maturing read feeds the pod and talent-density plan Dinakar expects."
+        },
+        {
+          "label": "Capability-spec determinism concern",
+          "why_now": "You flagged Dawn is making the AI-SDLC capability spec too deterministic when it should be guidance and let AI decide; Melissa is looking into it and it feeds 27.2."
+        },
+        {
+          "label": "IDR / Ask Dela data-lake storage direction",
+          "why_now": "At the 7/8 SST-VP tag-up she asked where data lands if SST moves online detection to a data lake; no support plan exists yet and it shapes the IDR2 path."
+        }
+      ]
+    },
+    {
+      "name": "Henrik",
+      "status": "amber",
+      "status_reason": "OOO to 7/20; items routing to you",
+      "key_topics": [
+        {
+          "label": "OOO through July 20; items routing to you",
+          "context": "Henrik is out until July 20 with Peter Hemmingsen covering daily; the Maconomy Extension Upgrade (Extender) gap analysis he emailed you and Dan feeds Jason's Copenhagen trip this week."
+        },
+        {
+          "label": "P1 close-out with Henrik offline",
+          "context": "Verify the final RCA landed (Chris King finalizing) and close the loop with Neil; the signed-off-or-dropped question on the old approval-workflow defect (shipping only in 26.4) still needs an answer from Henrik's side."
+        },
+        {
+          "label": "Maconomy service-ownership model",
+          "context": "Gaurav is pitching an SRE-style continuous-engineering function plus India-based senior hiring; Maconomy observability sits at roughly 60% with Henrik, Sigrun, and Mark closing the gap in 26.4."
+        }
+      ],
+      "personal_anecdote": {
+        "hook": "Took his two horses to a training event",
+        "ask": "Ask how the training event went with the horses; he ran straight to it after your last 1:1, right before two weeks off.",
+        "anecdote_captured_at": "2026-07-02T09:03:37-05:00"
+      },
+      "escalations_decisions": [
+        {
+          "label": "Maconomy Extension Upgrade (Extender) gap for Jason",
+          "needs": "Jason needs the detail by end of week for his Copenhagen trip (to-do due 7/10); with Henrik OOO it routes to Peter or Jonas."
+        },
+        {
+          "label": "P1 final RCA and the 26.4 defect question",
+          "needs": "Confirm the RCA landed and close the loop with Neil; separately get the answer on where the approval-workflow defect fix dropped. Gaurav says he cannot face the customer again."
+        },
+        {
+          "label": "Opus access for PeoplePlanner developers",
+          "needs": "Henrik named Jerome Juarbal (Ken Asanio already has access); a quick approval unblocks his devs and protects the AI momentum he flagged."
+        }
+      ],
+      "upcoming_topics": [
+        {
+          "label": "Maconomy engineering structure and succession",
+          "why_now": "Gaurav's SRE proposal, India hiring, and succession concerns need your position before Henrik returns 7/20; it folds into the team-lead walk-through he agreed to."
+        },
+        {
+          "label": "AI-SDLC Maconomy alignment",
+          "why_now": "Artifact storage is still open (Maconomy lives in Perforce, not TFS) and it is roughly 30% of the September offsite agenda."
+        },
+        {
+          "label": "Reflect & Reset mid-year input due 7/24",
+          "why_now": "Your written input on Henrik is due 7/24, and he is out until 7/20."
+        }
+      ]
+    },
+    {
+      "name": "Hardik",
+      "status": "amber",
+      "status_reason": "Scalability review is today; Gary decision live",
+      "key_topics": [
+        {
+          "label": "VP scalability capability review (today, 7/9)",
+          "context": "You walked the deck in the 7/7 1:1; open decisions include summary tables (new vs updated reports, leaning new for project earnings), custom stored procedures (CSI rollout blocked, no decision yet), and Dela for multi- vs single-record. Dinakar wants the 'what is it yielding' answer preempted and a monthly cadence."
+        },
+        {
+          "label": "IDR2 service migration to SST's Dela platform",
+          "context": "At the 7/8 SST-VP tag-up Hardik flagged VP pulled IDR support back over an SST issue that the new SST/Dela IDR service already fixes; he has Neelam scoping the effort to adopt it, likely can't fit 26.4, and wants your read on the path and the backboarding fallback."
+        },
+        {
+          "label": "Gary and the AI code-gen architecture",
+          "context": "Hardik won't let Gary replicate his Team 4/timesheet AI code-gen approach elsewhere until productivity and quality gains are proven; he wants three architects incl Michael Miranda to review it, and flagged Gary's PR-review bottleneck and reluctance to let the team understand the approach."
+        }
+      ],
+      "personal_anecdote": {
+        "hook": "Weekend visiting old school friends from India",
+        "ask": "Ask Hardik about the weekend with his school friends from back in India; sounded like a good couple of days catching up.",
+        "anecdote_captured_at": "2026-07-07T16:00:00-05:00"
+      },
+      "escalations_decisions": [
+        {
+          "label": "Gary performance and trust decision",
+          "needs": "Hardik signaled Gary's days may be numbered (won't collaborate, may roll out changes behind the scenes, ~6 weeks unproven); you pushed the 'don't ride past your stop' point. Decide the air cover and timeline, and watch for unilateral rollout."
+        },
+        {
+          "label": "Stored-procedure readout to Dinakar (due 7/10)",
+          "needs": "Firm the corrected story after Carter's inaccuracies; the CSI custom-SP decision is still unresolved (7/7 meeting ran out of time). Your input this week."
+        },
+        {
+          "label": "Doug Baker health situation",
+          "needs": "Carried from earlier; no update surfaced this window. Check in with Hardik and decide together whether HR should be looped in. Stay close."
+        }
+      ],
+      "upcoming_topics": [
+        {
+          "label": "QE and automation org restructure (January)",
+          "why_now": "Hardik briefed Cher and June on moving SMEs under Cher and consolidating automated testing (QE roughly halving at 80% coverage); you asked to understand it better before it proceeds."
+        },
+        {
+          "label": "Ken retirement 7/24 and Zarina succession",
+          "why_now": "Ken retires 7/24 and Zarina is back the first week of August; with ~26 VP openings and India onboarding underway, the succession plan is on the clock."
+        },
+        {
+          "label": "Expense-report tax defect (26.1 regression)",
+          "why_now": "High blast radius with hard-to-repair data; remediation and comms ran 7/2. Expect the messaging call to reach you if it escalates."
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "Hardik: VP scalability capability review is today (7/9) — the deck you walked in the 7/7 1:1 goes up, with summary-table, custom-SP, and Dela decisions still open.",
+    "Hardik: new thread — IDR2 migration to SST's Dela-platform service surfaced at the 7/8 SST-VP tag-up; Hardik is leaning to adopt it, unlikely to fit 26.4, and wants your read.",
+    "Melissa stays red: the Replicon-VP alignment meeting is still unset, now 6+ days past its 7/3 date.",
+    "Dan: Ramboll pricing and the DAYS-to-Fabric answer remain untouched since the 7/3 1:1, now over a week old."
+  ]
+}

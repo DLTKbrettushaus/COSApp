@@ -1,0 +1,92 @@
+{
+  "section": "ai_pm_pulse",
+  "last_refreshed": "2026-07-06T04:00:00-05:00",
+  "week_of": "2026-06-29 to 2026-07-05",
+  "items": [
+    {
+      "category": "Foundation Models",
+      "title": "Fable 5 comes back online July 1 after a 19-day government ban, bundled with a permanent pre-release access pact between Anthropic and the US government",
+      "summary": "Commerce lifted the emergency export controls on June 30 and Anthropic restored Fable 5 globally July 1, but the return came with a four-part compact: pre-release government access to future frontier models, rapid threat-intel sharing, participation in a vulnerability clearinghouse, and a joint jailbreak-severity scoring framework with Amazon, Microsoft, and Google. For Bret this is the clearest signal yet that the model layer Dela sits on can be gated by forces outside any vendor's control, which strengthens the case to keep Dela model-portable rather than hard-wired to one lab. A near-term operational note for anyone building on it: Fable 5's subscription inclusion ends at the July 7 billing cliff, after which usage bills through credits.",
+      "sources": [
+        {
+          "name": "Anthropic (redeployment post)",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html"
+        },
+        {
+          "name": "VentureBeat",
+          "url": "https://venturebeat.com/technology/anthropic-is-bringing-back-claude-fable-5-globally-after-us-lifts-export-control-order-where-can-enterprises-access-it"
+        }
+      ],
+      "date": "2026-07-01"
+    },
+    {
+      "category": "Industry Signals · GovCon",
+      "title": "White House moves to finalize voluntary frontier-model standards with a firm August 1 deadline; announcement expected the week of July 7",
+      "summary": "FT and Reuters reported July 2 that the administration is close to finalizing the voluntary pre-release framework mandated by the June 2 executive order, defining which models are 'covered frontier models,' the mechanics of a 30-day government review window, and international access rules. Though nominally voluntary, the Fable 5 episode showed labs that skip it risk emergency controls, so it is de facto required. This matters for Deltek's GovCon surface (Costpoint, Costpoint GCS): the same policy machinery producing model-access rules is the one behind GSA's proposed AI procurement clause with its foreign-national restrictions and data-use-rights terms, all of which shape what AI contractors can embed in government-facing systems.",
+      "sources": [
+        {
+          "name": "Reuters / Yahoo Finance",
+          "url": "https://finance.yahoo.com/technology/ai/articles/us-talks-ai-companies-voluntary-001646707.html"
+        },
+        {
+          "name": "White House (Executive Order, June 2)",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/"
+        }
+      ],
+      "date": "2026-07-02"
+    },
+    {
+      "category": "Foundation Models",
+      "title": "Claude Sonnet 5's first week: agentic workflows that used to stall now finish, but a new tokenizer quietly inflates cost 1.0-1.35x and breaks sampling-parameter integrations",
+      "summary": "One week in as the default Free/Pro model, Sonnet 5 is delivering measurable agentic reliability gains (Cursor, Zapier, and Lovable report end-to-end completion of multi-step loops, plus lower hallucination and stronger prompt-injection resistance), but teams migrating from 4.6 are hitting cost surprises: the new tokenizer produces up to 35% more tokens on the same text, and the removal of temperature/sampling params broke existing integrations. For the Vantagepoint Command Center / Dela build, this is a direct unit-economics lesson: agent-run cost is now a moving target that has to be re-modeled per model version, not assumed stable. It's also concrete evidence for the 'instrument spend before you scale agents' argument.",
+      "sources": [
+        {
+          "name": "Anthropic (model overview docs)",
+          "url": "https://docs.anthropic.com/en/docs/models-overview"
+        },
+        {
+          "name": "Build Fast with AI (July 3 roundup)",
+          "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+        }
+      ],
+      "date": "2026-07-01"
+    },
+    {
+      "category": "Thought Leadership",
+      "title": "June US payroll adds just 57,000 jobs vs. 185,000 expected, and AI-attributed cuts (est. 88,000 YTD) enter the macro narrative",
+      "summary": "The July 3 BLS report showed the weakest monthly payroll gain since 2024, with commentary tying the miss to AI eliminating entry-level knowledge work and tech firms redirecting headcount budgets to AI infrastructure. This is squarely the backdrop for Bret's 'Agents for the Rest of Us' AIA 2026 session: the framing for small AEC and professional-services firms is shifting from 'will AI take work' to 'how do lean teams use agents to absorb workload they can no longer staff.' It's usable keynote material that grounds the agent-workforce pitch in labor-market reality rather than hype.",
+      "sources": [
+        {
+          "name": "Build Fast with AI (July 3 roundup, citing BLS)",
+          "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+        },
+        {
+          "name": "MarketingProfs AI Update (July 3)",
+          "url": "https://www.marketingprofs.com/opinions/2026/55197/ai-update-july-3-2026-ai-news-and-views-from-the-past-week"
+        }
+      ],
+      "date": "2026-07-03"
+    },
+    {
+      "category": "Agentic AI · Frameworks",
+      "title": "Gartner's 2026 Agentic AI Hype Cycle debuts 'FinOps for Agentic AI' as a category and warns governance can't be bolted on after the fact",
+      "summary": "Gartner places agentic AI at the Peak of Inflated Expectations and, notably, introduces FinOps for Agentic AI as a new profile, naming the exact problem Sonnet 5's tokenizer just illustrated: branching, retries, and multi-agent loops generate unpredictable spend that most orgs lack the telemetry to attribute or enforce. The report's throughline, that governance and cost instrumentation must be designed in before you have dozens of agents in production, is a direct validation of building spend and outcome telemetry into the Dela / Command Center architecture now rather than retrofitting it. It reinforces last week's Thomson Reuters finding that only 18% of firms measure AI's business impact.",
+      "sources": [
+        {
+          "name": "Gartner (Hype Cycle for Agentic AI)",
+          "url": "https://www.gartner.com/en/articles/hype-cycle-for-agentic-ai"
+        },
+        {
+          "name": "Tray.ai analysis",
+          "url": "https://tray.ai/blog/gartner-agentic-ai-hype-cycle-2026/"
+        }
+      ],
+      "date": "2026-07-02"
+    }
+  ],
+  "through_line": "*This week the frontier-model layer got politically gated and economically re-priced at the same moment: Fable 5's return was conditioned on a permanent government pre-release regime, Sonnet 5's new tokenizer quietly raised the cost of every agent run, and Gartner made 'FinOps for Agentic AI' an official category, all while the June jobs miss put AI's labor footprint into the macro data. The takeaway for Bret is that raw model capability is no longer the scarce thing; portability across a shifting model layer and built-in cost-and-outcome telemetry are becoming the real moat, which is exactly where Dela should be investing ahead of the market.*"
+}

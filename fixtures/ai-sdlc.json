@@ -1,0 +1,391 @@
+{
+  "last_refreshed": "2026-07-09T07:32:28-05:00",
+  "generatedAt": "2026-07-09T07:32:28-05:00",
+  "status": {
+    "dot": "amber",
+    "overall_label": "At risk",
+    "overallStatus": "at-risk",
+    "statusClass": "status-yellow",
+    "headline": "Latest Notion status is the 07/08 page, so this reads 1 day fresh, no 07/09 page yet. Proof 2 is tomorrow, Jul 10, Dinakar's readout to Neil Hunn. The bar is now on the record as a credible plan, not a working end-to-end PR chain, Bret set that on 07/07. That is the biggest change of the week and it lowers the risk on the date itself. The real gap is Proof 1: the capability spec is still not done, the format is not agreed, and Dawn is out all week, so today's gate is aligning on the cap spec format from Melissa's shared copy. Cadence is back after two no-ops. Plan rebaselined: this week is persona and plugin testing per role, next week is the rate table run end to end. Saurendu shipped the updated plugin with per-skill trigger YAML and it is testable now, but he is single-threaded into the date with IT access open 22 days. Sheet lags real state on Proof 1 and 2, persona testing, and the updated plugin.",
+    "nextMilestone": "Proof 2 readout to Neil Hunn",
+    "nextMilestoneDaysRemaining": 1,
+    "nextMilestoneDaysClass": "days-urgent",
+    "next_milestone_display": "Next: Proof 2 readout to Neil Hunn, Jul 10, 1 day. Bar is a credible plan, not a working chain. Proof 1 cap spec still open, Dawn out all week"
+  },
+  "milestones": [
+    {
+      "name": "Roper demo",
+      "date_display": "Jun 26",
+      "status": "done",
+      "status_label": "Delivered",
+      "note": "Repo and role connection demo, delivered. Sheet row still has no status, mark it Done. Aging sync gap, 13 days."
+    },
+    {
+      "name": "Proof 1: capability spec",
+      "date_display": "Jul 3",
+      "status": "missed",
+      "status_label": "Missed, retargeted next week",
+      "note": "6 days past and not closed. Framing is done, the cap spec is not, the format is not agreed, and Dawn is out all week. Now targeted next week alongside the rate table run. Today's gate is aligning on the format from Melissa's shared copy, or deciding to wait for Dawn. Sheet Proof 1 row still reads In Progress."
+    },
+    {
+      "name": "Proof 2: generated PR",
+      "date_display": "Jul 10",
+      "status": "at-risk",
+      "status_label": "1 day, bar softened to a plan",
+      "note": "Tomorrow. Bar is now a credible plan for Dinakar's Neil Hunn readout, not a working end-to-end chain, Bret 07/07. Lock exactly what Dinakar shows: the repo, the plugin working in every role, triggers, framing end to end, and the path to cap spec and code. Chain is still Not Started. Sheet owner still Saurendu, Vivek unconfirmed."
+    },
+    {
+      "name": "Rate table dev artifact (reset)",
+      "date_display": "Jul 17",
+      "status": "at-risk",
+      "status_label": "Next-week run, rows Not Started",
+      "note": "Rate table dev-artifact phase runs 07/06 to 07/17 and creates product-level context files as it goes. All the dev-artifact rows read Not Started and 2027.1 enablement is 22 days past its start. Real work opens next week once persona and plugin testing lands."
+    },
+    {
+      "name": "2027.1 begins",
+      "date_display": "Jul 20",
+      "status": "on-track",
+      "status_label": "Staged pilot, model locked",
+      "note": "27.1 model locked: three-week sprints, one-week buffer, bugs as PBIs with WIP limits, framing and cap-spec piloted on selected teams. Team plans due 07/14. Sheet 2027.1 Team Enablement row still Not Started and understates progress."
+    }
+  ],
+  "open_tasks": [
+    {
+      "label": "Align on the capability spec format: locate and share Dawn's sections, decide if the team can align now or must wait for Dawn",
+      "owner": "Melissa, with Hardik and Jessica",
+      "due_display": "Today, elevated",
+      "status": "in-progress",
+      "status_label": "Proof 1 gate with Dawn out all week",
+      "age_display": "2d"
+    },
+    {
+      "label": "Lock the July 10 readout scope for Dinakar to Neil Hunn: a credible plan, not a working chain",
+      "owner": "Bret, Saurendu, Hardik",
+      "due_display": "By 07/10",
+      "status": "in-progress",
+      "status_label": "Bar softened 07/07, define exactly what shows",
+      "age_display": "2d"
+    },
+    {
+      "label": "Validate the plugin per persona: Melissa PDM and framing, Jessica dev, QE, auto tester",
+      "owner": "Melissa, Jessica, with Saurendu",
+      "due_display": "This week",
+      "status": "in-progress",
+      "status_label": "Plugin testable, demos in flight",
+      "age_display": "2d"
+    },
+    {
+      "label": "Close Proof 1: capability spec produced end to end through the OS",
+      "owner": "Dawn with Saurendu",
+      "due_display": "Now targeted next week",
+      "status": "blocked",
+      "status_label": "Slipped, Dawn out this week",
+      "age_display": "6d"
+    },
+    {
+      "label": "Reschedule the Shakun ADLC deep dive, Shakun cannot demo this week (family in hospital)",
+      "owner": "Janna",
+      "due_display": "07/08 3:30 ET or Friday",
+      "status": "open",
+      "status_label": "Canceled, reschedule not locked",
+      "age_display": "1d"
+    },
+    {
+      "label": "Publish contributor instructions: format, front matter, trigger schema, validation",
+      "owner": "Saurendu",
+      "due_display": "This week",
+      "status": "in-progress",
+      "status_label": "INSTALL guide and trigger YAML shipped, full instruction file still owed",
+      "age_display": "7d"
+    },
+    {
+      "label": "Confirm the Proof 2 owner (Vivek mentioned, sheet still shows Saurendu)",
+      "owner": "Hardik, Jessica",
+      "due_display": "This week",
+      "status": "open",
+      "status_label": "Carry, sheet single-threads Saurendu",
+      "age_display": "17d"
+    },
+    {
+      "label": "Escalate Saurendu IT access, open since 06/17",
+      "owner": "Janna",
+      "due_display": "This week",
+      "status": "blocked",
+      "status_label": "Standing 22 days",
+      "age_display": "22d"
+    },
+    {
+      "label": "Land the rebaselined this-week and next-week timeline in the sheet",
+      "owner": "Janna, Hardik, Melissa",
+      "due_display": "This week",
+      "status": "open",
+      "status_label": "27.1 model locked, plan explicit, plans due 07/14",
+      "age_display": "7d"
+    },
+    {
+      "label": "Fix the framing flow writing a cap spec during framing and wire the mock-up artifact return",
+      "owner": "Alex with Saurendu",
+      "due_display": "When Alex free",
+      "status": "open",
+      "status_label": "Carry, open",
+      "age_display": "8d"
+    },
+    {
+      "label": "Define long-term ownership for Claude ADO and Aha connections",
+      "owner": "TBD, unassigned",
+      "due_display": "This week",
+      "status": "open",
+      "status_label": "Carry, unassigned",
+      "age_display": "3d"
+    },
+    {
+      "label": "Sheet hygiene: Roper to Done, close stale Dawn prep rows, set Proof 1 and 2 status and owner, reflect persona testing and the updated plugin",
+      "owner": "Janna",
+      "due_display": "This week",
+      "status": "in-progress",
+      "status_label": "Partial, drift persists",
+      "age_display": "17d"
+    }
+  ],
+  "risks": [
+    {
+      "label": "Proof 1 cap spec not done and its owner out all week",
+      "detail": "Framing is there, the format is not agreed, and Dawn is out. If the team cannot align from Melissa's shared copy, Proof 1 stalls until Dawn is back. It is 6 days past the Jul 3 gate and the sheet still reads In Progress. This is the real work gap, not sheet lag.",
+      "severity": "high"
+    },
+    {
+      "label": "Saurendu single-threaded into the Jul 10 readout",
+      "detail": "Test generation, end-to-end loop validation, and the code-gen chain all land on him this week with IT access open 22 days. Six chain rows are overdue. The softened bar helps, but he is still the single point on the date.",
+      "severity": "high"
+    },
+    {
+      "label": "Readout scope must be crisp",
+      "detail": "The Jul 10 bar is now a plan, so the risk shifts from building the chain to telling the story well to Neil Hunn. Lock exactly what Dinakar shows: repo, plugin in every role, triggers, framing end to end, and the path to cap spec and code, so it holds regardless of the internal dev-artifact landing on 07/17.",
+      "severity": "high"
+    },
+    {
+      "label": "Momentum still fragile",
+      "detail": "One working session in six business days before 07/07. Cadence is back and people are returning, but hold it. Dawn out all week thins execution capacity right as persona testing and the cap spec format both need attention.",
+      "severity": "med"
+    },
+    {
+      "label": "Cohesion and the external AI DLC",
+      "detail": "Bret is holding the line against standardizing on the external AI DLC (Gourav Kapoor, Shakun Vora) for its own sake, resistance is growing and we lack help files, Figma, and the customer side. Early signal is positive though: Jessica's test showed the external framework aware of our skills and working side by side. Keep our model ours where it is right, integrate where it helps, decide at the Shakun session.",
+      "severity": "med"
+    },
+    {
+      "label": "Contribution flow half-built while contributions start",
+      "detail": "Front matter plus positive and negative triggers is set and the INSTALL guide and per-skill trigger YAML shipped, but the full contributor instruction file, CI validation, and skill-approval governance are not landed. Trigger collisions and inconsistent formats are cheap to prevent now.",
+      "severity": "med"
+    },
+    {
+      "label": "Maconomy convergence",
+      "detail": "Peter Hemmingsen daily and Henrik selective is good coverage. Keep Anders engaged as skills centralize on Vantagepoint and GitHub so the shared model holds. Maconomy code lives in Perforce.",
+      "severity": "med"
+    },
+    {
+      "label": "Smartsheet drift",
+      "detail": "The sheet lags real state: Roper row blank though delivered, Proof 1 still In Progress with no close, Proof 2 owner still Saurendu, persona-readiness and plugin rows Not Started though testing is live, Test Plugin per persona still has no owner. Bret's 07/10 reframe and the updated plugin are not in the sheet.",
+      "severity": "med"
+    }
+  ],
+  "discussion_points": [
+    {
+      "label": "Cap spec format, with Dawn out",
+      "detail": "Decide today whether Melissa's shared format is enough to align on, or whether the team waits for Dawn. This gates Proof 1 and the downstream persona tests. Bret, Hardik, Melissa."
+    },
+    {
+      "label": "Lock the July 10 readout scope",
+      "detail": "The bar is a plan now. Define exactly what Dinakar shows Neil Hunn so it holds regardless of the internal dev-artifact chain running to 07/17: repo, plugin in every role, triggers, framing end to end, path to cap spec and code. Bret, Saurendu, Hardik."
+    },
+    {
+      "label": "Proof 2 owner",
+      "detail": "Confirm Vivek. The sheet still single-threads Saurendu into a firm-facing date. Hardik, Jessica."
+    },
+    {
+      "label": "Persona and plugin testing",
+      "detail": "Plugin is testable, skills are wired to the context files. Melissa runs PDM and framing, Jessica runs the dev, QE, and auto personas, demos this week. Confirm the plugin and MCP connectors work per role. Melissa, Jessica, Saurendu."
+    },
+    {
+      "label": "Shakun deep dive and the external model",
+      "detail": "Reschedule 07/08 3:30 ET or Friday, Shakun can join but cannot demo. Bring the merge question: Bret does not want to standardize on the external AI DLC for its own sake, but Jessica's test showed it aware of our skills and suggesting a Vantagepoint-specific skill. Janna."
+    },
+    {
+      "label": "27.1 model locked, land the comms",
+      "detail": "Three-week sprints, one-week buffer, bugs as PBIs with WIP limits, framing and cap-spec piloted on selected teams. Team plans due 07/14. Communicate the rebaseline to the broader team and land the dates in the sheet. Melissa, Hardik, Janna."
+    },
+    {
+      "label": "Access and canonical folder",
+      "detail": "Saurendu IT access open 22 days, escalate. New artifacts keep landing in personal OneDrives, nothing new in the canonical PSProductManagementLeadership AI SDLC folder since 06/29. Janna."
+    }
+  ],
+  "changes": [
+    "AI-SDLC: Proof 2 bar softened and on the record. Bret confirmed Jul 10 is a credible plan for Dinakar's Neil Hunn readout, not a working end-to-end PR chain. Biggest change of the week, lowers risk on the date.",
+    "AI-SDLC: Plan rebaselined. This week is persona and plugin testing per role, next week is the rate table run end to end with product-level context files.",
+    "AI-SDLC: Saurendu shipped the updated plugin with per-skill trigger YAML (utterances, positive and negative). Skills wired to the context files, plugin is testable now. Sheet rows still read Not Started.",
+    "AI-SDLC: Proof 1 cap spec still not done and the format not agreed, Dawn out all week. Now targeted next week. Today's gate is aligning the format from Melissa's shared copy.",
+    "AI-SDLC: Shakun ADLC deep dive canceled (family in hospital), reschedule 07/08 3:30 or Friday. Bret steering against standardizing on the external AI DLC for its own sake."
+  ],
+  "milestoneGates": [
+    {
+      "name": "Roper Demo",
+      "date": "Jun 26",
+      "owner": "Bret",
+      "daysRemaining": 0,
+      "daysClass": "days-ok",
+      "status": "on-track",
+      "statusClass": "status-green",
+      "openTaskCount": 0,
+      "note": "Delivered. Sheet row still has no status, mark it Done."
+    },
+    {
+      "name": "Proof 1 - Capability Spec",
+      "date": "Jul 3",
+      "owner": "Dawn",
+      "daysRemaining": -6,
+      "daysClass": "days-urgent",
+      "status": "off-track",
+      "statusClass": "status-red",
+      "openTaskCount": 8,
+      "note": "6 days past and not closed. Cap spec not done, format not agreed, Dawn out all week. Retargeted next week. Dawn's prep and skill rows remain overdue and the Proof 1 row still reads In Progress. Align on the format today or wait for Dawn."
+    },
+    {
+      "name": "Proof 2 - Code to PR",
+      "date": "Jul 10",
+      "owner": "Saurendu",
+      "daysRemaining": 1,
+      "daysClass": "days-urgent",
+      "status": "at-risk",
+      "statusClass": "status-yellow",
+      "openTaskCount": 11,
+      "note": "Tomorrow. Bar is a credible plan, not a working chain, Bret 07/07, which is why this is yellow not red. Chain still Not Started: scaffold, iteration, and test gen overdue, end-to-end loop validation 07/09 to 07/10. Owner still reads Saurendu, Vivek unconfirmed."
+    }
+  ],
+  "ownerHealthSummary": [
+    {
+      "owner": "Dawn Gajewski",
+      "overdueCount": 10,
+      "dueSoonCount": 0,
+      "notStartedPastCount": 6,
+      "healthClass": "status-red",
+      "topNote": "Out all week. Proof 1 Capability Spec (07/03) and Capability Spec Skill overdue and still open. Prep and build rows (gather requirements, finalize resources, finalize MVP sections, identify skills, build out cap spec, generate cap spec) remain overdue and Not Started. Cap spec is the Proof 1 gap and its owner is out. Re-date or close the stale rows."
+    },
+    {
+      "owner": "Saurendu Chakraborty",
+      "overdueCount": 7,
+      "dueSoonCount": 6,
+      "notStartedPastCount": 6,
+      "healthClass": "status-red",
+      "topNote": "Seven overdue: Connectors + CLAUDE.md (06/22), Knowledge repository & plug-in (07/01), First prototype of Cap Spec (07/01), Spec quality + plugin install (07/02, install effectively done), Code generation scaffold (07/03), Code generation iteration (07/07), Test generation skill (07/08). Then end-to-end loop 07/09 to 07/10, spec-to-code-gen and demo 07/13. IT access open 22 days. Single-threaded into Jul 10."
+    },
+    {
+      "owner": "Jessica Abiles",
+      "overdueCount": 0,
+      "dueSoonCount": 5,
+      "notStartedPastCount": 0,
+      "healthClass": "status-yellow",
+      "topNote": "Back from PTO and driving persona testing. Create agents for common workflows (07/07 to 07/09) In Progress, four persona rows (Client Dev, Server Dev, Auto Tester, QE SME, 07/06 to 07/10) read Not Started in the sheet but testing is actually underway. Sync gap, not a real risk. Confirm her Claude Code license."
+    },
+    {
+      "owner": "Melissa Coffey",
+      "overdueCount": 0,
+      "dueSoonCount": 3,
+      "notStartedPastCount": 0,
+      "healthClass": "status-yellow",
+      "topNote": "Installed the plugin, testing PDM and framing today with a demo this week. PDM persona and rate-table framing rows (07/06 to 07/10) read Not Started, sync gap. Also owns the cap spec format hand-off and shares 2027.1 enablement."
+    },
+    {
+      "owner": "Alex Hart",
+      "overdueCount": 0,
+      "dueSoonCount": 2,
+      "notStartedPastCount": 0,
+      "healthClass": "status-yellow",
+      "topNote": "UX design skill Done. UX persona readiness (07/06 to 07/10) In Progress, low-fidelity HTML demo expected. Rate-table UX row Not Started but that is next-week work to 07/17. Framing-flow cap-spec bug and mock-up artifact wiring still open."
+    },
+    {
+      "owner": "Hardik Shah",
+      "overdueCount": 0,
+      "dueSoonCount": 1,
+      "notStartedPastCount": 1,
+      "healthClass": "status-red",
+      "topNote": "Document end-to-end flow (07/06 to 07/10) Not Started past its start. Also co-owns 2027.1 Team Enablement (Not Started, 22 days past start) and the readout-scope and cap-spec-format decisions this week."
+    }
+  ],
+  "slippingTasks": {
+    "count": 12,
+    "items": [
+      {
+        "task": "Test generation skill",
+        "owner": "Saurendu",
+        "startDate": "Jul 8",
+        "endDate": "Jul 8"
+      },
+      {
+        "task": "Code generation - iteration",
+        "owner": "Saurendu",
+        "startDate": "Jul 6",
+        "endDate": "Jul 7"
+      },
+      {
+        "task": "Code generation skill - scaffold",
+        "owner": "Saurendu",
+        "startDate": "Jul 3",
+        "endDate": "Jul 3"
+      },
+      {
+        "task": "Spec quality + plugin install",
+        "owner": "Saurendu",
+        "startDate": "Jul 2",
+        "endDate": "Jul 2"
+      },
+      {
+        "task": "Spec to code generation",
+        "owner": "Saurendu",
+        "startDate": "Jul 2",
+        "endDate": "Jul 13"
+      },
+      {
+        "task": "First prototype of Capability Spec",
+        "owner": "Saurendu",
+        "startDate": "Jul 1",
+        "endDate": "Jul 1"
+      },
+      {
+        "task": "Generate Capability Spec",
+        "owner": "Dawn",
+        "startDate": "Jun 30",
+        "endDate": "Jun 30"
+      },
+      {
+        "task": "Build out the Cap Spec skill",
+        "owner": "Dawn",
+        "startDate": "Jun 29",
+        "endDate": "Jun 29"
+      },
+      {
+        "task": "Finalize resources, sections, and skills for Cap Spec",
+        "owner": "Dawn",
+        "startDate": "Jun 26",
+        "endDate": "Jun 26"
+      },
+      {
+        "task": "Document end-to-end flow",
+        "owner": "Hardik",
+        "startDate": "Jul 6",
+        "endDate": "Jul 10"
+      },
+      {
+        "task": "2027.1 Team Enablement",
+        "owner": "Hardik, Henrik, Melissa",
+        "startDate": "Jun 17",
+        "endDate": "Jul 17"
+      },
+      {
+        "task": "Persona readiness rows (Client Dev, Server Dev, Auto Tester, QE SME, PDM)",
+        "owner": "Jessica, Melissa",
+        "startDate": "Jul 6",
+        "endDate": "Jul 10"
+      }
+    ]
+  }
+}

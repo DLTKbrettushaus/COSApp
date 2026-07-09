@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="900" http-equiv="refresh"/>
+<title>Chief of Staff — Bret Tushaus</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #00256C;
+    --navy-d: #001A4D;
+    --teal: #14B8B1;
+    --sky: #5BC2E7;
+    --green: #10B981;
+    --amber: #F59E0B;
+    --red: #EF4444;
+    --bg: #F4F6FB;
+    --card: #FFFFFF;
+    --border: #E3E8F1;
+    --text: #1A2233;
+    --muted: #6B7585;
+    --muted-2: #9AA3B0;
+    --pill-good-bg: rgba(16, 185, 129, 0.12);
+    --pill-good-fg: #047857;
+    --pill-warn-bg: rgba(245, 158, 11, 0.12);
+    --pill-warn-fg: #B45309;
+    --pill-bad-bg: rgba(239, 68, 68, 0.12);
+    --pill-bad-fg: #B91C1C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Figtree', system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  /* --- Top masthead --- */
+  .masthead {
+    background: var(--navy);
+    padding: 48px 0 32px;
+    position: relative;
+  }
+
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .masthead h1 {
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+
+  .masthead h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--teal);
+  }
+
+  .masthead-tagline {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 14px;
+    max-width: 560px;
+  }
+
+  /* --- What changed strip --- */
+  .changes-strip {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+    color: #FFFFFF;
+    padding: 14px 0;
+    box-shadow: 0 4px 16px rgba(0, 37, 108, 0.2);
+  }
+
+  .changes-strip .container {
+    display: flex;
+    gap: 32px;
+    align-items: baseline;
+  }
+
+  .changes-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-weight: 700;
+  }
+
+  .changes-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px 20px;
+    font-size: 12px;
+  }
+
+  .changes-list li {
+    border-left: 2px solid rgba(91, 194, 231, 0.4);
+    padding-left: 12px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .changes-list li em {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+  }
+
+  /* --- Tab navigation bar --- */
+  .tab-bar {
+    background: var(--navy-d);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0, 37, 108, 0.25);
+  }
+
+  .tab-bar .container {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    height: 52px;
+  }
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 22px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Figtree', system-ui, sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .tab-btn:hover {
+    color: rgba(255,255,255,0.85);
+  }
+
+  .tab-btn.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--teal);
+  }
+
+  .tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 9px;
+    letter-spacing: 0;
+  }
+
+  .tab-btn:not(.active) .tab-badge {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* --- Tab panels --- */
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* --- Main content area --- */
+  main {
+    padding: 48px 0 96px;
+  }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 44px 32px;
+  }
+
+  .section {
+    position: relative;
+  }
+
+  .section.span-7  { grid-column: span 7; }
+  .section.span-5  { grid-column: span 5; }
+  .section.span-12 { grid-column: span 12; }
+  .section.span-6  { grid-column: span 6; }
+  .section.span-4  { grid-column: span 4; }
+  .section.span-8  { grid-column: span 8; }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  .section-meta {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .section-meta.fresh { color: var(--teal); }
+  .section-meta.stale { color: var(--red); }
+  /* AI-SDLC Initiative tab */
+  .ai-sdlc { display:flex; flex-direction:column; gap:14px; }
+  .ai-status-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .ai-status-label { font-weight:600; color:var(--navy); }
+  .ai-status-headline { color:var(--muted); }
+  .ai-next { font-size:13px; color:var(--teal); font-weight:600; }
+  .ai-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ai-block { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .ai-block-title { font-weight:600; color:var(--navy); margin-bottom:10px; }
+  .ai-mile, .ai-task, .ai-risk, .ai-disc { padding:8px 10px; border-left:3px solid var(--border); margin-bottom:8px; border-radius:0 6px 6px 0; }
+  .ai-mile-top, .ai-task-top { display:flex; justify-content:space-between; gap:8px; }
+  .ai-mile-name, .ai-task-label { font-weight:600; color:var(--text); }
+  .ai-mile-date, .ai-task-status { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .ai-mile-sub, .ai-task-sub { display:flex; gap:12px; color:var(--muted); font-size:12px; margin-top:2px; flex-wrap:wrap; }
+  .ai-mile-done, .ai-mile-on-track { border-left-color:var(--green); }
+  .ai-mile-at-risk { border-left-color:var(--amber); }
+  .ai-mile-missed { border-left-color:var(--red); }
+  .ai-task-open { border-left-color:var(--muted-2); }
+  .ai-task-in-progress { border-left-color:var(--sky); }
+  .ai-task-blocked { border-left-color:var(--red); }
+  .ai-task-done { border-left-color:var(--green); }
+  .ai-risk-high { border-left-color:var(--red); }
+  .ai-risk-med { border-left-color:var(--amber); }
+  .ai-risk-low { border-left-color:var(--muted-2); }
+  .ai-risk-label, .ai-disc-label { font-weight:600; color:var(--text); display:block; }
+  .ai-risk-detail, .ai-disc-detail { color:var(--muted); font-size:13px; }
+  .ai-empty { color:var(--muted); font-style:italic; }
+  @media (max-width:900px){ .ai-grid { grid-template-columns:1fr; } }
+
+  /* --- Panel intro row for single-section panels --- */
+  .panel-intro {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 28px 0 24px;
+    margin-bottom: 0;
+  }
+
+  .panel-intro h2 {
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .panel-intro h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--teal);
+  }
+
+  .panel-intro p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* --- Signal items --- */
+  .signal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .signal {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+    position: relative;
+  }
+
+  .signal.priority-high { border-top-color: var(--red); }
+  .signal.priority-med  { border-top-color: var(--amber); }
+  .signal.priority-low  { border-top-color: var(--teal); }
+
+  .signal-headline {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .signal-body {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .signal-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 8px;
+    background: rgba(91, 194, 231, 0.18);
+    color: #0369A1;
+  }
+
+  /* --- Direct reports cards --- */
+  .dr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .dr-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+  }
+
+  .dr-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dr-note {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .dr-status {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .dr-status.green { background: var(--green); }
+  .dr-status.amber { background: var(--amber); }
+  .dr-status.red   { background: var(--red); }
+
+  /* --- Dinakar's orbit --- */
+  .do-orbit { display: flex; flex-direction: column; gap: 14px; }
+
+  .do-status-head { display: flex; align-items: center; gap: 8px; }
+  .do-status-reason { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  .do-bucket {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+  }
+
+  .do-bucket-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 10px;
+  }
+
+  .do-ask { border-left: 3px solid var(--border); padding-left: 10px; }
+  .do-ask + .do-ask { margin-top: 12px; }
+  .do-age-fresh   { border-left-color: var(--green); }
+  .do-age-aging   { border-left-color: var(--amber); }
+  .do-age-overdue { border-left-color: var(--red); }
+  .do-ask-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .do-ask-label { font-weight: 600; font-size: 13px; color: var(--navy); }
+  .do-ask-age { font-size: 11px; color: var(--muted-2); white-space: nowrap; }
+  .do-ask-detail { font-size: 12px; color: var(--text); line-height: 1.5; margin: 3px 0; }
+  .do-ask-needs { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+  .do-q + .do-q { margin-top: 12px; }
+  .do-q-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .do-q-label { font-weight: 600; font-size: 13px; color: var(--navy); }
+  .do-intensity {
+    display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.4px;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 8px; white-space: nowrap;
+  }
+  .do-intensity-new    { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+  .do-intensity-steady { background: rgba(154, 163, 176, 0.16); color: var(--muted); }
+  .do-intensity-rising { background: var(--pill-bad-bg); color: var(--pill-bad-fg); }
+  .do-q-detail { font-size: 12px; color: var(--text); line-height: 1.5; margin: 3px 0; }
+  .do-q-prep { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; font-style: italic; }
+
+  .do-radar + .do-radar { margin-top: 12px; }
+  .do-radar-label { font-weight: 600; font-size: 13px; color: var(--navy); }
+  .do-radar-detail { font-size: 12px; color: var(--text); line-height: 1.5; margin: 3px 0; }
+  .do-radar-why { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+  .do-standing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .do-standing-list li { display: flex; flex-direction: column; gap: 1px; }
+  .do-standing-label { font-weight: 600; font-size: 12px; color: var(--navy); }
+  .do-standing-pulse { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .do-empty { font-size: 12px; color: var(--muted); font-style: italic; margin: 0; }
+
+  .do-evidence {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text);
+    border-left: 2px solid var(--border);
+    padding-left: 8px;
+    margin: 6px 0;
+  }
+  .do-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .do-src-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted-2); }
+  .do-src {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(91, 194, 231, 0.18);
+    color: #0369A1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.do-src:hover { background: rgba(91, 194, 231, 0.30); text-decoration: underline; }
+
+  /* --- Performance / Budget metrics --- */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .metric {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+  }
+
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .metric-value {
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-delta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .metric-delta.up   { color: var(--green); }
+  .metric-delta.down { color: var(--red); }
+  .metric-delta.flat { color: var(--muted); }
+
+  .narrative {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ============================================
+     Vertical Budget section
+     ============================================ */
+
+  /* Callouts strip */
+  .vb-callouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .vb-callout {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text);
+    border-left: 3px solid var(--muted-2);
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+  }
+
+  .vb-callout.positive { border-left-color: var(--green); }
+  .vb-callout.watch    { border-left-color: var(--amber); }
+  .vb-callout.negative { border-left-color: var(--red); }
+
+  /* Cost breakdown table */
+  .vb-breakdown {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  .vb-cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-cost-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .vb-cost-table th.num,
+  .vb-cost-table td.num { text-align: right; }
+
+  .vb-cost-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .vb-cost-table tbody tr:last-child td { border-bottom: none; }
+
+  .vb-row-good { background: rgba(16, 185, 129, 0.04); }
+  .vb-row-warn { background: rgba(245, 158, 11, 0.06); }
+  .vb-row-bad  { background: rgba(239, 68, 68, 0.06); }
+
+  .vb-row-total td {
+    border-top: 2px solid var(--navy);
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .vb-row-total.vb-row-good { background: rgba(16, 185, 129, 0.08); }
+  .vb-row-total.vb-row-warn { background: rgba(245, 158, 11, 0.10); }
+  .vb-row-total.vb-row-bad  { background: rgba(239, 68, 68, 0.10); }
+
+  .vb-var-pos { color: var(--pill-good-fg); font-weight: 600; }
+  .vb-var-neg { color: var(--pill-bad-fg);  font-weight: 600; }
+  .vb-var-neu { color: var(--muted); }
+
+  /* Two-column blocks (headcount + reqs, vendors) */
+  .vb-twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .vb-hc, .vb-reqs, .vb-vendor-col {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+  }
+
+  .vb-block-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vb-subhead {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 14px 0 8px;
+  }
+
+  /* Headcount grid */
+  .vb-hc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .vb-hc-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 6px;
+  }
+
+  .vb-hc-label {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .vb-hc-val {
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-hc-delta {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .vb-hc-narrative {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* Open reqs lists */
+  .vb-reqs-byleader {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .vb-reqs-byleader li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 6px 10px;
+    background: var(--bg);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .vb-reqs-leader { font-weight: 600; color: var(--navy); }
+  .vb-reqs-count  { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .vb-reqs-cost   { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  .vb-reqs-upcoming {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vb-reqs-upcoming li {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vb-reqs-upcoming li:last-child { border-bottom: none; }
+
+  .vb-reqs-date  { font-weight: 700; color: var(--teal); font-size: 11px; }
+  .vb-reqs-title { font-weight: 600; color: var(--navy); }
+  .vb-reqs-meta  {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* Vendor variance lists */
+  .vb-vendors .vb-vendor-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vb-vendor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vb-vendor:last-child { border-bottom: none; }
+
+  .vb-vendor-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    flex: 1;
+  }
+
+  .vb-vendor-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .vb-vendor-cfc {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-vendor-var {
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-empty {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    padding: 8px 0;
+  }
+
+  /* Risks & Opportunities */
+  .vb-ro {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+    margin-bottom: 24px;
+  }
+
+  .vb-ro-summary {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    background: var(--bg);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vb-ro-risks { color: var(--red); }
+  .vb-ro-oppor { color: var(--green); }
+  .vb-ro-net   { font-weight: 700; }
+
+  .vb-ro-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .vb-ro-items li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .vb-ro-label { font-weight: 600; color: var(--text); }
+
+  .vb-ro-rating {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    text-align: center;
+    line-height: 22px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .vb-ro-rating-H { background: var(--pill-bad-bg);  color: var(--pill-bad-fg); }
+  .vb-ro-rating-M { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+  .vb-ro-rating-L { background: var(--pill-good-bg); color: var(--pill-good-fg); }
+
+  .vb-ro-total {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  /* Source attribution footer */
+  .vb-source {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted-2);
+    margin-top: 14px;
+    font-weight: 500;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .vb-twocol { grid-template-columns: 1fr; }
+    .vb-cost-table { font-size: 11.5px; }
+  }
+
+  /* --- AI/PM Trends --- */
+  .trends-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .trend {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+    border-top: 3px solid var(--teal);
+  }
+
+  .trend-category {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--teal);
+    background: rgba(20, 184, 177, 0.1);
+    padding: 2px 7px;
+    border-radius: 8px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .trend-title {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 0 0 6px 0;
+  }
+
+  .trend-summary {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .trend-meta {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .trend-meta a { color: var(--navy); text-decoration: none; font-weight: 600; }
+  .trend-meta a:hover { text-decoration: underline; }
+
+  .themes-callout {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(0, 37, 108, 0.2);
+  }
+
+  .themes-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 6px;
+  }
+
+  .themes-body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+  }
+
+  /* --- Placeholder state --- */
+  .placeholder {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    padding: 24px 20px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .placeholder strong {
+    font-style: normal;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* --- Roadmap timeline --- */
+  .roadmap-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .roadmap-quarter {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 12px 14px 16px;
+    border-top: 3px solid var(--teal);
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06);
+  }
+
+  .roadmap-q-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roadmap-q-items {
+    font-size: 12px;
+    color: var(--text);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .roadmap-q-items li {
+    padding: 4px 0;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--border);
+  }
+  .roadmap-q-items li:last-child { border-bottom: none; }
+
+  /* --- Pill utility --- */
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: inline-block;
+  }
+  .pill.good { background: var(--pill-good-bg); color: var(--pill-good-fg); }
+  .pill.warn { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+  .pill.bad  { background: var(--pill-bad-bg);  color: var(--pill-bad-fg); }
+
+  /* --- Footer --- */
+  footer {
+    background: var(--navy);
+    border-top: none;
+    padding: 24px 0 36px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  footer .right { color: rgba(255,255,255,0.3); }
+
+  /* --- Vertical Performance bands --- */
+  .perf-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .perf-kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px 16px 14px;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.06), 0 4px 12px rgba(0, 37, 108, 0.04);
+  }
+
+  .perf-kpi-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .perf-kpi-value {
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-kpi-variance {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .perf-kpi-variance.down { color: var(--red); }
+  .perf-kpi-variance.up   { color: var(--green); }
+  .perf-kpi-variance.flat { color: var(--muted); }
+
+  .perf-kpi-yoy {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .perf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .perf-pill::before { content: '●'; font-size: 7px; margin-right: 1px; }
+  .perf-pill.red   { background: var(--pill-bad-bg);  color: var(--pill-bad-fg); }
+  .perf-pill.amber { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+  .perf-pill.green { background: var(--pill-good-bg); color: var(--pill-good-fg); }
+
+  .perf-kpi-sublabel {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 10px;
+    margin-top: 2px;
+  }
+
+  .perf-kpi-secondary {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    letter-spacing: -0.015em;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .perf-kpi-secondary-label {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 8px;
+    margin-top: 2px;
+  }
+
+  .perf-kpi-plan-row {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .perf-kpi-closed {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .perf-sparkline-label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-top: 3px;
+  }
+
+  .perf-sparkline {
+    display: block;
+    width: 100%;
+    height: 40px;
+    overflow: visible;
+  }
+
+  .perf-narrative-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .perf-narrative-head {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid currentColor;
+  }
+
+  .perf-narrative-head.red   { color: var(--red); }
+  .perf-narrative-head.amber { color: var(--amber); }
+  .perf-narrative-head.green { color: var(--green); }
+
+  .perf-narrative-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .perf-narrative-list li {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+
+  .perf-narrative-list li strong {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .perf-nothing {
+    font-size: 12.5px;
+    color: var(--muted-2);
+    font-style: italic;
+  }
+
+  .perf-opp-section-head {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .perf-opp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perf-opp-table th {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    text-align: left;
+    padding: 0 12px 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .perf-opp-table td {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .perf-opp-table td:first-child { color: var(--text); font-weight: 600; }
+
+  .perf-opp-table td:last-child {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--text);
+  }
+
+  .perf-opp-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .perf-opp-badge.commit    { background: rgba(20, 184, 177, 0.12); color: var(--teal); }
+  .perf-opp-badge.best-case { background: var(--bg); color: var(--muted); }
+
+  /* --- Reference-pattern performance components --- */
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:16px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,37,108,.06), 0 4px 12px rgba(0,37,108,.04);
+    border-top: 3px solid var(--teal);
+  }
+  .card.bad  { border-top-color: var(--red); }
+  .card.good { border-top-color: var(--green); }
+  .card.warn { border-top-color: var(--amber); }
+
+  .panel {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(0,37,108,.06), 0 4px 12px rgba(0,37,108,.04);
+    margin-bottom: 14px;
+  }
+
+  .top  { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .nm   { font-size:13px; font-weight:700; color:var(--navy); letter-spacing:0.2px; text-transform:uppercase; }
+  .pg   { background:rgba(16,185,129,.12); color:#047857; }
+  .pw   { background:rgba(245,158,11,.12); color:#B45309; }
+  .pb   { background:rgba(239,68,68,.12); color:#B91C1C; }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+  .sb.rh { border-left:1px solid var(--border); padding-left:12px; }
+  .sl  { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px; font-weight:700; margin-bottom:4px; }
+  .sn  { font-size:26px; font-weight:800; color:var(--text); line-height:1; letter-spacing:-0.5px; font-variant-numeric:tabular-nums; }
+  .sn .u { font-size:13px; color:var(--muted); font-weight:500; }
+  .ss  { font-size:11px; margin-top:4px; color:var(--muted); }
+  .ss .hot { font-weight:700; }
+  .ramber { color:var(--amber); }
+  .rred   { color:var(--red); }
+
+  .pace { margin-bottom:12px; }
+  .pl  { display:flex; justify-content:space-between; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px; font-weight:700; }
+  .pb-wrap { height:8px; background:#F0F3F8; border-radius:4px; position:relative; overflow:hidden; }
+  .pf  { position:absolute; left:0; top:0; height:100%; border-radius:4px; }
+  .pf.g { background:var(--green); }
+  .pf.a { background:var(--amber); }
+  .pf.r { background:var(--red); }
+  .pmark { position:absolute; top:-3px; height:14px; width:2px; background:var(--navy); }
+  .pfoot { display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:4px; }
+  .pfoot b { color:var(--text); font-weight:700; }
+
+  .meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+  .ml  { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:2px; }
+  .mv  { font-size:13px; font-weight:700; }
+  .mv.pos { color:var(--green); }
+  .mv.neg { color:var(--red); }
+  .mv.neu { color:var(--text); }
+  .spl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px; font-weight:700; }
+
+  .pt  { font-size:14px; font-weight:700; color:var(--navy); margin:0 0 4px 0; }
+  .ps  { font-size:11px; color:var(--muted); margin-bottom:14px; }
+  .tag { display:inline-block; font-size:9px; font-weight:700; color:var(--teal); background:rgba(20,184,177,.1); padding:2px 7px; border-radius:8px; margin-right:6px; letter-spacing:0.4px; text-transform:uppercase; }
+
+  .lg  { display:flex; gap:14px; justify-content:flex-end; margin-top:8px; font-size:11px; color:var(--muted); }
+  .li  { display:flex; align-items:center; gap:6px; }
+  .sw  { width:14px; height:3px; border-radius:2px; }
+
+  .crow { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .crow:last-child { margin-bottom:0; }
+  .cl  { width:110px; font-size:12px; font-weight:600; color:var(--text); }
+  .cbw { flex:1; height:22px; background:var(--bg); border-radius:4px; position:relative; overflow:hidden; }
+  .cb-c { position:absolute; left:0; top:0; height:100%; background:var(--green); }
+  .cb-l { position:absolute; top:0; height:100%; background:var(--sky); opacity:0.7; }
+  .cb-g { position:absolute; top:0; height:100%; background:repeating-linear-gradient(45deg,rgba(239,68,68,.25),rgba(239,68,68,.25) 4px,rgba(239,68,68,.4) 4px,rgba(239,68,68,.4) 8px); }
+  .cb-p { position:absolute; top:-2px; height:26px; width:2px; background:var(--navy); }
+  .cn  { width:140px; font-size:11px; color:var(--muted); text-align:right; }
+  .cn b { color:var(--text); font-weight:700; }
+  .clg { display:flex; gap:14px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:11px; color:var(--muted); }
+  .clg-i { display:flex; align-items:center; gap:6px; }
+  .clg-s { width:12px; height:12px; border-radius:2px; }
+
+  .opp { display:flex; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); gap:10px; }
+  .opp:last-child { border-bottom:none; }
+  .ocl { font-weight:600; color:var(--text); font-size:12px; line-height:1.3; }
+  .om  { font-size:10px; color:var(--muted); margin-top:2px; }
+  .oa  { font-size:14px; font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .ost { font-size:9px; font-weight:700; padding:2px 6px; border-radius:8px; letter-spacing:0.3px; text-transform:uppercase; background:rgba(91,194,231,.18); color:#0369A1; }
+
+  .ctx  { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-d) 100%); color:white; border-radius:10px; padding:16px 20px; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; box-shadow:0 4px 16px rgba(0,37,108,.2); }
+  .ctxi { border-left:2px solid rgba(91,194,231,.4); padding-left:12px; }
+  .ctxi:first-child { border-left:none; padding-left:0; }
+  .cxl  { font-size:10px; color:rgba(255,255,255,.65); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px; font-weight:700; }
+  .cxv  { font-size:18px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+  .cxd  { font-size:11px; color:var(--sky); margin-top:4px; font-weight:600; }
+  .note { font-size:11px; color:var(--muted); margin-top:8px; font-style:italic; }
+
+  /* --- Product roadmap sub-grid --- */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .subsection-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 980px) {
+    .container { padding: 0 24px; }
+    .masthead h1 { font-size: 48px; }
+    .section.span-7, .section.span-5, .section.span-6, .section.span-8, .section.span-4 { grid-column: span 12; }
+    .dr-grid, .trends-grid { grid-template-columns: 1fr; }
+    .metric-row { grid-template-columns: 1fr 1fr; }
+    .roadmap-timeline { grid-template-columns: 1fr 1fr; }
+    .roadmap-quarter:nth-child(2) { border-right: none; }
+    .changes-strip .container { flex-direction: column; gap: 8px; }
+    .themes-callout { grid-column: span 1; }
+    .tab-btn { padding: 0 14px; font-size: 12.5px; }
+    .tab-bar .container { overflow-x: auto; scrollbar-width: none; }
+    .tab-bar .container::-webkit-scrollbar { display: none; }
+  }
+  /* --- Release readiness tile --- */
+  .rr-callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .rr-callout {
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--teal);
+    background: rgba(20, 184, 177, 0.06);
+    color: var(--text);
+    margin: 0;
+  }
+
+  .rr-callout.positive { border-left-color: var(--green); background: rgba(16, 185, 129, 0.06); }
+  .rr-callout.watch    { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.06); }
+  .rr-callout.negative { border-left-color: var(--red);   background: rgba(239, 68, 68, 0.06); }
+
+  .rr-family { margin-bottom: 16px; }
+  .rr-family:last-child { margin-bottom: 0; }
+
+  .rr-family-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .rr-family-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+
+  .rr-family-count {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  .rr-release {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 10px 12px 9px;
+    margin-bottom: 8px;
+    border-top: 3px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 37, 108, 0.05);
+  }
+
+  .rr-release:last-child { margin-bottom: 0; }
+
+  .rr-release.rr-status-green { border-top-color: var(--green); }
+  .rr-release.rr-status-amber { border-top-color: var(--amber); }
+  .rr-release.rr-status-red   { border-top-color: var(--red); }
+
+  .rr-release-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .rr-release-name {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .rr-trend {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .rr-trend.rr-trend-up    { color: var(--green); }
+  .rr-trend.rr-trend-down  { color: var(--red); }
+  .rr-trend.rr-trend-right { color: var(--muted-2); }
+  .rr-trend.rr-trend-left  { color: var(--muted-2); }
+
+  .rr-impact {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .rr-impact.rr-impact-high { color: var(--navy); background: rgba(0, 37, 108, 0.08); }
+
+  .rr-release-summary {
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.4;
+    margin: 4px 0 4px;
+  }
+
+  .rr-release-meta {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .rr-release-meta em { font-style: italic; }
+
+  /* --- Perf glossary collapsible --- */
+  .perf-glossary {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .perf-glossary summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .perf-glossary summary::-webkit-details-marker { display: none; }
+
+  .perf-glossary summary::before {
+    content: '▶';
+    font-size: 9px;
+    color: var(--muted-2);
+    transition: transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  .perf-glossary[open] summary::before { transform: rotate(90deg); }
+
+  .perf-glossary summary:hover { background: var(--bg); color: var(--text); }
+
+  .perf-glossary-hint {
+    font-weight: 500;
+    color: var(--muted-2);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+
+  .perf-glossary-body {
+    padding: 0 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .perf-glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 18px;
+  }
+
+  .perf-glossary-group {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .perf-def {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .perf-def:last-child { border-bottom: none; }
+
+  .perf-def-term {
+    font-weight: 700;
+    color: var(--text);
+    margin-right: 4px;
+  }
+
+  /* ===== Direct Reports section ===== */
+  .dr-window {
+    font-size: 12px;
+    color: var(--text-muted, #8a8a8a);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .dr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .dr-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dr-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    padding-bottom: 10px;
+  }
+  .dr-card-head .dr-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .dr-card-head .dr-status-reason {
+    font-size: 12px;
+    color: var(--text-muted, #8a8a8a);
+    margin-left: auto;
+  }
+  .dr-bucket {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dr-bucket-label {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted, #8a8a8a);
+  }
+  .dr-bucket-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dr-bucket-list li {
+    font-size: 13px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dr-topic-label,
+  .dr-esc-label,
+  .dr-up-label {
+    font-weight: 600;
+  }
+  .dr-topic-context,
+  .dr-esc-needs,
+  .dr-up-why {
+    font-size: 12px;
+    color: var(--text-muted, #8a8a8a);
+  }
+  .dr-anecdote {
+    background: var(--accent-soft, rgba(0, 178, 169, 0.06));
+    border-left: 3px solid var(--accent, #00b2a9);
+    padding: 8px 10px;
+    border-radius: 4px;
+  }
+  .dr-anecdote .dr-bucket-label {
+    color: var(--accent, #00b2a9);
+  }
+  .dr-anecdote-hook {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .dr-anecdote-ask {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted, #8a8a8a);
+  }
+  @media (max-width: 900px) {
+    .dr-grid { grid-template-columns: 1fr; }
+  }
+
+
+/* AI-SDLC: Milestone Gates */
+.ai-gates { margin: 8px 0 14px; }
+.ai-gates-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+.ai-gates-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ai-gate { flex: 1; min-width: 140px; border-radius: 6px; padding: 10px 12px; background: var(--card); border-left: 3px solid var(--border); }
+.ai-gate.status-green { border-left-color: var(--green); }
+.ai-gate.status-yellow { border-left-color: var(--amber); }
+.ai-gate.status-red { border-left-color: var(--red); }
+.ai-gate-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.ai-gate-date { font-size: 11px; color: var(--muted); margin-bottom: 2px; display: flex; align-items: center; gap: 5px; }
+.ai-gate-days { font-weight: 700; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.ai-gate-days.days-ok { background: var(--pill-good-bg); color: var(--pill-good-fg); }
+.ai-gate-days.days-soon { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+.ai-gate-days.days-urgent { background: var(--pill-bad-bg); color: var(--pill-bad-fg); }
+.ai-gate-owner { font-size: 10px; color: var(--muted); }
+.ai-gate-tasks { font-size: 10px; color: var(--muted); }
+.ai-gate-note { font-size: 10px; color: var(--muted); font-style: italic; margin-top: 3px; border-top: 1px solid var(--border); padding-top: 3px; }
+
+/* AI-SDLC: Schedule Health */
+.ai-health { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.ai-health-col { flex: 1; min-width: 200px; }
+.ai-health-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.ai-slip-count { background: var(--pill-bad-bg); color: var(--pill-bad-fg); border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 700; }
+.ai-owner { padding: 6px 8px; border-radius: 4px; margin-bottom: 4px; border-left: 3px solid var(--border); background: var(--card); }
+.ai-owner.status-red { border-left-color: var(--red); }
+.ai-owner.status-yellow { border-left-color: var(--amber); }
+.ai-owner-name { font-size: 12px; font-weight: 600; color: var(--text); display: block; }
+.ai-owner-counts { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0; }
+.ai-owner-overdue { font-size: 10px; background: var(--pill-bad-bg); color: var(--pill-bad-fg); padding: 1px 5px; border-radius: 3px; }
+.ai-owner-soon { font-size: 10px; background: var(--pill-warn-bg); color: var(--pill-warn-fg); padding: 1px 5px; border-radius: 3px; }
+.ai-owner-slip { font-size: 10px; background: var(--pill-warn-bg); color: var(--pill-warn-fg); padding: 1px 5px; border-radius: 3px; }
+.ai-owner-note { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+.ai-slip-item { padding: 5px 0; border-bottom: 1px solid var(--border); }
+.ai-slip-item:last-child { border-bottom: none; }
+.ai-slip-name { font-size: 12px; color: var(--text); display: block; }
+.ai-slip-meta { font-size: 10px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+<header class="masthead">
+<div class="container">
+<div class="masthead-meta">
+<span id="date-display">Wednesday · May 20, 2026 · Week 21</span>
+<span id="refresh-time">Dashboard refreshed 09:46 CT</span>
+</div>
+<h1>The Daily <em>Briefing</em></h1>
+<p class="masthead-tagline">A consolidated view of the signals, asks, and stories worth your attention this week.</p>
+</div>
+</header>
+<div class="changes-strip">
+<div class="container">
+<span class="changes-label">Since yesterday</span>
+<ul class="changes-list"><li>AE&amp;PS Capability Review is today's highest-stakes room - agent command-center ownership decision added alongside the VP Scalability plan, both in front of Dinakar at 3:30</li><li>AI-SDLC: Proof 2 bar softened and on the record. Bret confirmed Jul 10 is a credible plan for Dinakar's Neil Hunn readout, not a working end-to-end PR chain. Biggest change of the week, lowers risk on the date.</li><li>AISDLC rollout did not reach Dinakar at Wednesday's P&amp;T staff (agenda ran Elevate, app store, customer outcomes); the live blocker is now the standardize-versus-VP-specific tension worked in the Jul 8 AIDLC follow-up, and the ask crossed to 16 days overdue.</li><li>Melissa stays red: the Replicon-VP alignment meeting is still unset, now 6+ days past its 7/3 date.</li><li>New on his radar from Jul 8 P&amp;T staff: he wants a decision now on one unified Deltek assistant app versus per-product apps on the new single URL, which binds how VP surfaces its Teams and MCP assistant.</li></ul>
+</div>
+</div>
+<!-- Tab navigation bar -->
+<nav aria-label="Dashboard sections" class="tab-bar" role="tablist">
+<div class="container">
+<button aria-controls="panel-briefing" aria-selected="true" class="tab-btn active" data-tab="briefing" id="tab-briefing" role="tab">Today's Briefing</button>
+<button aria-controls="panel-ai-sdlc" aria-selected="false" class="tab-btn" data-tab="ai-sdlc" id="tab-ai-sdlc" role="tab">AI-SDLC Initiative</button>
+<button aria-controls="panel-team" aria-selected="false" class="tab-btn" data-tab="team" id="tab-team" role="tab">Team</button>
+<button aria-controls="panel-interlock" aria-selected="false" class="tab-btn" data-tab="interlock" id="tab-interlock" role="tab">Interlock</button>
+<button aria-controls="panel-roadmap" aria-selected="false" class="tab-btn" data-tab="roadmap" id="tab-roadmap" role="tab">Roadmaps &amp; Timelines</button>
+<button aria-controls="panel-perf" aria-selected="false" class="tab-btn" data-tab="perf" id="tab-perf" role="tab">Vertical Performance</button>
+<button aria-controls="panel-budget" aria-selected="false" class="tab-btn" data-tab="budget" id="tab-budget" role="tab">Vertical Budget</button>
+<button aria-controls="panel-pulse" aria-selected="false" class="tab-btn" data-tab="pulse" id="tab-pulse" role="tab">AI &amp; PM Pulse <span class="tab-badge">4</span></button>
+</div>
+</nav>
+<main>
+<!-- ── TAB 1: Today's Briefing ─────────────────────────────── -->
+<div aria-labelledby="tab-briefing" class="tab-panel active" id="panel-briefing" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<!-- Top Signals This Week -->
+<section class="section span-7" id="signals"><div class="section-head"><h2 class="section-title">Top signals <em>this week</em></h2><span class="section-meta fresh">Refreshed Thursday · Jul 09, 2026 · 07:00 CT</span></div><ol class="signal-list"><li class="signal priority-high"><p class="signal-headline">AE&amp;PS Capability Review today - VP Scalability + agent command-center ownership, Dinakar in the room</p><p class="signal-body">Today's 3:30 review is the highest-stakes room: the VP Scalability program (plan due 7/9) is on the agenda and Francis presents two agent command-center / control-tower concepts with Dinakar present. The move Bret pre-socialized is to hold the line that persona-based, in-flow command centers get built natively by the VP/Maconomy teams rather than owned as a single surface by SST, while leaving room for SST to provide shared components.</p><span class="signal-tag">DAY 3 · ESCALATING</span></li><li class="signal priority-high"><p class="signal-headline">AI-SDLC standardize-vs-product-specific answer owed Dinakar</p><p class="signal-body">Bret owns reconciling Dinakar's "standardize" expectation with product-specific reality, and the method is now on the table: have Jessica run a skill-by-skill diff of the foundational AIDLC skills against the VP-built skills, treat the delta as the VP-specific skill, and encode hard use-skill rules in a per-module claude.md. Still open ahead of the July 10 bar is how out-of-repo context (Aha, SharePoint/online help, Figma) wires in without polluting the foundational skill.</p><span class="signal-tag">DAY 4 · ESCALATING</span></li><li class="signal priority-high"><p class="signal-headline">Artelia Maconomy cloud escalation</p><p class="signal-body">The live escalation Neil raised hard ("Groundhog Day, PWC") is narrowing: Dan Jarvis's latest read is that infrastructure looks fine and the issue points to custom code in a heavyweight background task (Automated Progress Evaluation), not the pod. Bret is driving root cause with Neil, Carsten, and Dan J. and needs to close the loop with Neil once the answer is confirmed.</p><span class="signal-tag">DAY 3 · STEADY</span></li><li class="signal priority-med"><p class="signal-headline">VP 26.4 AI pricing and packaging with Megan</p><p class="signal-body">Linda is holding the entire GTM sequence (Aug soft launch, Oct 5 GA, Nov "Dela + Vantagepoint" moment) on this, and external messaging is embargoed until Bret and Megan land it. The 8:30 Michelle 1:1 is the lever today; still to finalize are the eventual "% of core" target and the activation/provisioning path the SKU triggers.</p><span class="signal-tag">DAY 3 · ESCALATING</span></li><li class="signal priority-med"><p class="signal-headline">VP regional support and e-invoicing - decide supported countries first</p><p class="signal-body">Bret committed at the Interlock to facilitate this and the working group has grown past "small" (Dan, Melissa, Adrian, Jen Sorensen, Megan, Lee Peterson, Jan-Willem), with the meeting-setup to-do overdue since 7/3. The first call is which countries Deltek officially supports, which drives the e-invoicing path (native via a partner like Pagero, custom for the rest); Bret still owes pruning to a small core and setting an end-of-summer decision date.</p><span class="signal-tag">DAY 5 · STEADY</span></li><li class="signal priority-med"><p class="signal-headline">Vantagepoint Vision demo path to prospects</p><p class="signal-body">Neil wants the vision demo in selected teams' hands fast for net-new logos, and the sequence is a noon regroup with Lisa, Megan, and Alex today into a Greg review on 7/13. The open move is confirming enablement stays scoped to Greg only for now (Jen Sorensen's direction) and then reporting the rollout timeline back.</p><span class="signal-tag">DAY 3 · STEADY</span></li><li class="signal priority-med"><p class="signal-headline">Dudek / Replicon-VP integration exit</p><p class="signal-body">The decision landed to stop the Replicon integration, finish only near-done items, and recommend formal abandonment to Dinakar, so the work has shifted from decision to execution. What remains is closing the financial exit offer with Dudek over the next couple weeks and double-checking the other 4-5 affected customers via Kanishka.</p><span class="signal-tag">DAY 4 · STEADY</span></li></ol></section>
+<!-- Release Readiness -->
+<section class="section span-5" id="release-readiness"><div class="section-head"><h2 class="section-title">Release <em>readiness</em></h2><span class="section-meta fresh">Refreshed Wednesday · Jul 08, 2026 · 08:43 CT</span></div><div class="rr-callouts"><p class="rr-callout watch">Vantagepoint Migration to Azure yellow a 2nd week; new US Basic/Flex onboarding starts Jul 9, gated on HDP, Splunk and pipeline validation.</p><p class="rr-callout watch">Vantagepoint-UKG Integration yellow for a 13th week; self-service GA slipped from 2026.3 to 2026.4 pending a third-party test partner contract.</p><p class="rr-callout watch">Slippages to track: Maconomy DPL legal now Oct 1 (from Sep 1) and PIM PA's plan to map 17 SaaS clients (was Jun 1).</p><p class="rr-callout positive">12 of 14 releases green, with a July GA/rollout wave: Maconomy Essentials 2026.3 (Jul 10) and Maconomy 2026.2 Cohort 3 prod (Jul 11).</p></div><div class="rr-family"><div class="rr-family-head"><span class="dr-status amber"></span><span class="rr-family-name">Vantagepoint</span><span class="rr-family-count">6 releases</span></div><div class="rr-release rr-status-amber"><div class="rr-release-top"><span class="rr-release-name">Vantagepoint Migration to Azure</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-high">High impact</span></div><p class="rr-release-summary">Yellow for a 2nd week on open technical issues (HDP, Splunk, pipeline validation); new US Basic/Flex onboarding begins Jul 9 with internal/partner environments already live.</p><p class="rr-release-meta">Brent Johnson · Jul 09, 2026 – Mar 31, 2028</p></div><div class="rr-release rr-status-amber"><div class="rr-release-top"><span class="rr-release-name">Vantagepoint-UKG Integration</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Yellow for a 13th week as self-service GA pushes from 2026.3 to 2026.4; a third-party test-partner contract is still being finalized and 2 buyers await provisioning.</p><p class="rr-release-meta">Daniel DiStefano · Jul 28, 2025 – Feb 14, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Vantagepoint 2026.2</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-high">High impact</span></div><p class="rr-release-summary">Green; Cloud Cohorts 1 and 2 rolled out May 23 and Jun 20, Cohort 3 upgrades Jul 25. AI-driven enhancements and Harmony headline the release.</p><p class="rr-release-meta">Melissa Coffey · Mar 30, 2026 – Jul 25, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Vision to Vantagepoint Acceleration Phase 2</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-high">High impact</span></div><p class="rr-release-summary">Green; 615 SaaS upgrade dates assigned for 2026 with 145 complete under the 8-Week Upgrade Program, followed by a Cloud inventory reconciliation.</p><p class="rr-release-meta">Melissa Coffey · Jan 30, 2025 – Mar 31, 2027</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Vantagepoint 2026.3</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; released to on-prem Jul 6, with an Aug 7 go/no-go on Draft Invoice Approvals. Enterprise Cloud shifts to a quarterly/semi-annual cadence this release.</p><p class="rr-release-meta">Melissa Coffey · Jul 06, 2026 – Oct 17, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Vantagepoint 2026.4</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; development underway since Apr 20, Business Readiness Kickoff rescheduled to Jul 8, with production rollout scheduled Oct–Dec 2026.</p><p class="rr-release-meta">Melissa Coffey · Oct 05, 2026 – Dec 12, 2026</p></div></div><div class="rr-family"><div class="rr-family-head"><span class="dr-status green"></span><span class="rr-family-name">Maconomy</span><span class="rr-family-count">4 releases</span></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Maconomy Enterprise OCI</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-high">High impact</span></div><p class="rr-release-summary">Green; POD 13 (8 clients) running May 21–Aug 14 with Redpath and Pearl Meyer targeted Jul 11, on track for the full 112-client migration by Dec 2027.</p><p class="rr-release-meta">Chris Challenor · Jul 01, 2025 – Dec 31, 2028</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Maconomy and Essentials 2026.2</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; DFME GA delivered Apr 10, Cohort 2 upgraded in prod Jun 6, and Cohort 3 prod upgrade scheduled Jul 11 after a Jun 25 sandbox pass.</p><p class="rr-release-meta">Daniel DiStefano · May 04, 2026 – Jul 31, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Maconomy Enterprise 2026.1</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; GA delivered on-prem Jan 9. DPL legal slipped again to Oct 1 (from Sep 1) on resource issues, though no customers are currently waiting on it.</p><p class="rr-release-meta">Daniel DiStefano · Jan 09, 2026 – Apr 31, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">Maconomy, Essentials &amp; Flex 2026.3</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; feature complete and in regression testing, on target for GA Jul 10. Essentials and Flex migration activities run August through October.</p><p class="rr-release-meta">Daniel DiStefano · Jul 10, 2026 – Oct 31, 2026</p></div></div><div class="rr-family"><div class="rr-family-head"><span class="dr-status green"></span><span class="rr-family-name">PIM</span><span class="rr-family-count">3 releases</span></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">PIM PA Module Sunset Plan</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-moderate">Mod impact</span></div><p class="rr-release-summary">Green; PA module moves to sustaining support Jan 2027 with AM contract language at renewals, but understanding the 17 SaaS clients' migration plans has slipped past Jun 1.</p><p class="rr-release-meta">Ed Zanaty · Jan 30, 2026 – Jan 31, 2028</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">PIM 26.0</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-low">Low impact</span></div><p class="rr-release-summary">Green; on-prem released May 8 with GA concluding Jul 4.</p><p class="rr-release-meta">Ed Zanaty · May 21, 2026 – Jul 04, 2026</p></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">PIM 26.1</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-low">Low impact</span></div><p class="rr-release-summary">Green; development began May 4, scope review pending with leadership and the Business Readiness Kickoff pushing from late June into July.</p><p class="rr-release-meta">Ed Zanaty · Sep 18, 2026 – Nov 21, 2026</p></div></div><div class="rr-family"><div class="rr-family-head"><span class="dr-status green"></span><span class="rr-family-name">WorkBook</span><span class="rr-family-count">1 release</span></div><div class="rr-release rr-status-green"><div class="rr-release-top"><span class="rr-release-name">WorkBook 14.2</span><span class="rr-trend rr-trend-right">→</span><span class="rr-impact rr-impact-low">Low impact</span></div><p class="rr-release-summary">Green; development in progress, targeting branching Oct 9 and an on-prem release Nov 26, 2026, with the SaaS rollout plan still in progress.</p><p class="rr-release-meta">Michael Mclean · TBD</p></div></div></section>
+</div>
+</div>
+</div>
+<!-- ── TAB 2: Team ──────────────────────────────────────────── -->
+<!-- TAB: AI-SDLC Initiative -->
+<div aria-labelledby="tab-ai-sdlc" class="tab-panel" id="panel-ai-sdlc" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<section class="section span-12" id="ai-sdlc"><div class="section-head"><h2 class="section-title">AI-SDLC <em>initiative</em></h2><span class="section-meta fresh">Refreshed Thursday · Jul 09, 2026 · 07:32 CT</span></div><div class="ai-sdlc"><div class="ai-status-head"><span class="dr-status amber"></span><span class="ai-status-label">At risk</span><span class="ai-status-headline">Latest Notion status is the 07/08 page, so this reads 1 day fresh, no 07/09 page yet. Proof 2 is tomorrow, Jul 10, Dinakar's readout to Neil Hunn. The bar is now on the record as a credible plan, not a working end-to-end PR chain, Bret set that on 07/07. That is the biggest change of the week and it lowers the risk on the date itself. The real gap is Proof 1: the capability spec is still not done, the format is not agreed, and Dawn is out all week, so today's gate is aligning on the cap spec format from Melissa's shared copy. Cadence is back after two no-ops. Plan rebaselined: this week is persona and plugin testing per role, next week is the rate table run end to end. Saurendu shipped the updated plugin with per-skill trigger YAML and it is testable now, but he is single-threaded into the date with IT access open 22 days. Sheet lags real state on Proof 1 and 2, persona testing, and the updated plugin.</span></div><div class="ai-next">Next: Proof 2 readout to Neil Hunn, Jul 10, 1 day. Bar is a credible plan, not a working chain. Proof 1 cap spec still open, Dawn out all week</div><div class="ai-gates"><div class="ai-gates-title">Milestone Gates</div><div class="ai-gates-row"><div class="ai-gate status-green"><div class="ai-gate-name">Roper Demo</div><div class="ai-gate-date"><span class="ai-gate-days days-ok">0d</span> Jun 26</div><div class="ai-gate-owner">Bret</div><div class="ai-gate-tasks">0 open task(s)</div><div class="ai-gate-note">Delivered. Sheet row still has no status, mark it Done.</div></div><div class="ai-gate status-red"><div class="ai-gate-name">Proof 1 - Capability Spec</div><div class="ai-gate-date"><span class="ai-gate-days days-urgent">-6d</span> Jul 3</div><div class="ai-gate-owner">Dawn</div><div class="ai-gate-tasks">8 open task(s)</div><div class="ai-gate-note">6 days past and not closed. Cap spec not done, format not agreed, Dawn out all week. Retargeted next week. Dawn's prep and skill rows remain overdue and the Proof 1 row still reads In Progress. Align on the format today or wait for Dawn.</div></div><div class="ai-gate status-yellow"><div class="ai-gate-name">Proof 2 - Code to PR</div><div class="ai-gate-date"><span class="ai-gate-days days-urgent">1d</span> Jul 10</div><div class="ai-gate-owner">Saurendu</div><div class="ai-gate-tasks">11 open task(s)</div><div class="ai-gate-note">Tomorrow. Bar is a credible plan, not a working chain, Bret 07/07, which is why this is yellow not red. Chain still Not Started: scaffold, iteration, and test gen overdue, end-to-end loop validation 07/09 to 07/10. Owner still reads Saurendu, Vivek unconfirmed.</div></div></div></div><div class="ai-grid"><div class="ai-block"><div class="ai-block-title">Milestones</div><div class="ai-mile ai-mile-done"><div class="ai-mile-top"><span class="ai-mile-name">Roper demo</span><span class="ai-mile-date">Jun 26</span></div><div class="ai-mile-sub"><span class="ai-mile-status">Delivered</span><span class="ai-mile-note">Repo and role connection demo, delivered. Sheet row still has no status, mark it Done. Aging sync gap, 13 days.</span></div></div><div class="ai-mile ai-mile-missed"><div class="ai-mile-top"><span class="ai-mile-name">Proof 1: capability spec</span><span class="ai-mile-date">Jul 3</span></div><div class="ai-mile-sub"><span class="ai-mile-status">Missed, retargeted next week</span><span class="ai-mile-note">6 days past and not closed. Framing is done, the cap spec is not, the format is not agreed, and Dawn is out all week. Now targeted next week alongside the rate table run. Today's gate is aligning on the format from Melissa's shared copy, or deciding to wait for Dawn. Sheet Proof 1 row still reads In Progress.</span></div></div><div class="ai-mile ai-mile-at-risk"><div class="ai-mile-top"><span class="ai-mile-name">Proof 2: generated PR</span><span class="ai-mile-date">Jul 10</span></div><div class="ai-mile-sub"><span class="ai-mile-status">1 day, bar softened to a plan</span><span class="ai-mile-note">Tomorrow. Bar is now a credible plan for Dinakar's Neil Hunn readout, not a working end-to-end chain, Bret 07/07. Lock exactly what Dinakar shows: the repo, the plugin working in every role, triggers, framing end to end, and the path to cap spec and code. Chain is still Not Started. Sheet owner still Saurendu, Vivek unconfirmed.</span></div></div><div class="ai-mile ai-mile-at-risk"><div class="ai-mile-top"><span class="ai-mile-name">Rate table dev artifact (reset)</span><span class="ai-mile-date">Jul 17</span></div><div class="ai-mile-sub"><span class="ai-mile-status">Next-week run, rows Not Started</span><span class="ai-mile-note">Rate table dev-artifact phase runs 07/06 to 07/17 and creates product-level context files as it goes. All the dev-artifact rows read Not Started and 2027.1 enablement is 22 days past its start. Real work opens next week once persona and plugin testing lands.</span></div></div><div class="ai-mile ai-mile-on-track"><div class="ai-mile-top"><span class="ai-mile-name">2027.1 begins</span><span class="ai-mile-date">Jul 20</span></div><div class="ai-mile-sub"><span class="ai-mile-status">Staged pilot, model locked</span><span class="ai-mile-note">27.1 model locked: three-week sprints, one-week buffer, bugs as PBIs with WIP limits, framing and cap-spec piloted on selected teams. Team plans due 07/14. Sheet 2027.1 Team Enablement row still Not Started and understates progress.</span></div></div></div><div class="ai-block"><div class="ai-block-title">Open Tasks</div><div class="ai-task ai-task-in-progress"><div class="ai-task-top"><span class="ai-task-label">Align on the capability spec format: locate and share Dawn's sections, decide if the team can align now or must wait for Dawn</span><span class="ai-task-status">Proof 1 gate with Dawn out all week</span></div><div class="ai-task-sub"><span class="ai-task-owner">Melissa, with Hardik and Jessica</span><span class="ai-task-due">Due Today, elevated</span><span class="ai-task-age">2d</span></div></div><div class="ai-task ai-task-in-progress"><div class="ai-task-top"><span class="ai-task-label">Lock the July 10 readout scope for Dinakar to Neil Hunn: a credible plan, not a working chain</span><span class="ai-task-status">Bar softened 07/07, define exactly what shows</span></div><div class="ai-task-sub"><span class="ai-task-owner">Bret, Saurendu, Hardik</span><span class="ai-task-due">Due By 07/10</span><span class="ai-task-age">2d</span></div></div><div class="ai-task ai-task-in-progress"><div class="ai-task-top"><span class="ai-task-label">Validate the plugin per persona: Melissa PDM and framing, Jessica dev, QE, auto tester</span><span class="ai-task-status">Plugin testable, demos in flight</span></div><div class="ai-task-sub"><span class="ai-task-owner">Melissa, Jessica, with Saurendu</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">2d</span></div></div><div class="ai-task ai-task-blocked"><div class="ai-task-top"><span class="ai-task-label">Close Proof 1: capability spec produced end to end through the OS</span><span class="ai-task-status">Slipped, Dawn out this week</span></div><div class="ai-task-sub"><span class="ai-task-owner">Dawn with Saurendu</span><span class="ai-task-due">Due Now targeted next week</span><span class="ai-task-age">6d</span></div></div><div class="ai-task ai-task-open"><div class="ai-task-top"><span class="ai-task-label">Reschedule the Shakun ADLC deep dive, Shakun cannot demo this week (family in hospital)</span><span class="ai-task-status">Canceled, reschedule not locked</span></div><div class="ai-task-sub"><span class="ai-task-owner">Janna</span><span class="ai-task-due">Due 07/08 3:30 ET or Friday</span><span class="ai-task-age">1d</span></div></div><div class="ai-task ai-task-in-progress"><div class="ai-task-top"><span class="ai-task-label">Publish contributor instructions: format, front matter, trigger schema, validation</span><span class="ai-task-status">INSTALL guide and trigger YAML shipped, full instruction file still owed</span></div><div class="ai-task-sub"><span class="ai-task-owner">Saurendu</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">7d</span></div></div><div class="ai-task ai-task-open"><div class="ai-task-top"><span class="ai-task-label">Confirm the Proof 2 owner (Vivek mentioned, sheet still shows Saurendu)</span><span class="ai-task-status">Carry, sheet single-threads Saurendu</span></div><div class="ai-task-sub"><span class="ai-task-owner">Hardik, Jessica</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">17d</span></div></div><div class="ai-task ai-task-blocked"><div class="ai-task-top"><span class="ai-task-label">Escalate Saurendu IT access, open since 06/17</span><span class="ai-task-status">Standing 22 days</span></div><div class="ai-task-sub"><span class="ai-task-owner">Janna</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">22d</span></div></div><div class="ai-task ai-task-open"><div class="ai-task-top"><span class="ai-task-label">Land the rebaselined this-week and next-week timeline in the sheet</span><span class="ai-task-status">27.1 model locked, plan explicit, plans due 07/14</span></div><div class="ai-task-sub"><span class="ai-task-owner">Janna, Hardik, Melissa</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">7d</span></div></div><div class="ai-task ai-task-open"><div class="ai-task-top"><span class="ai-task-label">Fix the framing flow writing a cap spec during framing and wire the mock-up artifact return</span><span class="ai-task-status">Carry, open</span></div><div class="ai-task-sub"><span class="ai-task-owner">Alex with Saurendu</span><span class="ai-task-due">Due When Alex free</span><span class="ai-task-age">8d</span></div></div><div class="ai-task ai-task-open"><div class="ai-task-top"><span class="ai-task-label">Define long-term ownership for Claude ADO and Aha connections</span><span class="ai-task-status">Carry, unassigned</span></div><div class="ai-task-sub"><span class="ai-task-owner">TBD, unassigned</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">3d</span></div></div><div class="ai-task ai-task-in-progress"><div class="ai-task-top"><span class="ai-task-label">Sheet hygiene: Roper to Done, close stale Dawn prep rows, set Proof 1 and 2 status and owner, reflect persona testing and the updated plugin</span><span class="ai-task-status">Partial, drift persists</span></div><div class="ai-task-sub"><span class="ai-task-owner">Janna</span><span class="ai-task-due">Due This week</span><span class="ai-task-age">17d</span></div></div></div><div class="ai-block"><div class="ai-block-title">Risks</div><div class="ai-risk ai-risk-high"><span class="ai-risk-label">Proof 1 cap spec not done and its owner out all week</span><span class="ai-risk-detail">Framing is there, the format is not agreed, and Dawn is out. If the team cannot align from Melissa's shared copy, Proof 1 stalls until Dawn is back. It is 6 days past the Jul 3 gate and the sheet still reads In Progress. This is the real work gap, not sheet lag.</span></div><div class="ai-risk ai-risk-high"><span class="ai-risk-label">Saurendu single-threaded into the Jul 10 readout</span><span class="ai-risk-detail">Test generation, end-to-end loop validation, and the code-gen chain all land on him this week with IT access open 22 days. Six chain rows are overdue. The softened bar helps, but he is still the single point on the date.</span></div><div class="ai-risk ai-risk-high"><span class="ai-risk-label">Readout scope must be crisp</span><span class="ai-risk-detail">The Jul 10 bar is now a plan, so the risk shifts from building the chain to telling the story well to Neil Hunn. Lock exactly what Dinakar shows: repo, plugin in every role, triggers, framing end to end, and the path to cap spec and code, so it holds regardless of the internal dev-artifact landing on 07/17.</span></div><div class="ai-risk ai-risk-med"><span class="ai-risk-label">Momentum still fragile</span><span class="ai-risk-detail">One working session in six business days before 07/07. Cadence is back and people are returning, but hold it. Dawn out all week thins execution capacity right as persona testing and the cap spec format both need attention.</span></div><div class="ai-risk ai-risk-med"><span class="ai-risk-label">Cohesion and the external AI DLC</span><span class="ai-risk-detail">Bret is holding the line against standardizing on the external AI DLC (Gourav Kapoor, Shakun Vora) for its own sake, resistance is growing and we lack help files, Figma, and the customer side. Early signal is positive though: Jessica's test showed the external framework aware of our skills and working side by side. Keep our model ours where it is right, integrate where it helps, decide at the Shakun session.</span></div><div class="ai-risk ai-risk-med"><span class="ai-risk-label">Contribution flow half-built while contributions start</span><span class="ai-risk-detail">Front matter plus positive and negative triggers is set and the INSTALL guide and per-skill trigger YAML shipped, but the full contributor instruction file, CI validation, and skill-approval governance are not landed. Trigger collisions and inconsistent formats are cheap to prevent now.</span></div><div class="ai-risk ai-risk-med"><span class="ai-risk-label">Maconomy convergence</span><span class="ai-risk-detail">Peter Hemmingsen daily and Henrik selective is good coverage. Keep Anders engaged as skills centralize on Vantagepoint and GitHub so the shared model holds. Maconomy code lives in Perforce.</span></div><div class="ai-risk ai-risk-med"><span class="ai-risk-label">Smartsheet drift</span><span class="ai-risk-detail">The sheet lags real state: Roper row blank though delivered, Proof 1 still In Progress with no close, Proof 2 owner still Saurendu, persona-readiness and plugin rows Not Started though testing is live, Test Plugin per persona still has no owner. Bret's 07/10 reframe and the updated plugin are not in the sheet.</span></div></div><div class="ai-block"><div class="ai-block-title">In Discussion</div><div class="ai-disc"><span class="ai-disc-label">Cap spec format, with Dawn out</span><span class="ai-disc-detail">Decide today whether Melissa's shared format is enough to align on, or whether the team waits for Dawn. This gates Proof 1 and the downstream persona tests. Bret, Hardik, Melissa.</span></div><div class="ai-disc"><span class="ai-disc-label">Lock the July 10 readout scope</span><span class="ai-disc-detail">The bar is a plan now. Define exactly what Dinakar shows Neil Hunn so it holds regardless of the internal dev-artifact chain running to 07/17: repo, plugin in every role, triggers, framing end to end, path to cap spec and code. Bret, Saurendu, Hardik.</span></div><div class="ai-disc"><span class="ai-disc-label">Proof 2 owner</span><span class="ai-disc-detail">Confirm Vivek. The sheet still single-threads Saurendu into a firm-facing date. Hardik, Jessica.</span></div><div class="ai-disc"><span class="ai-disc-label">Persona and plugin testing</span><span class="ai-disc-detail">Plugin is testable, skills are wired to the context files. Melissa runs PDM and framing, Jessica runs the dev, QE, and auto personas, demos this week. Confirm the plugin and MCP connectors work per role. Melissa, Jessica, Saurendu.</span></div><div class="ai-disc"><span class="ai-disc-label">Shakun deep dive and the external model</span><span class="ai-disc-detail">Reschedule 07/08 3:30 ET or Friday, Shakun can join but cannot demo. Bring the merge question: Bret does not want to standardize on the external AI DLC for its own sake, but Jessica's test showed it aware of our skills and suggesting a Vantagepoint-specific skill. Janna.</span></div><div class="ai-disc"><span class="ai-disc-label">27.1 model locked, land the comms</span><span class="ai-disc-detail">Three-week sprints, one-week buffer, bugs as PBIs with WIP limits, framing and cap-spec piloted on selected teams. Team plans due 07/14. Communicate the rebaseline to the broader team and land the dates in the sheet. Melissa, Hardik, Janna.</span></div><div class="ai-disc"><span class="ai-disc-label">Access and canonical folder</span><span class="ai-disc-detail">Saurendu IT access open 22 days, escalate. New artifacts keep landing in personal OneDrives, nothing new in the canonical PSProductManagementLeadership AI SDLC folder since 06/29. Janna.</span></div></div></div><div class="ai-health"><div class="ai-health-col"><div class="ai-health-title">Owner Health</div><div class="ai-owner status-red"><span class="ai-owner-name">Dawn Gajewski</span><span class="ai-owner-counts"><span class="ai-owner-overdue">10 overdue</span><span class="ai-owner-slip">6 not started</span></span><span class="ai-owner-note">Out all week. Proof 1 Capability Spec (07/03) and Capability Spec Skill overdue and still open. Prep and build rows (gather requirements, finalize resources, finalize MVP sections, identify skills, build out cap spec, generate cap spec) remain overdue and Not Started. Cap spec is the Proof 1 gap and its owner is out. Re-date or close the stale rows.</span></div><div class="ai-owner status-red"><span class="ai-owner-name">Saurendu Chakraborty</span><span class="ai-owner-counts"><span class="ai-owner-overdue">7 overdue</span><span class="ai-owner-soon">6 due soon</span><span class="ai-owner-slip">6 not started</span></span><span class="ai-owner-note">Seven overdue: Connectors + CLAUDE.md (06/22), Knowledge repository &amp; plug-in (07/01), First prototype of Cap Spec (07/01), Spec quality + plugin install (07/02, install effectively done), Code generation scaffold (07/03), Code generation iteration (07/07), Test generation skill (07/08). Then end-to-end loop 07/09 to 07/10, spec-to-code-gen and demo 07/13. IT access open 22 days. Single-threaded into Jul 10.</span></div><div class="ai-owner status-yellow"><span class="ai-owner-name">Jessica Abiles</span><span class="ai-owner-counts"><span class="ai-owner-soon">5 due soon</span></span><span class="ai-owner-note">Back from PTO and driving persona testing. Create agents for common workflows (07/07 to 07/09) In Progress, four persona rows (Client Dev, Server Dev, Auto Tester, QE SME, 07/06 to 07/10) read Not Started in the sheet but testing is actually underway. Sync gap, not a real risk. Confirm her Claude Code license.</span></div><div class="ai-owner status-yellow"><span class="ai-owner-name">Melissa Coffey</span><span class="ai-owner-counts"><span class="ai-owner-soon">3 due soon</span></span><span class="ai-owner-note">Installed the plugin, testing PDM and framing today with a demo this week. PDM persona and rate-table framing rows (07/06 to 07/10) read Not Started, sync gap. Also owns the cap spec format hand-off and shares 2027.1 enablement.</span></div><div class="ai-owner status-yellow"><span class="ai-owner-name">Alex Hart</span><span class="ai-owner-counts"><span class="ai-owner-soon">2 due soon</span></span><span class="ai-owner-note">UX design skill Done. UX persona readiness (07/06 to 07/10) In Progress, low-fidelity HTML demo expected. Rate-table UX row Not Started but that is next-week work to 07/17. Framing-flow cap-spec bug and mock-up artifact wiring still open.</span></div><div class="ai-owner status-red"><span class="ai-owner-name">Hardik Shah</span><span class="ai-owner-counts"><span class="ai-owner-soon">1 due soon</span><span class="ai-owner-slip">1 not started</span></span><span class="ai-owner-note">Document end-to-end flow (07/06 to 07/10) Not Started past its start. Also co-owns 2027.1 Team Enablement (Not Started, 22 days past start) and the readout-scope and cap-spec-format decisions this week.</span></div></div><div class="ai-health-col"><div class="ai-health-title">Slipping Tasks <span class="ai-slip-count">12</span></div><div class="ai-slip-item"><span class="ai-slip-name">Test generation skill</span><span class="ai-slip-meta">Saurendu · started Jul 8 · due Jul 8</span></div><div class="ai-slip-item"><span class="ai-slip-name">Code generation - iteration</span><span class="ai-slip-meta">Saurendu · started Jul 6 · due Jul 7</span></div><div class="ai-slip-item"><span class="ai-slip-name">Code generation skill - scaffold</span><span class="ai-slip-meta">Saurendu · started Jul 3 · due Jul 3</span></div><div class="ai-slip-item"><span class="ai-slip-name">Spec quality + plugin install</span><span class="ai-slip-meta">Saurendu · started Jul 2 · due Jul 2</span></div><div class="ai-slip-item"><span class="ai-slip-name">Spec to code generation</span><span class="ai-slip-meta">Saurendu · started Jul 2 · due Jul 13</span></div><div class="ai-slip-item"><span class="ai-slip-name">First prototype of Capability Spec</span><span class="ai-slip-meta">Saurendu · started Jul 1 · due Jul 1</span></div><div class="ai-slip-item"><span class="ai-slip-name">Generate Capability Spec</span><span class="ai-slip-meta">Dawn · started Jun 30 · due Jun 30</span></div><div class="ai-slip-item"><span class="ai-slip-name">Build out the Cap Spec skill</span><span class="ai-slip-meta">Dawn · started Jun 29 · due Jun 29</span></div><div class="ai-slip-item"><span class="ai-slip-name">Finalize resources, sections, and skills for Cap Spec</span><span class="ai-slip-meta">Dawn · started Jun 26 · due Jun 26</span></div><div class="ai-slip-item"><span class="ai-slip-name">Document end-to-end flow</span><span class="ai-slip-meta">Hardik · started Jul 6 · due Jul 10</span></div><div class="ai-slip-item"><span class="ai-slip-name">2027.1 Team Enablement</span><span class="ai-slip-meta">Hardik, Henrik, Melissa · started Jun 17 · due Jul 17</span></div><div class="ai-slip-item"><span class="ai-slip-name">Persona readiness rows (Client Dev, Server Dev, Auto Tester, QE SME, PDM)</span><span class="ai-slip-meta">Jessica, Melissa · started Jul 6 · due Jul 10</span></div></div></div></div></section>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-team" class="tab-panel" id="panel-team" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<!-- Direct Reports -->
+<section class="section span-6" id="reports"><div class="section-head"><h2 class="section-title">Direct <em>reports</em></h2><span class="section-meta fresh">Refreshed Thursday · Jul 09, 2026 · 09:00 CT</span></div><p class="dr-window">July 3 – July 9, 2026</p><div class="dr-grid"><div class="dr-card"><div class="dr-card-head"><p class="dr-name"><span class="dr-status amber"></span>Dan</p><span class="dr-status-reason">Ramboll pricing and DAYS-Fabric answer still owed</span></div><div class="dr-bucket"><p class="dr-bucket-label">Key topics</p><ul class="dr-bucket-list"><li><span class="dr-topic-label">VP regional-support / e-invoicing working group</span><span class="dr-topic-context">The cross-functional regional-support group you committed to facilitate is still un-kicked-off (to-do open, due 7/31); first decision remains which countries VP officially supports, which drives native (Pagero) vs custom e-invoicing paths.</span></li><li><span class="dr-topic-label">Release-quality proof points for Neil</span><span class="dr-topic-context">Objective CIO/CFO-ready QBR content (automated tests up, defects down, service-degradation narrative) that you and Dan own; the to-do is past its 7/7 date and still needs a push.</span></li><li><span class="dr-topic-label">AI packaging and value-based billing</span><span class="dr-topic-context">Dan is recutting the 2026.4 packaging story (AI in core, platform premium, flex credits as the consumption unit, telemetry in the UI); the token-costing working group with Kanishka is live.</span></li></ul></div><div class="dr-bucket dr-anecdote"><p class="dr-bucket-label">Personal</p><p class="dr-anecdote-hook">Family 4th of July: fireworks, beer, hot dogs</p><p class="dr-anecdote-ask">Ask Dan how the family 4th turned out; he had the classic fireworks-beer-hot-dogs weekend lined up once the 100-degree heat finally broke.</p></div><div class="dr-bucket"><p class="dr-bucket-label">Escalations / decisions</p><ul class="dr-bucket-list"><li><span class="dr-esc-label">Ramboll cloud pricing response</span><span class="dr-esc-needs">Set the pricing line (Max vs Amy reconcile still open); the customer is anchored on cost-plus off their on-prem base and it hardens into the December SaaS decision. Untouched since the 7/3 1:1 — now over a week old.</span></li><li><span class="dr-esc-label">DAYS-to-Fabric commercial viability</span><span class="dr-esc-needs">You told Neil you would answer within the month; the to-do carries a 7/31 target. Follow up with Dinakar and the cloud architecture team; Ramboll/Sweco friction keeps it open.</span></li><li><span class="dr-esc-label">Maconomy payments vs IWIN</span><span class="dr-esc-needs">Chris Thomas flagged competitive payments pressure from IWIN at the Interlock; you and Dan agreed to take it offline and decide where it lands (to-do open, due 7/31).</span></li></ul></div><div class="dr-bucket"><p class="dr-bucket-label">Upcoming</p><ul class="dr-bucket-list"><li><span class="dr-up-label">Copenhagen September offsite booking</span><span class="dr-up-why">Premium economy dropped about $1,000 to $3,500; Dan keeps tracking and pulls the trigger soon, and Makati visa lead times still run four to six weeks.</span></li><li><span class="dr-up-label">Maconomy PM capacity at roughly 2.5 of 5</span><span class="dr-up-why">Your read on backfill vs rebalancing feeds this week's structure plan; Ascend keeps consuming product time.</span></li><li><span class="dr-up-label">Reflect &amp; Reset mid-year input due 7/24</span><span class="dr-up-why">Your written input on Dan is due 7/24, and your own reflection with Dinakar is due 7/17.</span></li></ul></div></div><div class="dr-card"><div class="dr-card-head"><p class="dr-name"><span class="dr-status red"></span>Melissa</p><span class="dr-status-reason">Replicon meeting 6+ days past due, still unset</span></div><div class="dr-bucket"><p class="dr-bucket-label">Key topics</p><ul class="dr-bucket-list"><li><span class="dr-topic-label">VP team-structure redesign</span><span class="dr-topic-context">You both worked the reduction from 13 teams toward 8-9 with a single point of ownership per team (GM-model push-down); she agrees fewer teams has value but neither of you has landed a clean option or the reporting-line answer yet.</span></li><li><span class="dr-topic-label">VP domain-expertise / talent-density gap</span><span class="dr-topic-context">Melissa's sharpest concern: team owners like Gary and Jessica are thin on domain depth and lost senior resources (James, Michael Miranda moved to data import) are slowing problem-solving; she floated turning Gajewski's recorded training into AI-usable knowledge.</span></li><li><span class="dr-topic-label">27.1 rollout and feature-review bandwidth risk</span><span class="dr-topic-context">Locked decisions hold (three-week sprints, bugs as PBIs, feature-review process); Hardik surfaced a team-owner concern that PDM bandwidth may not cover the feature-review step and is raising it with her.</span></li></ul></div><div class="dr-bucket dr-anecdote"><p class="dr-bucket-label">Personal</p><p class="dr-anecdote-hook">Bought her black lab a cooling bed</p><p class="dr-anecdote-ask">Ask how the lab is coping with the heat; she bought him a cooling bed since the house has no AC and it hit 93.</p></div><div class="dr-bucket"><p class="dr-bucket-label">Escalations / decisions</p><ul class="dr-bucket-list"><li><span class="dr-esc-label">Replicon-VP alignment meeting (past due)</span><span class="dr-esc-needs">Convene Dinakar, Chris, Neil, and Jen on productized vs services/custom; the to-do slipped from 6/26, blew through 7/3, and is still Not started per the daily briefings. You own it; set it today.</span></li><li><span class="dr-esc-label">Command center ownership call</span><span class="dr-esc-needs">Decide admin-only vs multi-user ownership; the SST watch-list UI is additive but the ownership call is yours.</span></li><li><span class="dr-esc-label">Feature-review readiness milestone</span><span class="dr-esc-needs">Hardik wants a way to track feature-review readiness so 27.1 stays on schedule; decide with Melissa whether a prerequisite milestone/tracking is needed and what lever to pull if PM bandwidth is short.</span></li></ul></div><div class="dr-bucket"><p class="dr-bucket-label">Upcoming</p><ul class="dr-bucket-list"><li><span class="dr-up-label">VP team-structure proposal to bring back</span><span class="dr-up-why">She could not yet land good options; her maturing read feeds the pod and talent-density plan Dinakar expects.</span></li><li><span class="dr-up-label">Capability-spec determinism concern</span><span class="dr-up-why">You flagged Dawn is making the AI-SDLC capability spec too deterministic when it should be guidance and let AI decide; Melissa is looking into it and it feeds 27.2.</span></li><li><span class="dr-up-label">IDR / Ask Dela data-lake storage direction</span><span class="dr-up-why">At the 7/8 SST-VP tag-up she asked where data lands if SST moves online detection to a data lake; no support plan exists yet and it shapes the IDR2 path.</span></li></ul></div></div><div class="dr-card"><div class="dr-card-head"><p class="dr-name"><span class="dr-status amber"></span>Henrik</p><span class="dr-status-reason">OOO to 7/20; items routing to you</span></div><div class="dr-bucket"><p class="dr-bucket-label">Key topics</p><ul class="dr-bucket-list"><li><span class="dr-topic-label">OOO through July 20; items routing to you</span><span class="dr-topic-context">Henrik is out until July 20 with Peter Hemmingsen covering daily; the Maconomy Extension Upgrade (Extender) gap analysis he emailed you and Dan feeds Jason's Copenhagen trip this week.</span></li><li><span class="dr-topic-label">P1 close-out with Henrik offline</span><span class="dr-topic-context">Verify the final RCA landed (Chris King finalizing) and close the loop with Neil; the signed-off-or-dropped question on the old approval-workflow defect (shipping only in 26.4) still needs an answer from Henrik's side.</span></li><li><span class="dr-topic-label">Maconomy service-ownership model</span><span class="dr-topic-context">Gaurav is pitching an SRE-style continuous-engineering function plus India-based senior hiring; Maconomy observability sits at roughly 60% with Henrik, Sigrun, and Mark closing the gap in 26.4.</span></li></ul></div><div class="dr-bucket dr-anecdote"><p class="dr-bucket-label">Personal</p><p class="dr-anecdote-hook">Took his two horses to a training event</p><p class="dr-anecdote-ask">Ask how the training event went with the horses; he ran straight to it after your last 1:1, right before two weeks off.</p></div><div class="dr-bucket"><p class="dr-bucket-label">Escalations / decisions</p><ul class="dr-bucket-list"><li><span class="dr-esc-label">Maconomy Extension Upgrade (Extender) gap for Jason</span><span class="dr-esc-needs">Jason needs the detail by end of week for his Copenhagen trip (to-do due 7/10); with Henrik OOO it routes to Peter or Jonas.</span></li><li><span class="dr-esc-label">P1 final RCA and the 26.4 defect question</span><span class="dr-esc-needs">Confirm the RCA landed and close the loop with Neil; separately get the answer on where the approval-workflow defect fix dropped. Gaurav says he cannot face the customer again.</span></li><li><span class="dr-esc-label">Opus access for PeoplePlanner developers</span><span class="dr-esc-needs">Henrik named Jerome Juarbal (Ken Asanio already has access); a quick approval unblocks his devs and protects the AI momentum he flagged.</span></li></ul></div><div class="dr-bucket"><p class="dr-bucket-label">Upcoming</p><ul class="dr-bucket-list"><li><span class="dr-up-label">Maconomy engineering structure and succession</span><span class="dr-up-why">Gaurav's SRE proposal, India hiring, and succession concerns need your position before Henrik returns 7/20; it folds into the team-lead walk-through he agreed to.</span></li><li><span class="dr-up-label">AI-SDLC Maconomy alignment</span><span class="dr-up-why">Artifact storage is still open (Maconomy lives in Perforce, not TFS) and it is roughly 30% of the September offsite agenda.</span></li><li><span class="dr-up-label">Reflect &amp; Reset mid-year input due 7/24</span><span class="dr-up-why">Your written input on Henrik is due 7/24, and he is out until 7/20.</span></li></ul></div></div><div class="dr-card"><div class="dr-card-head"><p class="dr-name"><span class="dr-status amber"></span>Hardik</p><span class="dr-status-reason">Scalability review is today; Gary decision live</span></div><div class="dr-bucket"><p class="dr-bucket-label">Key topics</p><ul class="dr-bucket-list"><li><span class="dr-topic-label">VP scalability capability review (today, 7/9)</span><span class="dr-topic-context">You walked the deck in the 7/7 1:1; open decisions include summary tables (new vs updated reports, leaning new for project earnings), custom stored procedures (CSI rollout blocked, no decision yet), and Dela for multi- vs single-record. Dinakar wants the 'what is it yielding' answer preempted and a monthly cadence.</span></li><li><span class="dr-topic-label">IDR2 service migration to SST's Dela platform</span><span class="dr-topic-context">At the 7/8 SST-VP tag-up Hardik flagged VP pulled IDR support back over an SST issue that the new SST/Dela IDR service already fixes; he has Neelam scoping the effort to adopt it, likely can't fit 26.4, and wants your read on the path and the backboarding fallback.</span></li><li><span class="dr-topic-label">Gary and the AI code-gen architecture</span><span class="dr-topic-context">Hardik won't let Gary replicate his Team 4/timesheet AI code-gen approach elsewhere until productivity and quality gains are proven; he wants three architects incl Michael Miranda to review it, and flagged Gary's PR-review bottleneck and reluctance to let the team understand the approach.</span></li></ul></div><div class="dr-bucket dr-anecdote"><p class="dr-bucket-label">Personal</p><p class="dr-anecdote-hook">Weekend visiting old school friends from India</p><p class="dr-anecdote-ask">Ask Hardik about the weekend with his school friends from back in India; sounded like a good couple of days catching up.</p></div><div class="dr-bucket"><p class="dr-bucket-label">Escalations / decisions</p><ul class="dr-bucket-list"><li><span class="dr-esc-label">Gary performance and trust decision</span><span class="dr-esc-needs">Hardik signaled Gary's days may be numbered (won't collaborate, may roll out changes behind the scenes, ~6 weeks unproven); you pushed the 'don't ride past your stop' point. Decide the air cover and timeline, and watch for unilateral rollout.</span></li><li><span class="dr-esc-label">Stored-procedure readout to Dinakar (due 7/10)</span><span class="dr-esc-needs">Firm the corrected story after Carter's inaccuracies; the CSI custom-SP decision is still unresolved (7/7 meeting ran out of time). Your input this week.</span></li><li><span class="dr-esc-label">Doug Baker health situation</span><span class="dr-esc-needs">Carried from earlier; no update surfaced this window. Check in with Hardik and decide together whether HR should be looped in. Stay close.</span></li></ul></div><div class="dr-bucket"><p class="dr-bucket-label">Upcoming</p><ul class="dr-bucket-list"><li><span class="dr-up-label">QE and automation org restructure (January)</span><span class="dr-up-why">Hardik briefed Cher and June on moving SMEs under Cher and consolidating automated testing (QE roughly halving at 80% coverage); you asked to understand it better before it proceeds.</span></li><li><span class="dr-up-label">Ken retirement 7/24 and Zarina succession</span><span class="dr-up-why">Ken retires 7/24 and Zarina is back the first week of August; with ~26 VP openings and India onboarding underway, the succession plan is on the clock.</span></li><li><span class="dr-up-label">Expense-report tax defect (26.1 regression)</span><span class="dr-up-why">High blast radius with hard-to-repair data; remediation and comms ran 7/2. Expect the messaging call to reach you if it escalates.</span></li></ul></div></div></div></section>
+<!-- Dinakar's Orbit -->
+<section class="section span-6" id="dinakar"><div class="section-head"><h2 class="section-title">Dinakar's <em>orbit</em></h2><span class="section-meta fresh">Refreshed Thursday · Jul 09, 2026 · 08:45 CT</span></div><div class="do-orbit"><div class="do-status-head"><span class="dr-status red"></span><span class="do-status-reason">Three asks overdue; AISDLC missed its Jul 8 window, stored-proc readout feeds today's review.</span></div><div class="do-bucket"><div class="do-bucket-title">Open asks</div><div class="do-ask do-age-aging"><div class="do-ask-top"><span class="do-ask-label">VP restructure and talent-density plan</span><span class="do-ask-age">Aging · 10d</span></div><p class="do-ask-detail">Single-VP-leader direction is largely set; pod-leader names, the Hardik path, and the Melissa question are the open pieces. Delivery lands at tomorrow's Friday 1:1.</p><p class="do-ask-needs">Needs: The refined plan at Friday's 1:1 (Jul 10), framed as capability per seat; overlap-hire budget is confirmed and Bob is watching Dinakar's approach, so the bar rises.</p><p class="do-evidence">“if I could pick anybody in the world, would I pick this person?”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (timeline reset, budget yes)</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABmeaBMIAABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Weekly 1:1 (Bret/Dinakar) - Jul 10</a></div></div><div class="do-ask do-age-overdue"><div class="do-ask-top"><span class="do-ask-label">Single converged Deltek AISDLC process and rollout plan</span><span class="do-ask-age">Overdue · 16d</span></div><p class="do-ask-detail">It did not go to Dinakar at Wednesday's P&amp;T staff (that agenda ran Elevate, the app-store call, and customer outcomes). The live blocker is now explicit: how to standardize on the AADLC skills while still meeting VP-specific needs (framing skill tied to non-code sources like SharePoint online-help and Aha), worked in the Jul 8 AIDLC follow-up without him. Ask is 16 days old.</p><p class="do-ask-needs">Needs: Bring the rollout sequence and a clean answer on standardize-versus-product-specific to the next Dinakar touchpoint, starting with Friday's 1:1.</p><p class="do-evidence">“how do we standardize but also meet the specific needs of the product”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">AIDLC Discussion - follow-up questions - Jul 8 (standardize vs VP-specific tension)</span><a class="do-src" href="https://app.notion.com/p/3927626f4d48816ca2e7ceca4e49740a" target="_blank" rel="noopener">Daily Briefing - Jul 3 (repo and point-person decisions locked)</a></div></div><div class="do-ask do-age-overdue"><div class="do-ask-top"><span class="do-ask-label">Accurate VP stored-procedure readout</span><span class="do-ask-age">Overdue · 32d</span></div><p class="do-ask-detail">Still Not started since his Jun 7 email ask, and it feeds today's Capability Review with the custom stored-procedure position unsettled with Brent.</p><p class="do-ask-needs">Needs: Land the readout and the custom-proc position at today's (Jul 9) VP Capability Review; the Jul 10 to-do date sits after the review.</p><div class="do-sources"><span class="do-src-label">via</span><a class="do-src" href="https://app.notion.com/35d7626f4d4881fba28cf97064fcb2bc" target="_blank" rel="noopener">To-Do: Deliver accurate VP stored-procedure readout to Dinakar (Not started, due Jul 10)</a><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7XA7G8wAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcAB4r%2FX%2FEAABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Capability Review - AEPS Vertical (VP Scalability) - Jul 9</a></div></div><div class="do-ask do-age-overdue"><div class="do-ask-top"><span class="do-ask-label">Airflow partner-access POV and the Replicon-VP alignment meeting</span><span class="do-ask-age">Overdue · 30d</span></div><p class="do-ask-detail">The alignment meeting missed its Jul 3 due date; the Dudek compensation call was set for Jul 8, and partner access sits on the Jul 15 Airflow agenda Bret owns with Dinakar.</p><p class="do-ask-needs">Needs: Get the Replicon-VP meeting on calendars and bring a partner-access POV that survives his build-in-house lean at the Jul 15 Airflow update.</p><div class="do-sources"><span class="do-src-label">via</span><a class="do-src" href="https://app.notion.com/35d7626f4d48818cbcc6deacc28fef08" target="_blank" rel="noopener">To-Do: Set up Replicon-VP alignment meeting (Not started, missed Jul 3 due)</a><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkALgAAAAAAHYQDEapmEc2byACqAC%2FEWg0ACablJ99KO02ojnVhsGy2FwAJ2D07yQAA&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Integration Team / Airflow Update with Dinakar - Jul 15</a></div></div><div class="do-ask do-age-aging"><div class="do-ask-top"><span class="do-ask-label">Startpoint GTM point of view for the Jul 13 SLT with Bob</span><span class="do-ask-age">Aging · 7d</span></div><p class="do-ask-detail">He wants Bret's GTM read on Startpoint (sell beyond the Ajera base, overlap with general PS and true SMB, dedicated cross-vertical sellers and their comp) while Vijay and Francesco cover the demo; Michelle is being added. Separately, at Jul 8 P&amp;T staff he folded the StartPoint AI-platform showcase into his own extended Elevate keynote rather than a standalone session.</p><p class="do-ask-needs">Needs: A working POV before the Jul 13 Monthly P&amp;T Update, brainstormed with him and Michelle as the material comes together.</p><p class="do-evidence">“I do want to make sure we have a point of view”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (origin of the ask)</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7gca6xwAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcACab%2FEpYAABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Monthly P&amp;T Updates (Bob attending) - Jul 13</a></div></div></div><div class="do-bucket"><div class="do-bucket-title">Recurring questions</div><div class="do-q"><div class="do-q-top"><span class="do-q-label">VP scalability readout: today is the date, cadence now ongoing</span><span class="do-intensity do-intensity-steady">STEADY</span></div><p class="do-q-detail">He took the Jul 9 Capability Review as the first of an ongoing update covering decisions made and decisions still open, so the scrutiny lands today and repeats.</p><p class="do-q-prep">Close the third-DB-versus-file-groups call at the deck review and decide whether guardrail detail lives in the deck or an appendix.</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (Jul 9 confirmed as first of a cadence)</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7XA7G8wAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcAB4r%2FX%2FEAABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Capability Review - AEPS Vertical (VP Scalability) - Jul 9</a></div></div><div class="do-q"><div class="do-q-top"><span class="do-q-label">Roper reads AI-SDLC progress as behind</span><span class="do-intensity do-intensity-rising">RISING</span></div><p class="do-q-detail">Criticism of Deltek's AI-SDLC progress versus other Roper companies keeps arriving through Bob and Dinakar; the metrics-and-narrative submission carried the AI-adoption number at 63.8 percent against the 90 percent shown before, which Dinakar flagged as very concerning, so defending the number and showing a credible AEPS rollout sequence are what remain.</p><p class="do-q-prep">Be ready to defend the 63.8 percent adoption figure (who the other third are), bring per-product acceleration estimates with brownfield caveats, and hold up the AEPS rollout sequence as the credible-plan evidence.</p><p class="do-evidence">“the fact that it's 63.8 is very concerning to me”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">Engineering Productivity Index - Jul 7 (Dinakar drove the Roper metrics himself)</span><span class="do-src">Teams: Mike Scopa - reluctant to send a 22% story-point decline to Roper</span></div></div><div class="do-q"><div class="do-q-top"><span class="do-q-label">One accountable leader below the GMs, staffed to a pick-anybody bar</span><span class="do-intensity do-intensity-steady">STEADY</span></div><p class="do-q-detail">He sharpened the seat-by-seat lens in the 1:1 (phase by AI-SDLC importance, no settling for who is already there) and Bob may extend the exercise to other BUs; the probe converges on tomorrow's Friday plan delivery.</p><p class="do-q-prep">Know where each candidate seat-holder lands on the pick-anybody test and which seats phase first with the AI-SDLC rollout.</p><p class="do-evidence">“if I could pick anybody in the world, would I pick this person?”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (pick-anybody bar, phased approach)</span><span class="do-src">1:1 (Henrik/Bret) - Jul 1 (one-throat-to-choke lens)</span></div></div></div><div class="do-bucket"><div class="do-bucket-title">On radar</div><div class="do-radar"><div class="do-radar-label">One unified Deltek app vs per-product apps on the new single URL</div><p class="do-radar-detail">With Cloud abstracting the vanity URLs into one, Dinakar put a decision on the table at Jul 8 P&amp;T staff: a single Deltek assistant that serves whatever products a user is entitled to, or separate downloadable apps per product, and the same question for MCP-server naming. He wants it decided now.</p><p class="do-radar-why">Why now: The interface-consolidation call binds how VP surfaces its Teams and MCP assistant, and it lands on the GMs, not just Cloud.</p><p class="do-evidence">“those are the options, and we need to decide one way or the other now”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">Bi-weekly P&amp;T Staff Meeting - Jul 8 (single URL, one Deltek app vs product apps)</span></div></div><div class="do-radar"><div class="do-radar-label">Aug SLT: VP scalability plus the VP-Maconomy question Bob keeps raising</div><p class="do-radar-detail">He penciled 30 to 40 minutes of VP scalability for the monthly update and wants the Vantagepoint-versus-Maconomy story worked out with Bret before Bob raises it.</p><p class="do-radar-why">Why now: Content brainstorms with him start now, and today's Jul 9 review becomes the dry run for the Bob-facing version.</p><p class="do-evidence">“I'm sure that'll come up as soon as we say the word vantage point”</p><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (monthly-update heads-up)</span></div></div><div class="do-radar"><div class="do-radar-label">Ascend direct-to-Fabric friction pulls a commercial-viability call up to him</div><p class="do-radar-detail">Rambo and Sweco want VP/Maconomy data direct to Fabric rather than through Dela, and Bret has opened cloud-architecture conversations he now needs to take to Dinakar within the month.</p><p class="do-radar-why">Why now: Neil kept the days-commercial-viability sales ask open, so a Dinakar-level answer is expected before the August interlock.</p><p class="do-evidence">“I need to follow up with Dinakar”</p><div class="do-sources"><span class="do-src-label">via</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABtJ9nc8AABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">AEPS Interlock - Jul 6 (Fabric friction, follow-up with Dinakar)</a></div></div></div><div class="do-bucket"><div class="do-bucket-title">Standing priorities</div><ul class="do-standing-list"><li><span class="do-standing-label">Measurable AI-driven customer outcomes</span><span class="do-standing-pulse">The wider P&amp;T customer-outcomes rollout is being prepped over the next two months; at Jul 8 staff Bret pushed that measurement and reporting be asynchronous and GM-owned, not on a strict timeline. Operationalizing Outcomes with P&amp;T senior leadership is Jul 14.</span><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">Bi-weekly P&amp;T Staff Meeting - Jul 8 (customer-outcomes rollout prep)</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkALgAAAAAAHYQDEapmEc2byACqAC%2FEWg0ACablJ99KO02ojnVhsGy2FwAJpv8SlQAA&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: Operationalizing Outcomes (Dinakar, P&amp;T senior leadership) - Jul 14</a></div></li><li><span class="do-standing-label">Empowered verticals, predictable execution, reduced cycle time</span><span class="do-standing-pulse">The 27.1 planning model is ratified (feature reviews before the plan is final, TFS Delivery Plans, WIP limits) and the Jul 6 follow-up pushed it toward team rollout, while 26.4 closes with poor completion visibility.</span><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">2027.1 Planning Follow-Up - Jul 6</span></div></li><li><span class="do-standing-label">Reliability and scalability non-negotiable</span><span class="do-standing-pulse">He wants the WPP failover fully resolved before he meets them; the RCA went to Neil on Jul 2 and VP scalability goes in front of him at today's Capability Review.</span><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">1:1 - Dinakar and Bret - Jul 2 (WPP walkthrough)</span></div></li><li><span class="do-standing-label">Simplified revenue-band pricing with AI monetization</span><span class="do-standing-pulse">The AI packaging call is made (three tiers, cloud-only platform AI as the migration carrot). At Jul 8 Zero Time he opened the harder thread: with Deltek itself moving to consumption-based billing, how AI token cost converts to customer billing is unsolved. The Dela branding call stays due Jul 10.</span><div class="do-sources"><span class="do-src-label">via</span><span class="do-src">P&amp;T Strategic Initiative Review - Zero Time - Jul 8 (consumption-billing question)</span><a class="do-src" href="https://app.notion.com/3897626f4d4881a58a41d49b367e60dd" target="_blank" rel="noopener">To-Do: Define Dela app branding strategy (due Jul 10)</a></div></li><li><span class="do-standing-label">Tighter commercial loop, no Sales-priority drift</span><span class="do-standing-pulse">The Jul 6 AEPS Interlock ran the drift check with him invited; Neil asked for objective release-quality proof points for QBRs, and Dan and Bret took that as a new deliverable.</span><div class="do-sources"><span class="do-src-label">via</span><a class="do-src" href="https://outlook.office365.com/owa/?itemid=AAkBOQAICN7a8YXNgAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAAmm5SffSjtNqI51YbBsthcABtJ9nc8AABA%3D&amp;exvsurl=1&amp;path=/calendar/item" target="_blank" rel="noopener">Calendar: AEPS Interlock (Dinakar attending) - Jul 6</a></div></li></ul></div></div></section>
+</div>
+</div>
+</div>
+<!-- ── TAB 3: Interlock ─────────────────────────────────────── -->
+<div aria-labelledby="tab-interlock" class="tab-panel" id="panel-interlock" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<!-- Interlock Signals -->
+<section class="section span-12" id="interlock">
+<div class="section-head">
+<h2 class="section-title">Interlock <em>signals</em></h2>
+<span class="section-meta">Coming online · Interlock feed</span>
+</div>
+<div class="placeholder">
+<strong>Feeder not yet built</strong>
+            Top sales asks and movement since last interlock. Hooks into your existing aeps-interlock-prep skill output.
+          </div>
+</section>
+</div>
+</div>
+</div>
+<!-- ── TAB 4: Roadmaps & Timelines ──────────────────────────── -->
+<div aria-labelledby="tab-roadmap" class="tab-panel" id="panel-roadmap" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<!-- Vantagepoint -->
+<section class="section span-12" id="vp-product">
+<div class="section-head">
+<h2 class="section-title">Vantagepoint</h2>
+<span class="section-meta fresh">Refreshed Jul 8, 2026 &middot; Smartsheet</span>
+</div>
+<div class="rt-wrap"><style>
+.rt-wrap{--rt-line:#e5e7eb;--rt-mut:#6b7280;--rt-red:#c8102e;font:13px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2a37}
+.rt-wrap *{box-sizing:border-box}
+.rt-headline{font-weight:600;background:#fbfbfc;border:1px solid var(--rt-line);border-left:4px solid var(--rt-red);border-radius:8px;padding:9px 12px;margin-bottom:10px}
+.rt-legend{display:flex;flex-wrap:wrap;gap:11px;align-items:center;color:var(--rt-mut);font-size:11px;margin-bottom:14px}
+.rt-lg{display:inline-flex;align-items:center;gap:5px}.rt-sw{width:12px;height:9px;border-radius:2px;display:inline-block}
+.rt-cdot{width:9px;height:9px;border-radius:50%;display:inline-block}.rt-cdot.rt-done{background:#12633f}.rt-cdot.rt-up{background:#fff;border:2px solid #1d4ed8}
+.rt-block{margin-top:14px}
+.rt-h2{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--rt-mut);font-weight:700;margin-bottom:10px}
+.rt-tl-axis,.rt-lane{display:flex;align-items:stretch}
+.rt-axl,.rt-ll{width:104px;flex:0 0 104px;padding-right:10px}
+.rt-tl-track,.rt-lt{position:relative;flex:1}
+.rt-tl-axis{height:20px;margin-bottom:4px}.rt-tl-track{height:20px}
+.rt-ml{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--rt-mut);top:3px;white-space:nowrap}
+.rt-ml.rt-tl-today{color:var(--rt-red);font-weight:700}
+.rt-lane{height:34px}
+.rt-ll{font-size:11px;line-height:1.15;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.rt-ll b{font-size:12.5px}.rt-ll span{font-size:9.5px}
+.rt-lt{border-top:1px dashed #eef1f4}
+.rt-gl{position:absolute;top:0;bottom:0;width:1px;background:#f0f2f5}
+.rt-today{position:absolute;top:0;bottom:0;width:2px;background:var(--rt-red);z-index:4}
+.rt-seg{position:absolute;top:50%;transform:translateY(-50%);height:11px;border-radius:6px;z-index:2}
+.rt-dev{background:repeating-linear-gradient(45deg,#e7ebf0,#e7ebf0 4px,#f3f5f8 4px,#f3f5f8 8px);border:1px solid #dfe4ea;height:9px}
+.rt-rel{box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.rt-ga{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:9px;height:9px;background:#0891b2;border:1.5px solid #fff;z-index:3}
+.rt-coh{position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;z-index:3}
+.rt-coh.rt-done{background:#12633f;border:2px solid #fff}.rt-coh.rt-up{background:#fff;border:2px solid #1d4ed8}
+.rt-dtag{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.03em;background:#eef1f4;color:#64748b;border-radius:4px;padding:0 5px;vertical-align:middle}
+.rt-lifekey{background:#f8fafc;border:1px solid var(--rt-line);border-radius:9px;padding:11px 13px;margin-bottom:13px}
+.rt-lk-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#334155;margin-bottom:8px}
+.rt-lk{list-style:none;display:flex;flex-wrap:wrap;gap:7px 6px;margin:0;padding:0}
+.rt-lk li{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;background:#fff;border:1px solid var(--rt-line);border-radius:20px;padding:3px 10px 3px 3px}
+.rt-lk-n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:700}
+.rt-lk-note{font-size:11px;color:var(--rt-mut);margin-top:8px}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(298px,1fr));gap:13px}
+.rt-card{border:1px solid var(--rt-line);border-top:3px solid var(--c);border-radius:10px;padding:12px 14px;background:#fff}
+.rt-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.rt-ver{font-size:15px;font-weight:700}
+.rt-badge{color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.rt-track{display:flex;gap:4px;margin:2px 0 5px}
+.rt-st{flex:1;height:7px;border-radius:3px;background:#eceff2}
+.rt-st.rt-cur{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c)}
+.rt-tlab{font-size:11px;color:var(--rt-mut);margin-bottom:10px}.rt-tlab b{color:var(--c)}
+.rt-kvs{border-top:1px solid var(--rt-line);padding-top:8px}
+.rt-kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2.5px 0}.rt-kv span{color:var(--rt-mut)}.rt-kv b{text-align:right}
+.rt-cohorts{margin-top:10px;border-top:1px solid var(--rt-line);padding-top:8px}
+.rt-clabel{font-size:11px;color:var(--rt-mut);margin-bottom:6px}.rt-clabel b{color:#1f2a37}
+.rt-chips{display:flex;flex-wrap:wrap;gap:5px}
+.rt-chip{font-size:10.5px;padding:2px 7px;border-radius:20px;border:1px solid var(--rt-line)}
+.rt-cc-done{background:#e8f4ee;border-color:#bfe3d0;color:#12633f}.rt-cc-up{background:#eef3ff;border-color:#c9d8fb;color:#1d4ed8}.rt-cc-due{background:#fff3d6;border-color:#f2d98a;color:#7a5a00}
+.rt-nextup{margin-top:10px;font-size:11.5px;background:#f8fafc;border:1px solid var(--rt-line);border-radius:7px;padding:6px 10px}
+.rt-nextup span{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--c);padding:1px 6px;border-radius:4px;margin-right:7px}
+.rt-hzrow{display:flex;flex-wrap:wrap;gap:10px}
+.rt-hz{flex:1;min-width:160px;border:1px dashed #cfd6de;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;background:#fafbfc}
+.rt-hz b{font-size:13px}.rt-hz span{font-size:11px;color:var(--rt-mut)}
+.rt-muted{color:#9aa3af}
+.rt-foot{color:#9aa3af;font-size:11px;margin-top:12px;border-top:1px solid var(--rt-line);padding-top:8px}
+.rt-foot ul{margin:4px 0 0;padding-left:16px}.rt-foot li{margin:3px 0}
+</style><div class="rt-headline">2026.2 in cloud rollout (2 of 3 cohorts; next Cohort #3 on Jul 25, 2026); 2026.3 GA'd for cloud (cohorts from Aug 22); 2026.4 in development (RC Sep 14); 2027.1 in planning.</div><div class="rt-legend"><span class="rt-lg"><i class="rt-sw" style="background:#1a7f52"></i>Complete</span><span class="rt-lg"><i class="rt-sw" style="background:#2563eb"></i>Cohort rollout</span><span class="rt-lg"><i class="rt-sw" style="background:#0891b2"></i>GA + availability</span><span class="rt-lg"><i class="rt-sw" style="background:#d97706"></i>Development</span><span class="rt-lg"><i class="rt-sw" style="background:#64748b"></i>Planning</span><span class="rt-lg"><i class="rt-cdot rt-done"></i>cohort done</span><span class="rt-lg"><i class="rt-cdot rt-up"></i>cohort upcoming</span></div><div class="rt-block"><div class="rt-h2">Rolling timeline</div><div class="rt-tl-axis"><div class="rt-axl"></div><div class="rt-tl-track"><div class="rt-ml" style="left:0.00%">Dec</div><div class="rt-ml" style="left:5.10%">Jan &rsquo;26</div><div class="rt-ml" style="left:10.20%">Feb</div><div class="rt-ml" style="left:14.80%">Mar</div><div class="rt-ml" style="left:19.90%">Apr</div><div class="rt-ml" style="left:24.84%">May</div><div class="rt-ml" style="left:29.93%">Jun</div><div class="rt-ml" style="left:34.87%">Jul</div><div class="rt-ml" style="left:39.97%">Aug</div><div class="rt-ml" style="left:45.07%">Sep</div><div class="rt-ml" style="left:50.00%">Oct</div><div class="rt-ml" style="left:55.10%">Nov</div><div class="rt-ml" style="left:60.03%">Dec</div><div class="rt-ml" style="left:65.13%">Jan &rsquo;27</div><div class="rt-ml" style="left:70.23%">Feb</div><div class="rt-ml" style="left:74.84%">Mar</div><div class="rt-ml" style="left:79.93%">Apr</div><div class="rt-ml" style="left:84.87%">May</div><div class="rt-ml" style="left:89.97%">Jun</div><div class="rt-ml" style="left:94.90%">Jul</div><div class="rt-ml" style="left:100.00%">Aug</div><div class="rt-ml rt-tl-today" style="left:36.02%">Today</div></div></div><div class="rt-lane"><div class="rt-ll"><b>2026.1</b><span style="color:#1a7f52">Complete</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:0.00%;width:2.96%"></div><div class="rt-seg rt-rel" style="left:2.96%;width:18.59%;background:#1a7f52"></div><div class="rt-ga" style="left:6.91%" title="On-prem GA Jan 12, 2026"></div><div class="rt-coh rt-done" style="left:12.34%" title="Cohort #1 - Feb 14, 2026 (complete)"></div><div class="rt-coh rt-done" style="left:16.94%" title="Cohort #2 - Mar 14, 2026 (complete)"></div><div class="rt-coh rt-done" style="left:21.55%" title="Cohort #3 - Apr 11, 2026 (complete)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2026.2</b><span style="color:#2563eb">Cloud Cohort Rollout</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:0.00%;width:16.78%"></div><div class="rt-seg rt-rel" style="left:16.78%;width:22.04%;background:#2563eb"></div><div class="rt-ga" style="left:19.57%" title="On-prem GA Mar 30, 2026"></div><div class="rt-coh rt-done" style="left:28.45%" title="Cohort #1 - May 23, 2026 (complete)"></div><div class="rt-coh rt-done" style="left:33.06%" title="Cohort #2 - Jun 20, 2026 (complete)"></div><div class="rt-coh rt-up" style="left:38.82%" title="Cohort #3 - Jul 25, 2026 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2026.3</b><span style="color:#0891b2">On-prem GA + Availability</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:0.00%;width:32.24%"></div><div class="rt-seg rt-rel" style="left:32.24%;width:20.39%;background:#0891b2"></div><div class="rt-ga" style="left:35.69%" title="On-prem GA Jul 6, 2026"></div><div class="rt-coh rt-up" style="left:43.42%" title="Cohort #1 - Aug 22, 2026 (upcoming)"></div><div class="rt-coh rt-up" style="left:48.03%" title="Cohort #2 - Sep 19, 2026 (upcoming)"></div><div class="rt-coh rt-up" style="left:52.63%" title="Cohort #3 - Oct 17, 2026 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2026.4</b><span style="color:#d97706">Development</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:17.27%;width:29.93%"></div><div class="rt-seg rt-rel" style="left:47.20%;width:16.78%;background:#d97706"></div><div class="rt-ga" style="left:50.66%" title="On-prem GA Oct 5, 2026"></div><div class="rt-coh rt-up" style="left:53.78%" title="Cohort #1 - Oct 24, 2026 (upcoming)"></div><div class="rt-coh rt-up" style="left:57.24%" title="Cohort #2 - Nov 14, 2026 (upcoming)"></div><div class="rt-coh rt-up" style="left:61.84%" title="Cohort #3 - Dec 12, 2026 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2027.1</b> <span class="rt-dtag">draft</span><span style="color:#64748b">Planning</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:12.17%;width:49.51%"></div><div class="rt-seg rt-rel" style="left:61.68%;width:19.74%;background:#64748b"></div><div class="rt-ga" style="left:67.93%" title="On-prem GA Jan 18, 2027"></div><div class="rt-coh rt-up" style="left:72.20%" title="Cohort #1 - Feb 13, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:76.81%" title="Cohort #2 - Mar 13, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:81.41%" title="Cohort #3 - Apr 10, 2027 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2027.2</b> <span class="rt-dtag">draft</span><span style="color:#64748b">Planning</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:52.96%;width:22.53%"></div><div class="rt-seg rt-rel" style="left:75.49%;width:22.04%;background:#64748b"></div><div class="rt-ga" style="left:80.59%" title="On-prem GA Apr 5, 2027"></div><div class="rt-coh rt-up" style="left:86.02%" title="Cohort #1 - May 8, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:92.93%" title="Cohort #2 - Jun 19, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:97.53%" title="Cohort #3 - Jul 17, 2027 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2027.3</b> <span class="rt-dtag">draft</span><span style="color:#64748b">Planning</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:67.60%;width:25.66%"></div><div class="rt-seg rt-rel" style="left:93.26%;width:6.74%;background:#64748b"></div><div class="rt-ga" style="left:95.56%" title="On-prem GA Jul 5, 2027"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #1 - Aug 21, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #2 - Sep 18, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #3 - Oct 16, 2027 (upcoming)"></div></div></div><div class="rt-lane"><div class="rt-ll"><b>2027.4</b> <span class="rt-dtag">draft</span><span style="color:#64748b">Planning</span></div><div class="rt-lt"><div class="rt-gl" style="left:0.00%"></div><div class="rt-gl" style="left:5.10%"></div><div class="rt-gl" style="left:10.20%"></div><div class="rt-gl" style="left:14.80%"></div><div class="rt-gl" style="left:19.90%"></div><div class="rt-gl" style="left:24.84%"></div><div class="rt-gl" style="left:29.93%"></div><div class="rt-gl" style="left:34.87%"></div><div class="rt-gl" style="left:39.97%"></div><div class="rt-gl" style="left:45.07%"></div><div class="rt-gl" style="left:50.00%"></div><div class="rt-gl" style="left:55.10%"></div><div class="rt-gl" style="left:60.03%"></div><div class="rt-gl" style="left:65.13%"></div><div class="rt-gl" style="left:70.23%"></div><div class="rt-gl" style="left:74.84%"></div><div class="rt-gl" style="left:79.93%"></div><div class="rt-gl" style="left:84.87%"></div><div class="rt-gl" style="left:89.97%"></div><div class="rt-gl" style="left:94.90%"></div><div class="rt-gl" style="left:100.00%"></div><div class="rt-today" style="left:36.02%"></div><div class="rt-seg rt-dev" style="left:82.40%;width:17.60%"></div><div class="rt-ga" style="left:100.00%" title="On-prem GA Oct 4, 2027"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #1 - Oct 30, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #2 - Nov 20, 2027 (upcoming)"></div><div class="rt-coh rt-up" style="left:100.00%" title="Cohort #3 - Dec 11, 2027 (upcoming)"></div></div></div></div><div class="rt-block"><div class="rt-h2">Where each release sits in the cycle</div><div class="rt-lifekey"><div class="rt-lk-title">The 7-step release lifecycle</div><ol class="rt-lk"><li><span class="rt-lk-n" style="background:#64748b">1</span>Planning</li><li><span class="rt-lk-n" style="background:#d97706">2</span>Development</li><li><span class="rt-lk-n" style="background:#a16207">3</span>RC / Handoff</li><li><span class="rt-lk-n" style="background:#7c3aed">4</span>Cloud Certification</li><li><span class="rt-lk-n" style="background:#0891b2">5</span>On-prem GA + Availability</li><li><span class="rt-lk-n" style="background:#2563eb">6</span>Cloud Cohort Rollout</li><li><span class="rt-lk-n" style="background:#1a7f52">7</span>Complete</li></ol><div class="rt-lk-note">Each card below shows a 7-segment bar and &ldquo;step X of 7&rdquo; marking where that release currently sits on this track (filled = reached, ringed = current). Hover a segment for its name.</div></div><div class="rt-grid"><div class="rt-card" style="--c:#1a7f52"><div class="rt-ch"><div class="rt-ver">2026.1</div><div class="rt-badge" style="background:#1a7f52">Complete</div></div><div class="rt-track"><span class="rt-st rt-done" title="1. Planning" style="background:#1a7f52"></span><span class="rt-st rt-done" title="2. Development" style="background:#1a7f52"></span><span class="rt-st rt-done" title="3. RC / Handoff" style="background:#1a7f52"></span><span class="rt-st rt-done" title="4. Cloud Certification" style="background:#1a7f52"></span><span class="rt-st rt-done" title="5. On-prem GA + Availability" style="background:#1a7f52"></span><span class="rt-st rt-done" title="6. Cloud Cohort Rollout" style="background:#1a7f52"></span><span class="rt-st rt-cur" title="7. Complete" style="background:#1a7f52"></span></div><div class="rt-tlab">Now at step 7 of 7 &middot; <b>Complete</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Dec 19</b></div><div class="rt-kv"><span>Cloud certification</span><b>TBD</b></div><div class="rt-kv"><span>On-prem GA</span><b>Jan 12</b></div><div class="rt-kv"><span>Cloud availability</span><b>Jan 12 &rarr; Apr 11</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>3/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-done" title="Feb 14, 2026">&#10003; #1 &middot; Feb 14</span><span class="rt-chip rt-cc-done" title="Mar 14, 2026">&#10003; #2 &middot; Mar 14</span><span class="rt-chip rt-cc-done" title="Apr 11, 2026">&#10003; #3 &middot; Apr 11</span></div></div><div class="rt-nextup"><span>Next</span> Rollout complete</div></div><div class="rt-card" style="--c:#2563eb"><div class="rt-ch"><div class="rt-ver">2026.2</div><div class="rt-badge" style="background:#2563eb">Cloud Cohort Rollout</div></div><div class="rt-track"><span class="rt-st rt-done" title="1. Planning" style="background:#2563eb"></span><span class="rt-st rt-done" title="2. Development" style="background:#2563eb"></span><span class="rt-st rt-done" title="3. RC / Handoff" style="background:#2563eb"></span><span class="rt-st rt-done" title="4. Cloud Certification" style="background:#2563eb"></span><span class="rt-st rt-done" title="5. On-prem GA + Availability" style="background:#2563eb"></span><span class="rt-st rt-cur" title="6. Cloud Cohort Rollout" style="background:#2563eb"></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 6 of 7 &middot; <b>Cloud Cohort Rollout</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Mar 13</b></div><div class="rt-kv"><span>Cloud certification</span><b>TBD</b></div><div class="rt-kv"><span>On-prem GA</span><b>Mar 30</b></div><div class="rt-kv"><span>Cloud availability</span><b>Mar 30 &rarr; Jul 25</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>2/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-done" title="May 23, 2026">&#10003; #1 &middot; May 23</span><span class="rt-chip rt-cc-done" title="Jun 20, 2026">&#10003; #2 &middot; Jun 20</span><span class="rt-chip rt-cc-up" title="Jul 25, 2026">#3 &middot; Jul 25</span></div></div><div class="rt-nextup"><span>Next</span> Cohort #3 on Jul 25, 2026</div></div><div class="rt-card" style="--c:#0891b2"><div class="rt-ch"><div class="rt-ver">2026.3</div><div class="rt-badge" style="background:#0891b2">On-prem GA + Availability</div></div><div class="rt-track"><span class="rt-st rt-done" title="1. Planning" style="background:#0891b2"></span><span class="rt-st rt-done" title="2. Development" style="background:#0891b2"></span><span class="rt-st rt-done" title="3. RC / Handoff" style="background:#0891b2"></span><span class="rt-st rt-done" title="4. Cloud Certification" style="background:#0891b2"></span><span class="rt-st rt-cur" title="5. On-prem GA + Availability" style="background:#0891b2"></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 5 of 7 &middot; <b>On-prem GA + Availability</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Jun 15</b></div><div class="rt-kv"><span>Cloud certification</span><b>Jun 15 &rarr; Jul 10</b></div><div class="rt-kv"><span>On-prem GA</span><b>Jul 6</b></div><div class="rt-kv"><span>Cloud availability</span><b>Jul 6 &rarr; Oct 17</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="Aug 22, 2026">#1 &middot; Aug 22</span><span class="rt-chip rt-cc-up" title="Sep 19, 2026">#2 &middot; Sep 19</span><span class="rt-chip rt-cc-up" title="Oct 17, 2026">#3 &middot; Oct 17</span></div></div><div class="rt-nextup"><span>Next</span> Cloud certification done ~Jul 10</div></div><div class="rt-card" style="--c:#d97706"><div class="rt-ch"><div class="rt-ver">2026.4</div><div class="rt-badge" style="background:#d97706">Development</div></div><div class="rt-track"><span class="rt-st rt-done" title="1. Planning" style="background:#d97706"></span><span class="rt-st rt-cur" title="2. Development" style="background:#d97706"></span><span class="rt-st rt-fut" title="3. RC / Handoff" style=""></span><span class="rt-st rt-fut" title="4. Cloud Certification" style=""></span><span class="rt-st rt-fut" title="5. On-prem GA + Availability" style=""></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 2 of 7 &middot; <b>Development</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Sep 14</b></div><div class="rt-kv"><span>Cloud certification</span><b>Sep 14 &rarr; Oct 2</b></div><div class="rt-kv"><span>On-prem GA</span><b>Oct 5</b></div><div class="rt-kv"><span>Cloud availability</span><b>Oct 5 &rarr; Dec 25</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="Oct 24, 2026">#1 &middot; Oct 24</span><span class="rt-chip rt-cc-up" title="Nov 14, 2026">#2 &middot; Nov 14</span><span class="rt-chip rt-cc-up" title="Dec 12, 2026">#3 &middot; Dec 12</span></div></div><div class="rt-nextup"><span>Next</span> RC / handoff Sep 14, 2026</div></div><div class="rt-card" style="--c:#64748b"><div class="rt-ch"><div class="rt-ver">2027.1 <span class="rt-dtag">Draft</span></div><div class="rt-badge" style="background:#64748b">Planning</div></div><div class="rt-track"><span class="rt-st rt-cur" title="1. Planning" style="background:#64748b"></span><span class="rt-st rt-fut" title="2. Development" style=""></span><span class="rt-st rt-fut" title="3. RC / Handoff" style=""></span><span class="rt-st rt-fut" title="4. Cloud Certification" style=""></span><span class="rt-st rt-fut" title="5. On-prem GA + Availability" style=""></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 1 of 7 &middot; <b>Planning</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Dec 11</b></div><div class="rt-kv"><span>Cloud certification</span><b>Dec 22 &rarr; Jan 25</b></div><div class="rt-kv"><span>On-prem GA</span><b>Jan 18</b></div><div class="rt-kv"><span>Cloud availability</span><b>Jan 18 &rarr; Apr 10</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="Feb 13, 2027">#1 &middot; Feb 13</span><span class="rt-chip rt-cc-up" title="Mar 13, 2027">#2 &middot; Mar 13</span><span class="rt-chip rt-cc-up" title="Apr 10, 2027">#3 &middot; Apr 10</span></div></div><div class="rt-nextup"><span>Next</span> Sprint 1 begins Jul 20, 2026</div></div><div class="rt-card" style="--c:#64748b"><div class="rt-ch"><div class="rt-ver">2027.2 <span class="rt-dtag">Draft</span></div><div class="rt-badge" style="background:#64748b">Planning</div></div><div class="rt-track"><span class="rt-st rt-cur" title="1. Planning" style="background:#64748b"></span><span class="rt-st rt-fut" title="2. Development" style=""></span><span class="rt-st rt-fut" title="3. RC / Handoff" style=""></span><span class="rt-st rt-fut" title="4. Cloud Certification" style=""></span><span class="rt-st rt-fut" title="5. On-prem GA + Availability" style=""></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 1 of 7 &middot; <b>Planning</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Mar 5</b></div><div class="rt-kv"><span>Cloud certification</span><b>Mar 16 &rarr; Apr 12</b></div><div class="rt-kv"><span>On-prem GA</span><b>Apr 5</b></div><div class="rt-kv"><span>Cloud availability</span><b>Apr 5 &rarr; Jul 17</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="May 8, 2027">#1 &middot; May 8</span><span class="rt-chip rt-cc-up" title="Jun 19, 2027">#2 &middot; Jun 19</span><span class="rt-chip rt-cc-up" title="Jul 17, 2027">#3 &middot; Jul 17</span></div></div><div class="rt-nextup"><span>Next</span> RC / handoff Mar 5, 2027</div></div><div class="rt-card" style="--c:#64748b"><div class="rt-ch"><div class="rt-ver">2027.3 <span class="rt-dtag">Draft</span></div><div class="rt-badge" style="background:#64748b">Planning</div></div><div class="rt-track"><span class="rt-st rt-cur" title="1. Planning" style="background:#64748b"></span><span class="rt-st rt-fut" title="2. Development" style=""></span><span class="rt-st rt-fut" title="3. RC / Handoff" style=""></span><span class="rt-st rt-fut" title="4. Cloud Certification" style=""></span><span class="rt-st rt-fut" title="5. On-prem GA + Availability" style=""></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 1 of 7 &middot; <b>Planning</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Jun 21</b></div><div class="rt-kv"><span>Cloud certification</span><b>Jun 21 &rarr; Jul 2</b></div><div class="rt-kv"><span>On-prem GA</span><b>Jul 5</b></div><div class="rt-kv"><span>Cloud availability</span><b>Jul 5 &rarr; Jan 14</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="Aug 21, 2027">#1 &middot; Aug 21</span><span class="rt-chip rt-cc-up" title="Sep 18, 2027">#2 &middot; Sep 18</span><span class="rt-chip rt-cc-up" title="Oct 16, 2027">#3 &middot; Oct 16</span></div></div><div class="rt-nextup"><span>Next</span> RC / handoff Jun 21, 2027</div></div><div class="rt-card" style="--c:#64748b"><div class="rt-ch"><div class="rt-ver">2027.4 <span class="rt-dtag">Draft</span></div><div class="rt-badge" style="background:#64748b">Planning</div></div><div class="rt-track"><span class="rt-st rt-cur" title="1. Planning" style="background:#64748b"></span><span class="rt-st rt-fut" title="2. Development" style=""></span><span class="rt-st rt-fut" title="3. RC / Handoff" style=""></span><span class="rt-st rt-fut" title="4. Cloud Certification" style=""></span><span class="rt-st rt-fut" title="5. On-prem GA + Availability" style=""></span><span class="rt-st rt-fut" title="6. Cloud Cohort Rollout" style=""></span><span class="rt-st rt-fut" title="7. Complete" style=""></span></div><div class="rt-tlab">Now at step 1 of 7 &middot; <b>Planning</b></div><div class="rt-kvs"><div class="rt-kv"><span>RC / handoff</span><b>Sep 20</b></div><div class="rt-kv"><span>Cloud certification</span><b>Sep 20 &rarr; Oct 1</b></div><div class="rt-kv"><span>On-prem GA</span><b>Oct 4</b></div><div class="rt-kv"><span>Cloud availability</span><b>Oct 4 &rarr; Mar 10</b></div></div><div class="rt-cohorts"><div class="rt-clabel">Cloud cohorts <b>0/3</b></div><div class="rt-chips"><span class="rt-chip rt-cc-up" title="Oct 30, 2027">#1 &middot; Oct 30</span><span class="rt-chip rt-cc-up" title="Nov 20, 2027">#2 &middot; Nov 20</span><span class="rt-chip rt-cc-up" title="Dec 11, 2027">#3 &middot; Dec 11</span></div></div><div class="rt-nextup"><span>Next</span> RC / handoff Sep 20, 2027</div></div></div></div><div class="rt-block"><div class="rt-h2">Horizon (draft plans)</div><div class="rt-hzrow"></div></div><div class="rt-foot"><ul><li>Scope shown is Deltek Vantagepoint (its own Smartsheet). Maconomy populates the block below once its schedule is connected.</li><li>Cloud cohort waves (#1/#2/#3) are now scheduled through 2027.4. 2027.3 and 2027.4 gained full customer-availability windows and cohort dates as of the 2026-07-08 refresh.</li><li>On-prem GA equals the start of each release's customer-availability window. All dates pull live from the source Smartsheet.</li><li>For 2027.3 and 2027.4, CA windows and cohort dates are authoritative from Smartsheet; RC-handoff carried from the prior horizon plan and dev/cloud-cert windows are estimated pending version-tagged rows.</li></ul>As of Jul 8, 2026 &middot; source: <a href="https://app.smartsheet.com/sheets/28M9Jv9C9x356H826fX3Pvp8gPpQmXFwjM27Xpj1?view=gantt">Vantagepoint Release Schedules</a> (Smartsheet).</div></div>
+</section>
+<!-- Maconomy -->
+<section class="section span-12" id="mc-product">
+<div class="section-head">
+<h2 class="section-title">Maconomy</h2>
+<span class="section-meta">Coming online · Aha! + ADO</span>
+</div>
+<div class="product-grid">
+<div id="mc-roadmap">
+<div class="subsection-head">Roadmap</div>
+<div class="placeholder">
+<strong>Feeder not yet built</strong>
+                Thematic roadmap from Aha! — strategic themes, release milestones, and in-flight initiatives.
+              </div>
+</div>
+<div id="mc-timelines">
+<div class="subsection-head">Timelines</div>
+<div class="placeholder">
+<strong>Feeder not yet built</strong>
+                Release timeline from ADO — current release status, dates, and key milestones.
+              </div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- ── TAB 3: Vertical Performance ────────────────────────── -->
+<div aria-labelledby="tab-perf" class="tab-panel" id="panel-perf" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<section class="section span-12" id="performance"><div class="section-head"><h2 class="section-title">Vertical <em>performance</em></h2><span class="section-meta fresh">Refreshed Thursday · Jul 09, 2026 · 08:34 CT</span></div><div class="perf-content"><div class="row3"><div class="card good"><div class="top"><div class="nm">PS A&amp;E NA</div><div class="pill pg">Forecast Above Plan</div></div><div class="split"><div class="sb"><div class="sl">● Closed QTD</div><div class="sn">$0<span class="u">K</span></div><div class="ss">0.0% of plan · <span class="hot rred">well behind pace</span></div></div><div class="sb rh"><div class="sl">→ Forecast</div><div class="sn">$10,677<span class="u">K</span></div><div class="ss">vs Plan $7,966K · $2,711K above plan</div></div></div><div class="pace"><div class="pl"><span>Closed Pace</span><span>0.0%</span></div><div class="pb-wrap"><div class="pf r" style="width:0.0%;"></div><div class="pmark" style="left:100%;"></div></div><div class="pfoot"><span><b>$0K</b> closed</span><span>Expected ≈ <b>100%</b> by today</span></div></div><div class="meta"><div><div class="ml">LTG</div><div class="mv neu">$0K</div></div><div><div class="ml">Var Plan</div><div class="mv pos">+$2,711K</div></div><div><div class="ml">YoY Q2</div><div class="mv neg">-1%</div></div></div><div class="spl">Forecast trajectory · 16 wks</div><svg height="50" preserveAspectRatio="none" viewBox="0 0 280 50" width="100%"><line opacity="0.7" stroke="#9AA3B0" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="280" y1="14" y2="14"></line><text fill="#9AA3B0" font-size="8" text-anchor="end" x="278" y="10">Plan</text><polyline fill="none" points="10,14 27,14 45,14 62,14 79,14 97,14 114,14 131,14 149,14 166,14 183,14 201,14 218,14 235,14 253,14 270,14" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></polyline></svg></div><div class="card bad"><div class="top"><div class="nm">PS A&amp;E ROW</div><div class="pill pb">Significantly Below Plan</div></div><div class="split"><div class="sb"><div class="sl">● Closed QTD</div><div class="sn">$0<span class="u">K</span></div><div class="ss">0.0% of plan · <span class="hot rred">well behind pace</span></div></div><div class="sb rh"><div class="sl">→ Forecast</div><div class="sn">$1,889<span class="u">K</span></div><div class="ss" style="color:var(--red);">vs Plan $2,754K · $865K below plan</div></div></div><div class="pace"><div class="pl"><span>Closed Pace</span><span>0.0%</span></div><div class="pb-wrap"><div class="pf r" style="width:0.0%;"></div><div class="pmark" style="left:100%;"></div></div><div class="pfoot"><span><b>$0K</b> closed</span><span>Expected ≈ <b>100%</b> by today</span></div></div><div class="meta"><div><div class="ml">LTG</div><div class="mv neu">$0K</div></div><div><div class="ml">Var Plan</div><div class="mv neg">-$865K</div></div><div><div class="ml">YoY Q2</div><div class="mv neg">-33%</div></div></div><div class="spl">Forecast trajectory · 16 wks</div><svg height="50" preserveAspectRatio="none" viewBox="0 0 280 50" width="100%"><line opacity="0.7" stroke="#9AA3B0" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="280" y1="14" y2="14"></line><text fill="#9AA3B0" font-size="8" text-anchor="end" x="278" y="10">Plan</text><polyline fill="none" points="10,21 27,21 45,21 62,21 79,21 97,21 114,21 131,21 149,21 166,21 183,21 201,21 218,30 235,29 253,36 270,33" stroke="#EF4444" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></polyline></svg></div><div class="card bad"><div class="top"><div class="nm">PS Consulting</div><div class="pill pb">Significantly Below Plan</div></div><div class="split"><div class="sb"><div class="sl">● Closed QTD</div><div class="sn">$0<span class="u">K</span></div><div class="ss">0.0% of plan · <span class="hot rred">well behind pace</span></div></div><div class="sb rh"><div class="sl">→ Forecast</div><div class="sn">$1,049<span class="u">K</span></div><div class="ss" style="color:var(--red);">vs Plan $2,383K · $1,334K below plan</div></div></div><div class="pace"><div class="pl"><span>Closed Pace</span><span>0.0%</span></div><div class="pb-wrap"><div class="pf r" style="width:0.0%;"></div><div class="pmark" style="left:100%;"></div></div><div class="pfoot"><span><b>$0K</b> closed</span><span>Expected ≈ <b>100%</b> by today</span></div></div><div class="meta"><div><div class="ml">LTG</div><div class="mv neu">$0K</div></div><div><div class="ml">Var Plan</div><div class="mv neg">-$1,334K</div></div><div><div class="ml">YoY Q2</div><div class="mv neg">-3%</div></div></div><div class="spl">Forecast trajectory · 16 wks</div><svg height="50" preserveAspectRatio="none" viewBox="0 0 280 50" width="100%"><line opacity="0.7" stroke="#9AA3B0" stroke-dasharray="3,3" stroke-width="1" x1="0" x2="280" y1="14" y2="14"></line><text fill="#9AA3B0" font-size="8" text-anchor="end" x="278" y="10">Plan</text><polyline fill="none" points="10,40 27,50 45,50 62,50 79,50 97,50 114,50 131,50 149,50 166,50 183,50 201,50 218,50 235,50 253,48 270,48" stroke="#EF4444" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></polyline></svg></div></div><div class="panel"><div class="pt"><span class="tag">TREND 1</span>Forecast variance to Plan · week by week</div><div class="ps">The headline view. Is the gap to plan closing or widening? A flat line near zero is healthy; a downward slope late in the quarter is the alarm bell.</div><svg height="280" viewBox="0 0 720 280" width="100%"><line stroke="#E3E8F1" stroke-width="1" x1="60" x2="700" y1="40" y2="40"></line><line stroke="#E3E8F1" stroke-width="1" x1="60" x2="700" y1="90" y2="90"></line><line stroke="#1A2233" stroke-width="1.5" x1="60" x2="700" y1="130" y2="130"></line><line stroke="#E3E8F1" stroke-width="1" x1="60" x2="700" y1="170" y2="170"></line><line stroke="#E3E8F1" stroke-width="1" x1="60" x2="700" y1="210" y2="210"></line><line stroke="#E3E8F1" stroke-width="1" x1="60" x2="700" y1="250" y2="250"></line><text fill="#6B7585" font-size="11" text-anchor="end" x="54" y="44">+10%</text><text fill="#6B7585" font-size="11" text-anchor="end" x="54" y="94">0%</text><text fill="#1A2233" font-size="11" font-weight="700" text-anchor="end" x="54" y="134">Plan</text><text fill="#6B7585" font-size="11" text-anchor="end" x="54" y="174">−20%</text><text fill="#6B7585" font-size="11" text-anchor="end" x="54" y="214">−40%</text><text fill="#6B7585" font-size="11" text-anchor="end" x="54" y="254">−60%</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="40" y="270">Apr 2</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="125" y="270">May 5</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="211" y="270">May 19</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="296" y="270">Jun 2</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="381" y="270">Jun 9</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="467" y="270">Jun 16</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="552" y="270">Jun 23</text><text fill="#6B7585" font-size="11" font-weight="400" text-anchor="middle" x="637" y="270">Jun 30</text><text fill="#1A2233" font-size="11" font-weight="700" text-anchor="middle" x="680" y="270">Jul 2</text><polyline fill="none" points="40,130 83,130 125,130 168,130 211,130 253,130 296,130 339,130 381,130 424,130 467,130 509,130 552,129 595,128 637,128 680,62" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><circle cx="680" cy="62" fill="#10B981" r="5" stroke="white" stroke-width="2"></circle><polyline fill="none" points="40,154 83,154 125,154 168,154 211,154 253,154 296,154 339,154 381,154 424,154 467,154 509,154 552,184 595,178 637,204 680,193" stroke="#EF4444" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><circle cx="680" cy="193" fill="#EF4444" r="5" stroke="white" stroke-width="2"></circle><polyline fill="none" points="40,216 83,258 125,258 168,258 211,258 253,258 296,258 339,258 381,260 424,260 467,260 509,260 552,260 595,260 637,242 680,242" stroke="#EF4444" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><circle cx="680" cy="242" fill="#EF4444" r="5" stroke="white" stroke-width="2"></circle><text fill="#B91C1C" font-size="10" font-style="italic" x="500" y="218">PS Consulting tracking $1.3M below plan · wk 13</text></svg><div class="lg"><div class="li"><div class="sw" style="background:#10B981;"></div>PS A&amp;E NA</div><div class="li"><div class="sw" style="background:#EF4444;"></div>PS A&amp;E ROW</div><div class="li"><div class="sw" style="background:#EF4444;"></div>PS Consulting</div></div></div><div class="row2"><div class="panel"><div class="pt"><span class="tag">TREND 2</span>QTD Closed vs LTG · execution risk view</div><div class="ps">How much is in the bank vs. still pipeline-dependent. Late-quarter LTG is your execution risk.</div><div class="crow"><div class="cl">PS A&amp;E NA</div><div class="cbw"><div class="cb-c" style="width:0.0%;"></div><div class="cb-l" style="left:0.0%;width:0.0%;"></div><div class="cb-g" style="left:0.0%;width:100.0%;"></div><div class="cb-p" style="left:100%;"></div></div><div class="cn"><b>$0K</b> / $0K LTG</div></div><div class="crow"><div class="cl">PS A&amp;E ROW</div><div class="cbw"><div class="cb-c" style="width:0.0%;"></div><div class="cb-l" style="left:0.0%;width:0.0%;"></div><div class="cb-g" style="left:0.0%;width:100.0%;"></div><div class="cb-p" style="left:100%;"></div></div><div class="cn"><b>$0K</b> / $0K LTG</div></div><div class="crow"><div class="cl">PS Consulting</div><div class="cbw"><div class="cb-c" style="width:0.0%;"></div><div class="cb-l" style="left:0.0%;width:0.0%;"></div><div class="cb-g" style="left:0.0%;width:100.0%;"></div><div class="cb-p" style="left:100%;"></div></div><div class="cn"><b>$0K</b> / $0K LTG</div></div><div class="clg"><div class="clg-i"><div class="clg-s" style="background:#10B981;"></div>Closed (QTD)</div><div class="clg-i"><div class="clg-s" style="background:#5BC2E7;opacity:0.7;"></div>LTG</div><div class="clg-i"><div class="clg-s" style="background:repeating-linear-gradient(45deg,rgba(239,68,68,.25),rgba(239,68,68,.25) 4px,rgba(239,68,68,.4) 4px,rgba(239,68,68,.4) 8px);"></div>Gap to Plan</div><div class="clg-i"><div style="width:2px;height:14px;background:var(--navy);"></div>Plan</div></div></div><div class="panel"><div class="pt"><span class="tag">TREND 3</span>Top deals watchlist</div><div class="ps">Pipeline coverage. Confirm with Davidson whether A&amp;E Customer Sales Enterprise deals roll into your P&amp;L.</div><div class="opp"><div style="flex:1;"><div class="ocl" style="color:var(--muted);">— No PS Consulting deals on top opps list —</div><div class="om">PS Consulting forecast is $1334K below plan with limited pipeline visibility</div></div><div class="oa" style="color:var(--red);">⚠</div></div></div></div><div class="ctx"><div class="ctxi"><div class="cxl">Total Recurring Rev Q2 2026</div><div class="cxv">$235.0M</div><div class="cxd" style="color:#FCA5A5;">+6% YoY · $1,402K below Plan</div></div><div class="ctxi"><div class="cxl">SaaS</div><div class="cxv">$132.3M</div><div class="cxd">+9% YoY · Tracking to Plan</div></div><div class="ctxi"><div class="cxl">Term License (LT)</div><div class="cxv">$1.8M</div><div class="cxd" style="color:#FCA5A5;">-52% YoY · $1,403K below Plan</div></div><div class="ctxi"><div class="cxl">Total Revenue</div><div class="cxv">$271.1M</div><div class="cxd">+5% YoY · $1,325K above Plan</div></div></div><details class="perf-glossary">
+<summary class="perf-glossary-summary">Definitions &amp; conventions <span class="perf-glossary-hint">· time periods · forecast framework · bookings &amp; revenue</span></summary>
+<div class="perf-glossary-body">
+<div class="perf-glossary-grid">
+<div class="perf-glossary-col">
+<div class="perf-glossary-group">Time &amp; period</div>
+<div class="perf-def"><span class="perf-def-term">QTD</span> Cumulative total from the start of the current fiscal quarter through today.</div>
+<div class="perf-def"><span class="perf-def-term">FY</span> Deltek's full fiscal year (calendar-aligned: January through December).</div>
+<div class="perf-def"><span class="perf-def-term">YoY</span> Change vs. the same period in the prior year. Q2 YoY compares this Q2 to last Q2.</div>
+<div class="perf-def"><span class="perf-def-term">WoW</span> Change in this week's number vs. last week's number. The "WoW Change" column on the flash report shows how much the forecast moved in the last seven days.</div>
+</div>
+<div class="perf-glossary-col">
+<div class="perf-glossary-group">Commitment &amp; forecast</div>
+<div class="perf-def"><span class="perf-def-term">Plan</span> The fixed commitment set at the start of the fiscal year. Doesn't change during the year except in extraordinary circumstances.</div>
+<div class="perf-def"><span class="perf-def-term">3+9</span> Reset forecast sent to Roper after Q1 closes: three months of actuals plus a revised nine-month forecast. A second commitment benchmark layered on top of Plan.</div>
+<div class="perf-def"><span class="perf-def-term">Forecast</span> The rolling weekly best estimate of where the quarter or year will actually land.</div>
+<div class="perf-def"><span class="perf-def-term">Closed</span> Bookings actually signed in the quarter to date. The true number that can't be revised down.</div>
+<div class="perf-def"><span class="perf-def-term">LTG</span> Likely to Go — pipeline expected to close in the remaining weeks of the quarter. Forecast = Closed + LTG.</div>
+<div class="perf-def"><span class="perf-def-term">Variance</span> Dollar gap between Forecast and Plan (or 3+9). Negative = forecast tracking below the commitment.</div>
+</div>
+<div class="perf-glossary-col">
+<div class="perf-glossary-group">Bookings &amp; revenue</div>
+<div class="perf-def"><span class="perf-def-term">Bookings</span> New contract value signed in the period — what Sales gets credit for.</div>
+<div class="perf-def"><span class="perf-def-term">Revenue</span> Recognized revenue under accounting rules. Lags bookings — SaaS spreads over the contract term, perpetual recognizes at delivery.</div>
+<div class="perf-def"><span class="perf-def-term">ACV</span> Annual Contract Value — annualized recurring value of a deal, normalized to a 12-month basis.</div>
+<div class="perf-def"><span class="perf-def-term">Conversion</span> Existing perpetual customer moving to SaaS — recurring bookings replace one-time license revenue.</div>
+<div class="perf-def"><span class="perf-def-term">LT (Long-term license)</span> Term licenses booked with a multi-year initial term. Tracked separately because revenue recognition and renewal profile differ from SaaS.</div>
+</div>
+</div>
+</div>
+</details></div></section>
+</div>
+</div>
+</div>
+<!-- ── TAB 6: Vertical Budget ──────────────────────────────── -->
+<div aria-labelledby="tab-budget" class="tab-panel" id="panel-budget" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<section class="section span-12" id="budget"><div class="section-head"><h2 class="section-title">Vertical <em>budget</em></h2><span class="section-meta fresh">Refreshed Friday · Jun 19, 2026 · 11:27 CT</span></div><div class="vb-callouts"><p class="vb-callout positive">$232K under Budget for 2026, as $705K of Labor savings (FX impact, attrition, start-date timing) outweighs $472K of Non-Labor overage.</p><p class="vb-callout watch">Non-Labor $472K over Budget: Prof. Svcs +$213K (7N temp labor +$128K) and Travel +$144K, a PST Exec Admin reallocation that leaves P&amp;T flat overall.</p><p class="vb-callout watch">32 open reqs carry $541K forecast labor, 24 in Hardik Shah's org; Q3 backfills include a $110K Product Director replacing Chris Challenor on July 16.</p></div><div class="metric-row"><div class="metric"><div class="metric-label">Total Expense (CFC)</div><div class="metric-value">$28,558K</div><div class="metric-delta up">−$232K vs Budget · −$353K vs PFC</div></div><div class="metric"><div class="metric-label">Labor</div><div class="metric-value">$21,960K</div><div class="metric-delta up">−$705K vs Budget</div></div><div class="metric"><div class="metric-label">Non-Labor</div><div class="metric-value">$6,598K</div><div class="metric-delta flat">+$472K vs Budget</div></div><div class="metric"><div class="metric-label">Filled Headcount</div><div class="metric-value">251</div><div class="metric-delta flat">32 open · +4 net vs PFC</div></div></div><div class="vb-breakdown"><table class="vb-cost-table"><thead><tr><th>Category</th><th class="num">Actuals</th><th class="num">Forecast</th><th class="num">CFC</th><th class="num">Budget</th><th class="num">vs Budget</th><th class="num">vs PFC</th><th class="num">Rem %</th></tr></thead><tbody><tr class="vb-row-good"><td>Labor</td><td class="num">$8,994K</td><td class="num">$12,966K</td><td class="num">$21,960K</td><td class="num">$22,665K</td><td class="num vb-var-pos">$705K under</td><td class="num vb-var-pos">$340K under</td><td class="num">60%</td></tr><tr class="vb-row-bad"><td>Travel &amp; Welfare</td><td class="num">$229K</td><td class="num">$159K</td><td class="num">$388K</td><td class="num">$244K</td><td class="num vb-var-neg">$144K over</td><td class="num vb-var-neu">flat</td><td class="num">6%</td></tr><tr class="vb-row-warn"><td>Prof. Svcs</td><td class="num">$2,230K</td><td class="num">$3,300K</td><td class="num">$5,530K</td><td class="num">$5,317K</td><td class="num vb-var-neg">$213K over</td><td class="num vb-var-pos">$30K under</td><td class="num">58%</td></tr><tr class="vb-row-bad"><td>Other Non-Lab</td><td class="num">$303K</td><td class="num">$377K</td><td class="num">$680K</td><td class="num">$565K</td><td class="num vb-var-neg">$115K over</td><td class="num vb-var-neg">$14K over</td><td class="num">46%</td></tr><tr class="vb-row-total vb-row-good"><td><strong>Total</strong></td><td class="num"><strong>$11,757K</strong></td><td class="num"><strong>$16,802K</strong></td><td class="num"><strong>$28,558K</strong></td><td class="num"><strong>$28,790K</strong></td><td class="num vb-var-pos"><strong>$232K under</strong></td><td class="num vb-var-pos"><strong>$353K under</strong></td><td class="num"><strong>59%</strong></td></tr></tbody></table></div><div class="vb-twocol"><div class="vb-hc"><h3 class="vb-block-title">Headcount</h3><div class="vb-hc-grid"><div class="vb-hc-cell"><span class="vb-hc-label">Filled</span><span class="vb-hc-val">251</span><span class="vb-hc-delta">+2 vs PFC</span></div><div class="vb-hc-cell"><span class="vb-hc-label">Open Reqs</span><span class="vb-hc-val">32</span><span class="vb-hc-delta">+2 vs PFC</span></div><div class="vb-hc-cell"><span class="vb-hc-label">Attrition</span><span class="vb-hc-val">0</span></div><div class="vb-hc-cell"><span class="vb-hc-label">Additions</span><span class="vb-hc-val">2</span></div></div><p class="vb-hc-narrative">Net increase of 4 headcount: filled up 2 to 251 as backfills land, open reqs up 2 to 32.</p></div><div class="vb-reqs"><h3 class="vb-block-title">Open Reqs · 32 total · $541K loading</h3><ul class="vb-reqs-byleader"><li><span class="vb-reqs-leader">Hardik Shah</span><span class="vb-reqs-count">24 reqs</span><span class="vb-reqs-cost">$273K</span></li><li><span class="vb-reqs-leader">Henrik Rosenstand</span><span class="vb-reqs-count">5 reqs</span><span class="vb-reqs-cost">$137K</span></li><li><span class="vb-reqs-leader">Dan DiStefano</span><span class="vb-reqs-count">3 reqs</span><span class="vb-reqs-cost">$131K</span></li></ul><h4 class="vb-subhead">Upcoming starts</h4><ul class="vb-reqs-upcoming"><li><span class="vb-reqs-date">Jul 6, 2026</span><span class="vb-reqs-title">Test Automation Engineer</span><span class="vb-reqs-meta">Hardik Shah · Replacement · was Stephanie Ann Montojo · $22K</span></li><li><span class="vb-reqs-date">Jul 16, 2026</span><span class="vb-reqs-title">Product Director, Platform &amp; Resource Planning</span><span class="vb-reqs-meta">Dan DiStefano · Replacement · was Chris Challenor · $110K</span></li><li><span class="vb-reqs-date">Aug 1, 2026</span><span class="vb-reqs-title">Senior Software Engineer Manager</span><span class="vb-reqs-meta">Hardik Shah · Replacement · was Bradley Baxter · $26K</span></li><li><span class="vb-reqs-date">Aug 1, 2026</span><span class="vb-reqs-title">Performance Testing Architect</span><span class="vb-reqs-meta">Hardik Shah · Replacement · was Mike Urquiola · $12K</span></li><li><span class="vb-reqs-date">Aug 1, 2026</span><span class="vb-reqs-title">Principal Database Architect</span><span class="vb-reqs-meta">Hardik Shah · Replacement · was Liam O'Brien · $12K</span></li></ul></div></div><div class="vb-twocol vb-vendors"><div class="vb-vendor-col"><h3 class="vb-block-title">Top Vendors Over Budget</h3><div class="vb-vendor"><div class="vb-vendor-name">7N A/S</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$830K CFC</span><span class="vb-vendor-var vb-var-neg">+$128K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Straker Translations Inc</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$76K CFC</span><span class="vb-vendor-var vb-var-neg">+$76K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Highsoft</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$62K CFC</span><span class="vb-vendor-var vb-var-neg">+$62K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Vantagepoint AWS</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$276K CFC</span><span class="vb-vendor-var vb-var-neg">+$14K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Amazon Web Services</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$92K CFC</span><span class="vb-vendor-var vb-var-neg">+$11K vs Budget</span></div></div></div><div class="vb-vendor-col"><h3 class="vb-block-title">Top Vendors Under Budget</h3><div class="vb-vendor"><div class="vb-vendor-name">Tina Wang</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$10K CFC</span><span class="vb-vendor-var vb-var-pos">−$187K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Vantagepoint Azure</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$92K CFC</span><span class="vb-vendor-var vb-var-pos">−$48K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">OCI</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$155K CFC</span><span class="vb-vendor-var vb-var-pos">−$40K vs Budget</span></div></div><div class="vb-vendor"><div class="vb-vendor-name">Yanrong Zhang</div><div class="vb-vendor-detail"><span class="vb-vendor-cfc">$163K CFC</span><span class="vb-vendor-var vb-var-pos">−$23K vs Budget</span></div></div></div></div><p class="narrative">P&amp;T A&amp;E and PS is tracking $232K under Budget for 2026 ($28.6M CFC vs $28.8M Budget) and $353K below the prior forecast. Labor is $705K under budget on FX impact, attrition savings, and start-date timing, partly offset by Non-Labor running $472K over (Prof. Svcs and a Travel reallocation from PST Exec Admin, with 7N temp labor $128K over). 32 open reqs carry $541K of forecast labor, mostly in Hardik Shah's org, loading into Q3 with the $110K Product Director backfill (Chris Challenor) starting July 16.</p><p class="vb-source">Source: SharePoint · FPA_SalesAnalytics · 5+7 P&amp;T A&amp;E and PS Dashboard.xlsx · forecast period 5+7 Forecast 2026</p></section>
+</div>
+</div>
+</div>
+<!-- ── TAB 7: AI & PM Pulse ────────────────────────────────── -->
+<div aria-labelledby="tab-pulse" class="tab-panel" id="panel-pulse" role="tabpanel">
+<div class="container">
+<div class="section-grid" style="padding-top: 48px; padding-bottom: 96px;">
+<section class="section span-12" id="trends"><div class="section-head"><h2 class="section-title">AI &amp; PM <em>pulse</em></h2><span class="section-meta fresh">Refreshed Monday · Jul 06, 2026 · 04:00 CT</span></div><div class="trends-grid"><article class="trend"><div class="trend-category">Foundation Models</div><h3 class="trend-title">Fable 5 comes back online July 1 after a 19-day government ban, bundled with a permanent pre-release access pact between Anthropic and the US government</h3><p class="trend-summary">Commerce lifted the emergency export controls on June 30 and Anthropic restored Fable 5 globally July 1, but the return came with a four-part compact: pre-release government access to future frontier models, rapid threat-intel sharing, participation in a vulnerability clearinghouse, and a joint jailbreak-severity scoring framework with Amazon, Microsoft, and Google. For Bret this is the clearest signal yet that the model layer Dela sits on can be gated by forces outside any vendor's control, which strengthens the case to keep Dela model-portable rather than hard-wired to one lab. A near-term operational note for anyone building on it: Fable 5's subscription inclusion ends at the July 7 billing cliff, after which usage bills through credits.</p><p class="trend-meta">3 sources · <a href="https://www.anthropic.com/news/redeploying-fable-5">Anthropic (redeployment post)</a>, <a href="https://www.cnbc.com/2026/06/30/anthropic-says-trump-admin-has-lifted-export-controls-on-claude-fable-5-and-mythos-5.html">CNBC</a>, <a href="https://venturebeat.com/technology/anthropic-is-bringing-back-claude-fable-5-globally-after-us-lifts-export-control-order-where-can-enterprises-access-it">VentureBeat</a> · Jul 01</p></article><article class="trend"><div class="trend-category">Industry Signals · GovCon</div><h3 class="trend-title">White House moves to finalize voluntary frontier-model standards with a firm August 1 deadline; announcement expected the week of July 7</h3><p class="trend-summary">FT and Reuters reported July 2 that the administration is close to finalizing the voluntary pre-release framework mandated by the June 2 executive order, defining which models are 'covered frontier models,' the mechanics of a 30-day government review window, and international access rules. Though nominally voluntary, the Fable 5 episode showed labs that skip it risk emergency controls, so it is de facto required. This matters for Deltek's GovCon surface (Costpoint, Costpoint GCS): the same policy machinery producing model-access rules is the one behind GSA's proposed AI procurement clause with its foreign-national restrictions and data-use-rights terms, all of which shape what AI contractors can embed in government-facing systems.</p><p class="trend-meta">2 sources · <a href="https://finance.yahoo.com/technology/ai/articles/us-talks-ai-companies-voluntary-001646707.html">Reuters / Yahoo Finance</a>, <a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/">White House (Executive Order, June 2)</a> · Jul 02</p></article><article class="trend"><div class="trend-category">Foundation Models</div><h3 class="trend-title">Claude Sonnet 5's first week: agentic workflows that used to stall now finish, but a new tokenizer quietly inflates cost 1.0-1.35x and breaks sampling-parameter integrations</h3><p class="trend-summary">One week in as the default Free/Pro model, Sonnet 5 is delivering measurable agentic reliability gains (Cursor, Zapier, and Lovable report end-to-end completion of multi-step loops, plus lower hallucination and stronger prompt-injection resistance), but teams migrating from 4.6 are hitting cost surprises: the new tokenizer produces up to 35% more tokens on the same text, and the removal of temperature/sampling params broke existing integrations. For the Vantagepoint Command Center / Dela build, this is a direct unit-economics lesson: agent-run cost is now a moving target that has to be re-modeled per model version, not assumed stable. It's also concrete evidence for the 'instrument spend before you scale agents' argument.</p><p class="trend-meta">2 sources · <a href="https://docs.anthropic.com/en/docs/models-overview">Anthropic (model overview docs)</a>, <a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026">Build Fast with AI (July 3 roundup)</a> · Jul 01</p></article><article class="trend"><div class="trend-category">Thought Leadership</div><h3 class="trend-title">June US payroll adds just 57,000 jobs vs. 185,000 expected, and AI-attributed cuts (est. 88,000 YTD) enter the macro narrative</h3><p class="trend-summary">The July 3 BLS report showed the weakest monthly payroll gain since 2024, with commentary tying the miss to AI eliminating entry-level knowledge work and tech firms redirecting headcount budgets to AI infrastructure. This is squarely the backdrop for Bret's 'Agents for the Rest of Us' AIA 2026 session: the framing for small AEC and professional-services firms is shifting from 'will AI take work' to 'how do lean teams use agents to absorb workload they can no longer staff.' It's usable keynote material that grounds the agent-workforce pitch in labor-market reality rather than hype.</p><p class="trend-meta">2 sources · <a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026">Build Fast with AI (July 3 roundup, citing BLS)</a>, <a href="https://www.marketingprofs.com/opinions/2026/55197/ai-update-july-3-2026-ai-news-and-views-from-the-past-week">MarketingProfs AI Update (July 3)</a> · Jul 03</p></article><article class="trend"><div class="trend-category">Agentic AI · Frameworks</div><h3 class="trend-title">Gartner's 2026 Agentic AI Hype Cycle debuts 'FinOps for Agentic AI' as a category and warns governance can't be bolted on after the fact</h3><p class="trend-summary">Gartner places agentic AI at the Peak of Inflated Expectations and, notably, introduces FinOps for Agentic AI as a new profile, naming the exact problem Sonnet 5's tokenizer just illustrated: branching, retries, and multi-agent loops generate unpredictable spend that most orgs lack the telemetry to attribute or enforce. The report's throughline, that governance and cost instrumentation must be designed in before you have dozens of agents in production, is a direct validation of building spend and outcome telemetry into the Dela / Command Center architecture now rather than retrofitting it. It reinforces last week's Thomson Reuters finding that only 18% of firms measure AI's business impact.</p><p class="trend-meta">2 sources · <a href="https://www.gartner.com/en/articles/hype-cycle-for-agentic-ai">Gartner (Hype Cycle for Agentic AI)</a>, <a href="https://tray.ai/blog/gartner-agentic-ai-hype-cycle-2026/">Tray.ai analysis</a> · Jul 02</p></article><div class="themes-callout"><div class="themes-label">This week’s through-line</div><p class="themes-body">This week the frontier-model layer got politically gated and economically re-priced at the same moment: Fable 5's return was conditioned on a permanent government pre-release regime, Sonnet 5's new tokenizer quietly raised the cost of every agent run, and Gartner made 'FinOps for Agentic AI' an official category, all while the June jobs miss put AI's labor footprint into the macro data. The takeaway for Bret is that raw model capability is no longer the scarce thing; portability across a shifting model layer and built-in cost-and-outcome telemetry are becoming the real moat, which is exactly where Dela should be investing ahead of the market.</p></div></div></section>
+</div>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  var panels=document.querySelectorAll('.tab-panel');
+  function activate(id){
+    tabs.forEach(function(t){var on=t.getAttribute('data-tab')===id;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(function(p){p.classList.toggle('active',p.id==='panel-'+id);});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){activate(t.getAttribute('data-tab'));});});
+  var el=document.getElementById('date-display');
+  if(el){
+    var now=new Date();
+    var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var d=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    var dn=(d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-dn+3);
+    var ft=new Date(Date.UTC(d.getUTCFullYear(),0,4));
+    var ftn=(ft.getUTCDay()+6)%7; ft.setUTCDate(ft.getUTCDate()-ftn+3);
+    var week=1+Math.round((d-ft)/(7*24*3600*1000));
+    el.textContent=days[now.getDay()]+' · '+mons[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear()+' · Week '+week;
+  }
+  setTimeout(function(){location.reload();},15*60*1000);
+})();
+</script>
+</body>
+</html>
