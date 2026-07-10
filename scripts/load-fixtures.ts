@@ -2,9 +2,14 @@
  * Loads every fixture JSON file from /fixtures into the feeds table.
  * Run with: npm run load-fixtures
  *
- * Skips:
- *  - Files not in the feed registry (e.g. release-timeline.json)
- *  - vertical-performance-history.json (multi-snapshot backfill — M2 task)
+ * Most feeds load one file → one row. The exception is
+ * vertical-performance-history.json, which is a single document holding 25
+ * weekly snapshots (Q1+Q2). It is fanned out into one timestamped row per
+ * snapshot (as_of = each snapshot's report_date) so the history is queryable
+ * as a time series. No page renders it yet — that UI is deferred. Live ingest
+ * for this feed is also deferred until the feeder contract is defined.
+ *
+ * Skips files that aren't recognized fixtures.
  */
 
 import { config } from "dotenv";
@@ -31,12 +36,17 @@ const FEED_MAP: Record<string, string> = {
 const client = postgres(process.env.DATABASE_URL!);
 const db = drizzle(client, { schema: { feeds } });
 
+// This one file is a single document containing many weekly snapshots; it is
+// fanned out into one row per snapshot rather than loaded as a single row.
+const HISTORY_FILE = "vertical-performance-history.json";
+const HISTORY_FEED = "vertical-performance-history";
+
 function extractAsOf(payload: unknown): Date | null {
   if (typeof payload !== "object" || payload === null) return null;
   const p = payload as Record<string, unknown>;
   // Check top-level fields first, then fall back to nested meta object
   const meta = p.meta as Record<string, unknown> | undefined;
-  const candidate = p.last_refreshed ?? p.as_of ?? p.date
+  const candidate = p.last_refreshed ?? p.as_of ?? p.date ?? p.report_date
     ?? meta?.last_refreshed ?? meta?.as_of;
   if (typeof candidate === "string") {
     const d = new Date(candidate);
@@ -45,23 +55,41 @@ function extractAsOf(payload: unknown): Date | null {
   return null;
 }
 
+// Fan the history document out into one timestamped row per weekly snapshot.
+async function loadHistory(filepath: string) {
+  const doc = JSON.parse(fs.readFileSync(filepath, "utf-8"));
+  const snapshots: unknown[] = Array.isArray(doc.weekly_snapshots) ? doc.weekly_snapshots : [];
+  if (snapshots.length === 0) {
+    console.log(`⚠  ${HISTORY_FILE} has no weekly_snapshots — nothing to load`);
+    return;
+  }
+  let count = 0;
+  for (const snap of snapshots) {
+    const asOf = extractAsOf(snap) ?? new Date();
+    await db.insert(feeds).values({ feedName: HISTORY_FEED, asOf, payload: snap as Record<string, unknown> });
+    count++;
+  }
+  console.log(`✓  Loaded ${HISTORY_FILE}  →  feed="${HISTORY_FEED}"  (${count} weekly snapshots as timestamped rows)`);
+}
+
 async function main() {
   const fixturesDir = path.join(process.cwd(), "fixtures");
   const files = fs.readdirSync(fixturesDir).filter((f) => f.endsWith(".json")).sort();
 
   for (const filename of files) {
-    if (filename === "vertical-performance-history.json") {
-      console.log(`⏭  Skipping ${filename} — multi-snapshot backfill is an M2 task`);
+    const filepath = path.join(fixturesDir, filename);
+
+    if (filename === HISTORY_FILE) {
+      await loadHistory(filepath);
       continue;
     }
 
     const feedName = FEED_MAP[filename];
     if (!feedName) {
-      console.log(`⏭  Skipping ${filename} (not in feed registry)`);
+      console.log(`⏭  Skipping ${filename} (not a recognized fixture)`);
       continue;
     }
 
-    const filepath = path.join(fixturesDir, filename);
     const payload = JSON.parse(fs.readFileSync(filepath, "utf-8"));
     const asOf = extractAsOf(payload) ?? new Date();
 
