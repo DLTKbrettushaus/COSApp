@@ -7,4 +7,5 @@ export const FEED_REGISTRY = new Set([
   "release-readiness",
   "ai-sdlc",
   "ai-pm-trends",
+  "release-timeline",
 ]);

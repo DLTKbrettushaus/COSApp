@@ -25,6 +25,7 @@ const FEED_MAP: Record<string, string> = {
   "release-readiness.json": "release-readiness",
   "ai-sdlc.json": "ai-sdlc",
   "ai-pm-trends.json": "ai-pm-trends",
+  "release-timeline.json": "release-timeline",
 };
 
 const client = postgres(process.env.DATABASE_URL!);
@@ -33,7 +34,10 @@ const db = drizzle(client, { schema: { feeds } });
 function extractAsOf(payload: unknown): Date | null {
   if (typeof payload !== "object" || payload === null) return null;
   const p = payload as Record<string, unknown>;
-  const candidate = p.last_refreshed ?? p.as_of ?? p.date;
+  // Check top-level fields first, then fall back to nested meta object
+  const meta = p.meta as Record<string, unknown> | undefined;
+  const candidate = p.last_refreshed ?? p.as_of ?? p.date
+    ?? meta?.last_refreshed ?? meta?.as_of;
   if (typeof candidate === "string") {
     const d = new Date(candidate);
     if (!isNaN(d.getTime())) return d;
