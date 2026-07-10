@@ -1,6 +1,5 @@
 import { SectionHead } from "./SectionHead";
 import { StatusDot } from "./StatusDot";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface MilestoneGate {
   name: string;
@@ -86,7 +85,7 @@ export function AiSdlc({ payload, asOf }: { payload: Payload; asOf: Date | null 
 
   return (
     <section>
-      <SectionHead title="AI-SDLC" em="initiative" meta={formatRefreshed(asOf)} />
+      <SectionHead title="AI-SDLC" em="initiative" asOf={asOf} />
 
       {/* Status head */}
       {status && (

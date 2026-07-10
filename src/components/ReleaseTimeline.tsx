@@ -1,5 +1,4 @@
 import { SectionHead } from "./SectionHead";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 /* ── Date math ──────────────────────────────────────────────── */
 const TL_START = new Date("2025-12-01");
@@ -92,13 +91,11 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
   const notes: string[] = meta?.notes ?? [];
   const todayPct = todayPercent();
 
-  const asOfLabel = meta?.last_refreshed
-    ? formatRefreshed(new Date(meta.last_refreshed))
-    : formatRefreshed(asOf);
+  const refreshedAt = meta?.last_refreshed ? new Date(meta.last_refreshed) : asOf;
 
   return (
     <section>
-      <SectionHead title="Roadmaps &amp;" em="timelines" meta={asOfLabel} />
+      <SectionHead title="Roadmaps &amp;" em="timelines" asOf={refreshedAt} />
 
       <div className="rt-wrap">
         {/* ── Headline ────────────────────────────────────────── */}

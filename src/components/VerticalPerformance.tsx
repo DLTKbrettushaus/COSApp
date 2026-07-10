@@ -1,5 +1,4 @@
 import { SectionHead } from "./SectionHead";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Line {
   id?: string;
@@ -85,13 +84,13 @@ export function VerticalPerformance({ payload, asOf }: { payload: Payload; asOf:
     context_strip = [],
   } = payload;
 
-  const metaLabel = report_date
-    ? `${fiscal_quarter ?? ""} · Wk ${quarter_week_current}/${quarter_weeks_total} · pace ${expected_pace_pct}%`
-    : formatRefreshed(asOf);
+  const subtitle = report_date
+    ? `${fiscal_quarter ?? ""} · Wk ${quarter_week_current}/${quarter_weeks_total} · pace ${expected_pace_pct}%`.trim()
+    : null;
 
   return (
     <section>
-      <SectionHead title="Vertical" em="performance" meta={metaLabel} />
+      <SectionHead title="Vertical" em="performance" asOf={asOf} subtitle={subtitle} />
 
       <div className="perf-content">
         {/* ── Row of line cards ─────────────────────────────── */}

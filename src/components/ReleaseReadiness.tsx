@@ -1,6 +1,5 @@
 import { SectionHead } from "./SectionHead";
 import { StatusDot } from "./StatusDot";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Callout {
   tone: "positive" | "watch" | "negative";
@@ -46,7 +45,7 @@ export function ReleaseReadiness({ payload, asOf }: { payload: Payload; asOf: Da
       <SectionHead
         title="Release"
         em="readiness"
-        meta={formatRefreshed(asOf)}
+        asOf={asOf}
       />
 
       {/* Callouts */}

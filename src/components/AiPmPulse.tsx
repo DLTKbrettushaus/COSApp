@@ -1,5 +1,4 @@
 import { SectionHead } from "./SectionHead";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Source { name: string; url?: string }
 interface TrendItem {
@@ -21,7 +20,8 @@ export function AiPmPulse({ payload, asOf }: { payload: Payload; asOf: Date | nu
       <SectionHead
         title="AI & PM"
         em="pulse"
-        meta={payload.week_of ?? formatRefreshed(asOf)}
+        asOf={asOf}
+        subtitle={payload.week_of}
       />
 
       {/* Through-line callout */}

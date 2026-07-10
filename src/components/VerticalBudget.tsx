@@ -1,5 +1,4 @@
 import { SectionHead } from "./SectionHead";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Callout { tone: string; text: string }
 interface Metric { label: string; value: string; delta_text?: string; delta_status?: string; delta_class?: string }
@@ -66,7 +65,8 @@ export function VerticalBudget({ payload, asOf }: { payload: Payload; asOf: Date
       <SectionHead
         title="Vertical"
         em="budget"
-        meta={[report_month, forecast_period].filter(Boolean).join(" · ") || formatRefreshed(asOf)}
+        asOf={asOf}
+        subtitle={[report_month, forecast_period].filter(Boolean).join(" · ") || null}
       />
 
       {/* Callouts */}

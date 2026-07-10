@@ -1,6 +1,5 @@
 import { SectionHead } from "./SectionHead";
 import { StatusDot } from "./StatusDot";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Source { label: string; url?: string | null; date?: string }
 interface Ask {
@@ -55,7 +54,7 @@ const INTENSITY_STYLE: Record<string, { bg: string; color: string }> = {
 export function DinakarOrbit({ payload, asOf }: { payload: Payload; asOf: Date | null }) {
   return (
     <section>
-      <SectionHead title="Dinakar's" em="orbit" meta={formatRefreshed(asOf)} />
+      <SectionHead title="Dinakar's" em="orbit" asOf={asOf} />
 
       {/* Status */}
       {payload.orbit_status_reason && (

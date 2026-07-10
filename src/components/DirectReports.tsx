@@ -1,6 +1,5 @@
 import { SectionHead } from "./SectionHead";
 import { StatusDot } from "./StatusDot";
-import { formatRefreshed } from "@/lib/db-helpers";
 
 interface Topic { label: string; context: string }
 interface Anecdote { hook: string; ask: string }
@@ -25,10 +24,7 @@ interface Payload {
 export function DirectReports({ payload, asOf }: { payload: Payload; asOf: Date | null }) {
   return (
     <section>
-      <SectionHead title="Direct" em="reports" meta={formatRefreshed(asOf)} />
-      {payload.window && (
-        <p className="italic mb-4" style={{ fontSize: "13px", color: "#6B7585" }}>{payload.window}</p>
-      )}
+      <SectionHead title="Direct" em="reports" asOf={asOf} subtitle={payload.window} />
       <div className="grid grid-cols-2 gap-4">
         {payload.reports?.map((r) => <ReportCard key={r.name} report={r} />)}
       </div>

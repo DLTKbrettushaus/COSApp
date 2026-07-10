@@ -13,12 +13,13 @@ export async function fetchLatest(feedName: string): Promise<Feed | null> {
   return rows[0] ?? null;
 }
 
-export function formatRefreshed(asOf: Date | null): string | null {
+/** Consistent "Last Refreshed DD/MM/YYYY" label used on every section heading. */
+export function formatLastRefreshed(asOf: Date | string | null | undefined): string | null {
   if (!asOf) return null;
-  return new Date(asOf).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const d = new Date(asOf);
+  if (isNaN(d.getTime())) return null;
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `Last Refreshed ${dd}/${mm}/${yyyy}`;
 }
