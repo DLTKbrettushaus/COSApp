@@ -69,6 +69,22 @@ function lcColor(stage?: string): string {
   return LC_COLORS[stage ?? ""] ?? "#6B7585";
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/* "2026-05-23" → "May 23" (parsed as UTC to avoid TZ off-by-one) */
+function shortDate(dateStr?: string): string {
+  if (!dateStr) return "";
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  if (isNaN(d.getTime())) return "";
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+/* "Cohort #1" → "#1" (falls back to the full name if no "#" present) */
+function cohortShort(name: string): string {
+  const hash = name.indexOf("#");
+  return hash >= 0 ? name.slice(hash) : name;
+}
+
 export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Date | null }) {
   const { meta, headline, releases = [] } = payload;
 
@@ -327,7 +343,7 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
                               key={j}
                               className={`rt-chip ${c.state === "complete" ? "rt-cc-done" : "rt-cc-up"}`}
                             >
-                              {c.name}
+                              {cohortShort(c.name)} — {shortDate(c.date)}
                             </span>
                           ))}
                         </div>
