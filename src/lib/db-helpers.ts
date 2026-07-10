@@ -18,8 +18,8 @@ export function formatLastRefreshed(asOf: Date | string | null | undefined): str
   if (!asOf) return null;
   const d = new Date(asOf);
   if (isNaN(d.getTime())) return null;
-  const dd = String(d.getDate()).padStart(2, "0");
   const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
   const yyyy = d.getFullYear();
-  return `Last Refreshed ${dd}/${mm}/${yyyy}`;
+  return `Last Refreshed ${mm}/${dd}/${yyyy}`;
 }

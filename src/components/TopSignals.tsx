@@ -1,3 +1,5 @@
+import { SectionHead } from "./SectionHead";
+
 interface SignalItem {
   priority: "high" | "med" | "low";
   headline: string;
@@ -17,6 +19,13 @@ const PRIORITY_BORDER: Record<string, string> = {
   low: "#14B8B1",
 };
 
+/** "2026-07-03" → "Jul 3" (parsed as UTC to avoid TZ off-by-one). */
+function shortDay(dateStr: string): string {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  if (isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
 export function TopSignals({
   signals,
   asOf,
@@ -26,34 +35,15 @@ export function TopSignals({
   asOf: Date | null;
   window?: SignalWindow;
 }) {
-  const windowLabel = win ? `${win.start} – ${win.end}` : null;
-  const refreshLabel = asOf
-    ? new Date(asOf).toLocaleString("en-US", {
-        weekday: "long",
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZoneName: "short",
-      })
-    : null;
+  let windowLabel: string | null = null;
+  if (win) {
+    const year = new Date(`${win.end}T00:00:00Z`).getUTCFullYear();
+    windowLabel = `${shortDay(win.start)} – ${shortDay(win.end)}, ${year}`;
+  }
 
   return (
     <section>
-      <div className="flex items-baseline justify-between mb-5 gap-4">
-        <h2 className="font-bold" style={{ fontSize: "22px", color: "#00256C" }}>
-          Top signals{" "}
-          <em className="italic font-normal" style={{ color: "#14B8B1" }}>
-            this week
-          </em>
-        </h2>
-        {(windowLabel ?? refreshLabel) && (
-          <span className="shrink-0 text-xs font-semibold tracking-widest uppercase" style={{ color: "#6B7585" }}>
-            {windowLabel ?? refreshLabel}
-          </span>
-        )}
-      </div>
+      <SectionHead title="Top signals" em="this week" asOf={asOf} subtitle={windowLabel} />
 
       <ol className="flex flex-col gap-3.5">
         {signals.map((signal, i) => (
