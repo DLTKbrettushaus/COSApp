@@ -154,29 +154,13 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
               const color = lcColor(rel.lifecycle_stage);
 
               const winStart  = rel.window?.start;
-              const rcHandoff = ms?.rc_handoff;
               const winFinish = rel.window?.finish;
               const onPremGa  = ms?.on_prem_ga;
-              const ccStart   = ms?.cloud_certification?.start;
-              const ccFinish  = ms?.cloud_certification?.finish;
-              const caStart   = ms?.customer_availability?.start;
-              const caFinish  = ms?.customer_availability?.finish;
 
-              const devLeft  = winStart  ? toPercent(winStart)  : null;
-              const rcPct    = rcHandoff ? toPercent(rcHandoff) : null;
-              const devWidth = devLeft != null && rcPct != null ? rcPct - devLeft : null;
-
-              const relLeft  = rcPct;
-              const relRight = winFinish ? toPercent(winFinish) : null;
-              const relWidth = relLeft != null && relRight != null ? relRight - relLeft : null;
-
-              const ccLeft  = ccStart  ? toPercent(ccStart)  : null;
-              const ccRight = ccFinish ? toPercent(ccFinish) : null;
-              const ccWidth = ccLeft != null && ccRight != null ? ccRight - ccLeft : null;
-
-              const caLeft  = caStart  ? toPercent(caStart)  : null;
-              const caRight = caFinish ? toPercent(caFinish) : null;
-              const caWidth = caLeft != null && caRight != null ? caRight - caLeft : null;
+              // Single bar spanning the release window, colored by current phase.
+              const barLeft  = winStart  ? toPercent(winStart)  : null;
+              const barRight = winFinish ? toPercent(winFinish) : null;
+              const barWidth = barLeft != null && barRight != null ? barRight - barLeft : null;
 
               const gaPct = onPremGa ? toPercent(onPremGa) : null;
 
@@ -195,39 +179,12 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
                     {/* Today line */}
                     <div className="rt-today" style={{ left: `${todayPct}%` }} />
 
-                    {/* Dev bar: window.start → rc_handoff */}
-                    {devLeft != null && devWidth != null && devWidth > 0.1 && (
-                      <div className="rt-seg rt-dev" style={{ left: `${devLeft}%`, width: `${devWidth}%` }} />
-                    )}
-                    {/* Release bar: rc_handoff → window.finish */}
-                    {relLeft != null && relWidth != null && relWidth > 0.1 && (
+                    {/* Release bar: window.start → window.finish, colored by current phase */}
+                    {barLeft != null && barWidth != null && barWidth > 0.1 && (
                       <div
                         className="rt-seg rt-rel"
-                        style={{ left: `${relLeft}%`, width: `${relWidth}%`, background: color }}
-                      />
-                    )}
-                    {/* Cloud cert bar */}
-                    {ccLeft != null && ccWidth != null && ccWidth > 0.1 && (
-                      <div
-                        className="rt-seg"
-                        style={{
-                          left: `${ccLeft}%`, width: `${ccWidth}%`,
-                          background: lcColor("Cloud Certification"),
-                          position: "absolute", top: "50%", transform: "translateY(-50%)",
-                          height: "11px", borderRadius: "6px", zIndex: 2,
-                        }}
-                      />
-                    )}
-                    {/* Customer availability / cohort rollout bar */}
-                    {caLeft != null && caWidth != null && caWidth > 0.1 && (
-                      <div
-                        className="rt-seg"
-                        style={{
-                          left: `${caLeft}%`, width: `${caWidth}%`,
-                          background: lcColor("Cloud Cohort Rollout"),
-                          position: "absolute", top: "50%", transform: "translateY(-50%)",
-                          height: "11px", borderRadius: "6px", zIndex: 2,
-                        }}
+                        style={{ left: `${barLeft}%`, width: `${barWidth}%`, background: color }}
+                        title={rel.lifecycle_stage}
                       />
                     )}
                     {/* On-prem GA diamond */}
