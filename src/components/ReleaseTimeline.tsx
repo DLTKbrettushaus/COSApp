@@ -21,25 +21,13 @@ function todayPercent(): number {
 
 /* ── Lifecycle colours ──────────────────────────────────────── */
 const LC_COLORS: Record<string, string> = {
-  Planning:               "#64748b",
-  Development:            "#d97706",
-  "RC/Handoff":           "#a16207",
-  "Cloud Certification":  "#7c3aed",
-  "On-prem GA":           "#0891b2",
-  Availability:           "#0891b2",
-  "Cloud Cohort Rollout": "#2563eb",
-  Complete:               "#1a7f52",
-};
-
-/* ── Segment colours for Gantt bars ────────────────────────── */
-const SEG_COLORS: Record<string, string> = {
-  Planning:               "#64748b",
-  Development:            "#d97706",
-  "RC/Handoff":           "#a16207",
-  "Cloud Certification":  "#7c3aed",
-  "On-prem GA":           "#0891b2",
-  "Cloud Cohort Rollout": "#2563eb",
-  Complete:               "#1a7f52",
+  "Planning":                   "#64748b",
+  "Development":                "#d97706",
+  "RC / Handoff":               "#a16207",
+  "Cloud Certification":        "#7c3aed",
+  "On-prem GA + Availability":  "#0891b2",
+  "Cloud Cohort Rollout":       "#2563eb",
+  "Complete":                   "#1a7f52",
 };
 
 /* ── Types ──────────────────────────────────────────────────── */
@@ -59,10 +47,9 @@ interface Release {
   cohort_progress?: { complete: number; total: number };
   next_up?: string;
 }
-interface LifecycleDef { stage: string; color: string; description?: string }
 interface Meta {
   title?: string; product?: string; as_of?: string; last_refreshed?: string;
-  lifecycle?: LifecycleDef[]; notes?: string[];
+  lifecycle?: string[]; notes?: string[];
 }
 interface Payload { meta?: Meta; headline?: string; releases?: Release[]; horizon?: unknown[] }
 
@@ -85,7 +72,7 @@ function lcColor(stage?: string): string {
 export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Date | null }) {
   const { meta, headline, releases = [] } = payload;
 
-  const lifecycleDefs: LifecycleDef[] = meta?.lifecycle ?? [];
+  const lifecyclePhases: string[] = meta?.lifecycle ?? [];
   const notes: string[] = meta?.notes ?? [];
   const todayPct = todayPercent();
 
@@ -101,13 +88,13 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
         {/* ── Headline ────────────────────────────────────────── */}
         {headline && <div className="rt-headline">{headline}</div>}
 
-        {/* ── Legend ──────────────────────────────────────────── */}
-        {lifecycleDefs.length > 0 && (
+        {/* ── Legend / phase key ──────────────────────────────── */}
+        {lifecyclePhases.length > 0 && (
           <div className="rt-legend">
-            {lifecycleDefs.map((lc, i) => (
+            {lifecyclePhases.map((phase, i) => (
               <div key={i} className="rt-lg">
-                <div className="rt-sw" style={{ background: lc.color ?? lcColor(lc.stage) }} />
-                {lc.stage}
+                <div className="rt-sw" style={{ background: lcColor(phase) }} />
+                {phase}
               </div>
             ))}
             <div className="rt-lg">
@@ -209,7 +196,7 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
                         className="rt-seg"
                         style={{
                           left: `${ccLeft}%`, width: `${ccWidth}%`,
-                          background: SEG_COLORS["Cloud Certification"],
+                          background: lcColor("Cloud Certification"),
                           position: "absolute", top: "50%", transform: "translateY(-50%)",
                           height: "11px", borderRadius: "6px", zIndex: 2,
                         }}
@@ -221,7 +208,7 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
                         className="rt-seg"
                         style={{
                           left: `${caLeft}%`, width: `${caWidth}%`,
-                          background: SEG_COLORS["Cloud Cohort Rollout"],
+                          background: lcColor("Cloud Cohort Rollout"),
                           position: "absolute", top: "50%", transform: "translateY(-50%)",
                           height: "11px", borderRadius: "6px", zIndex: 2,
                         }}
