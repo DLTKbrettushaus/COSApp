@@ -7,7 +7,7 @@ const TABS = [
   { id: "interlock", label: "Interlock", href: "/interlock" },
   { id: "roadmap", label: "Roadmaps & Timelines", href: "/roadmap" },
   { id: "vertical", label: "Vertical Performance", href: "/vertical" },
-  { id: "budget", label: "Budget", href: "/budget" },
+  { id: "budget", label: "Vertical Budget", href: "/budget" },
   { id: "ai-pm", label: "AI & PM Pulse", href: "/ai-pm" },
 ];
 
