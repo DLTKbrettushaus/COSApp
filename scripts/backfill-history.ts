@@ -1,13 +1,14 @@
 /**
- * One-time backfill of vertical-performance history.
+ * One-time backfill of raw weekly flash history.
  *
  *   npm run backfill-history
  *   npm run backfill-history -- --database-url postgres://user:pass@host/db
  *
  * Reads fixtures/vertical-performance-history.json and inserts one
- * `vertical-performance` row per weekly snapshot, with `as_of` set from each
- * snapshot's week-ending report_date. This gives the trend charts real history
- * from day one instead of only the last few live days.
+ * `vertical-performance-snapshot` row per weekly flash snapshot, with `as_of`
+ * set from each snapshot's week-ending report_date. This is the raw weekly
+ * flash history, kept under its own feed name and distinct from the live daily
+ * `vertical-performance` feeder output that the Vertical Performance tab renders.
  *
  * Idempotent — any snapshot whose as_of already exists for the feed is skipped,
  * so re-running never creates duplicate weekly rows.
@@ -26,7 +27,7 @@ import path from "path";
 import fs from "fs";
 import { feeds } from "../src/db/schema";
 
-const FEED_NAME = "vertical-performance";
+const FEED_NAME = "vertical-performance-snapshot";
 const HISTORY_FILE = "fixtures/vertical-performance-history.json";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
