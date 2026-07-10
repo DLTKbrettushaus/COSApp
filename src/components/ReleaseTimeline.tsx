@@ -155,12 +155,23 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
 
               const winStart  = rel.window?.start;
               const winFinish = rel.window?.finish;
+              const rcHandoff = ms?.rc_handoff;
               const onPremGa  = ms?.on_prem_ga;
 
-              // Single bar spanning the release window, colored by current phase.
-              const barLeft  = winStart  ? toPercent(winStart)  : null;
-              const barRight = winFinish ? toPercent(winFinish) : null;
-              const barWidth = barLeft != null && barRight != null ? barRight - barLeft : null;
+              // Two segments, matching the original:
+              //  · rt-dev: hatched pre-release span, window.start → rc_handoff
+              //  · rt-rel: solid phase-colored span, rc_handoff → window.finish
+              // The solid phase color only begins at RC/handoff; before that it's
+              // a subtle hatch, so the colored bar doesn't run to the far left.
+              const startPct = winStart  ? toPercent(winStart)  : null;
+              const rcPct    = rcHandoff ? toPercent(rcHandoff) : null;
+              const finishPct = winFinish ? toPercent(winFinish) : null;
+
+              // If rc_handoff is missing, the solid bar starts at window.start.
+              const relLeft  = rcPct ?? startPct;
+              const devLeft  = startPct;
+              const devWidth = devLeft != null && rcPct != null ? rcPct - devLeft : null;
+              const relWidth = relLeft != null && finishPct != null ? finishPct - relLeft : null;
 
               const gaPct = onPremGa ? toPercent(onPremGa) : null;
 
@@ -179,11 +190,15 @@ export function ReleaseTimeline({ payload, asOf }: { payload: Payload; asOf: Dat
                     {/* Today line */}
                     <div className="rt-today" style={{ left: `${todayPct}%` }} />
 
-                    {/* Release bar: window.start → window.finish, colored by current phase */}
-                    {barLeft != null && barWidth != null && barWidth > 0.1 && (
+                    {/* Pre-release (hatched): window.start → rc_handoff */}
+                    {devLeft != null && devWidth != null && devWidth > 0.1 && (
+                      <div className="rt-seg rt-dev" style={{ left: `${devLeft}%`, width: `${devWidth}%` }} />
+                    )}
+                    {/* Release bar (solid, phase color): rc_handoff → window.finish */}
+                    {relLeft != null && relWidth != null && relWidth > 0.1 && (
                       <div
                         className="rt-seg rt-rel"
-                        style={{ left: `${barLeft}%`, width: `${barWidth}%`, background: color }}
+                        style={{ left: `${relLeft}%`, width: `${relWidth}%`, background: color }}
                         title={rel.lifecycle_stage}
                       />
                     )}
